@@ -3,7 +3,9 @@
 namespace App\Support\Cards;
 
 use Illuminate\Validation\ValidationException;
+use Illuminate\Validation\Validator;
 use LogicException;
+use stdClass;
 
 /**
  * @phpstan-type Source array{url: string, organization: string, kind: 'publisher'|'observation', accessed_on: string, scope?: array{field?: string, language_id?: int, market_id?: int, period?: string}}
@@ -14,6 +16,13 @@ use LogicException;
  * @phpstan-type FieldKind 'text'|'symbol'|'integer'|'decimal'|'boolean'|'terms'|'cost'|'measures'|'properties'
  * @phpstan-type ProfileField array{key: string, kind: FieldKind, label_key: string}
  * @phpstan-type ProfileValue null|bool|int|string|list<string>|list<CostComponent>|list<Measure>|list<Property>
+ * @phpstan-type PrintedText list<array{language_id: ?int, text: string}>
+ * @phpstan-type UnrecordedObservation array{status: 'absent'|'unknown'}
+ * @phpstan-type PrintedField bool|int|string|PrintedText|list<CostComponent>|list<Measure>|list<Property>
+ * @phpstan-type PrintedTextObservation UnrecordedObservation|array{status: 'known', value: PrintedText}
+ * @phpstan-type PrintedFieldObservation UnrecordedObservation|array{status: 'known', value: PrintedField}
+ * @phpstan-type PrintedBlock array{kind: string, title: PrintedTextObservation, text: PrintedTextObservation, cost: UnrecordedObservation|array{status: 'known', value: list<CostComponent>}, value: UnrecordedObservation|array{status: 'known', value: string}}
+ * @phpstan-type PrintedSnapshot array{version: 1, fields: array<string, PrintedFieldObservation>, blocks: UnrecordedObservation|array{status: 'known', value: list<PrintedBlock>}}
  */
 final class CardStructuredData
 {
@@ -28,6 +37,39 @@ final class CardStructuredData
         }
 
         return $value;
+    }
+
+    public static function checkJsonShapes(Validator $validator, mixed $json, string $field): void
+    {
+        if (! is_string($json)) {
+            return;
+        }
+
+        // Reuse the expanded validation paths, but inspect the original JSON containers.
+        $original = [$field => json_decode($json)];
+        $validator->after(static function (Validator $validator) use ($original, $field): void {
+            foreach ($validator->getRules() as $path => $rules) {
+                if ($path !== $field && ! str_starts_with($path, $field.'.')) {
+                    continue;
+                }
+
+                $value = data_get($original, $path);
+                if ($value === null) {
+                    continue;
+                }
+
+                // Integer validation skips blank strings unless the field is also required.
+                if (in_array('integer:strict', $rules, true) && is_string($value) && trim($value) === '') {
+                    $validator->errors()->add($path, __('validation.integer', ['attribute' => $path]));
+                }
+
+                $expectsList = in_array('list', $rules, true);
+                $expectsObject = preg_grep('/\Aarray:/', array_filter($rules, 'is_string')) !== [];
+                if (($expectsList && ! is_array($value)) || ($expectsObject && ! $value instanceof stdClass)) {
+                    $validator->errors()->add($path, __('validation.array', ['attribute' => $path]));
+                }
+            }
+        });
     }
 
     /** @return array<string, list<string>> */

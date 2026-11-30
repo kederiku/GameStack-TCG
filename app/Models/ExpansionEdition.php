@@ -54,6 +54,12 @@ class ExpansionEdition extends CatalogRecord
         return $this->belongsTo(Language::class);
     }
 
+    /** @return HasMany<CardCatalogEntry, $this> */
+    public function cardCatalogEntries(): HasMany
+    {
+        return $this->hasMany(CardCatalogEntry::class, 'edition_id');
+    }
+
     /** @return HasMany<ExpansionRelease, $this> */
     public function releases(): HasMany
     {

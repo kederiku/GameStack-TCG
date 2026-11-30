@@ -6,10 +6,11 @@ use Illuminate\Support\Facades\Validator;
 
 final class CardSourceRules
 {
-    /** @param array<array-key, mixed> $sources */
-    public static function validate(array $sources): void
+    public static function validate(mixed $input): void
     {
-        Validator::make(['sources' => $sources], [
+        $json = is_array($input) ? json_encode($input, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION) : $input;
+        $sources = CardStructuredData::decodeContainer($json, 'sources', list: true);
+        $validator = Validator::make(['sources' => $sources], [
             'sources' => ['present', 'array', 'list', 'max:30'],
             'sources.*' => ['required', 'array:url,organization,kind,accessed_on,scope'],
             'sources.*.url' => ['required', 'string', 'url:http,https', 'max:2048'],
@@ -21,6 +22,9 @@ final class CardSourceRules
             'sources.*.scope.language_id' => ['sometimes', 'required', 'integer:strict', 'min:1'],
             'sources.*.scope.market_id' => ['sometimes', 'required', 'integer:strict', 'min:1'],
             'sources.*.scope.period' => ['sometimes', 'required', 'string', 'max:255'],
-        ])->validate();
+        ]);
+
+        CardStructuredData::checkJsonShapes($validator, $json, 'sources');
+        $validator->validate();
     }
 }

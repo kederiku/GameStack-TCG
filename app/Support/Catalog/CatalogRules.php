@@ -127,10 +127,12 @@ class CatalogRules
         return implode('-', $parts);
     }
 
-    public static function rejectDuplicate(CatalogRecord $record): never
+    public static function rejectDuplicate(CatalogRecord $record, ?QueryException $exception = null): never
     {
         if (CardRecordRules::supports($record)) {
-            CardRecordRules::rejectDuplicate($record);
+            $detail = $exception?->errorInfo[2] ?? '';
+            preg_match('/unique constraint "([^"]+)"/', is_string($detail) ? $detail : '', $match);
+            CardRecordRules::rejectDuplicate($record, $match[1] ?? null);
         }
 
         $field = match (true) {

@@ -3,12 +3,14 @@
 namespace App\Actions\Catalog;
 
 use App\Models\Card;
+use App\Models\CardPrintingLanguage;
 use App\Models\CatalogRecord;
 use App\Models\ExpansionEdition;
 use App\Models\ExpansionRelease;
 use App\Models\Language;
 use App\Models\SeriesImage;
 use App\Services\CatalogImages;
+use App\Support\Cards\CardRecordRules;
 use App\Support\Catalog\CatalogRules;
 use App\Support\Localization\ContentLanguageUsage;
 use App\Support\Localization\TranslationPatch;
@@ -60,8 +62,9 @@ class SaveCatalogRecord
         $operations = TranslationPatch::forRecord($record, $proposal->getAttributes());
         $codes = array_column($operations, 'locale');
         $languageId = $proposal->getAttributes()['language_id'] ?? $proposal->getAttributes()['default_language_id'] ?? null;
-        if ($record instanceof Card) {
-            $languageId = filter_var($proposal->getAttribute('reference_language_id'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: null;
+        if ($record instanceof Card || $record instanceof CardPrintingLanguage) {
+            $languageField = $record instanceof Card ? 'reference_language_id' : 'language_id';
+            $languageId = filter_var($proposal->getAttribute($languageField), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: null;
         } elseif ($record instanceof ExpansionRelease) {
             $languageId = ExpansionEdition::on($record->getConnectionName())->whereKey($proposal->getAttribute('edition_id'))->value('language_id');
         }
@@ -73,8 +76,9 @@ class SaveCatalogRecord
         }
 
         try {
-            return $record->getConnection()->transaction(function () use ($record, $apply, $write, $changes, $acceptImageUpload, $operations, $codes, &$current): bool {
+            return $record->getConnection()->transaction(function () use ($record, $proposal, $apply, $write, $changes, $acceptImageUpload, $operations, $codes, &$current): bool {
                 ContentLanguageUsage::lock($codes, $record->getConnection());
+                CardRecordRules::lockPrintingLanguageOwner($proposal);
                 // Take the edition lock before the release lock, in that order for every release write.
                 // An edition write locks the same edition before checking its published releases.
                 $edition = $record instanceof ExpansionRelease ? $this->lockEdition($record, $changes) : null;
@@ -117,7 +121,7 @@ class SaveCatalogRecord
             }
 
             if ($exception instanceof UniqueConstraintViolationException) {
-                CatalogRules::rejectDuplicate($record);
+                CatalogRules::rejectDuplicate($record, $exception);
             }
 
             throw $exception;

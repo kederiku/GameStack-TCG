@@ -42,7 +42,13 @@ class CardUpgradeTest extends TestCase
             'image' => 'catalog/hand-edited-cover.avif', 'official_code' => 'abc-1',
             'status' => 'announced', 'is_visible' => false,
         ]);
+        $market = DB::table('markets')->insertGetId(['key' => 'japan', 'name' => 'Japan']);
+        $release = DB::table('expansion_releases')->insertGetId([
+            'edition_id' => $edition, 'market_id' => $market, 'channel' => 'event', 'status' => 'announced',
+            'announced_period' => '{"ja":"11月"}', 'reference_announced_period' => 'November',
+        ]);
         $records = [
+            'expansion_releases' => [$release, []],
             'users' => [$user, []], 'games' => [$game, ['card_profile_key']], 'catalogs' => [$catalog, []],
             'expansions' => [$expansion, ['game_id']], 'expansion_editions' => [$edition, ['game_id']],
         ];
@@ -52,7 +58,10 @@ class CardUpgradeTest extends TestCase
         }
 
         $this->artisan('migrate', [
-            '--path' => ['database/migrations/2026_11_30_000100_add_card_profiles_and_definitions.php'],
+            '--path' => [
+                'database/migrations/2026_11_30_000100_add_card_profiles_and_definitions.php',
+                'database/migrations/2026_11_30_000200_create_card_printings.php',
+            ],
         ])->assertSuccessful();
 
         foreach ($records as $table => [$id, $newFields]) {

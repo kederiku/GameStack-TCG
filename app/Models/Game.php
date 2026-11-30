@@ -70,6 +70,30 @@ class Game extends Model
         return $this->hasMany(Card::class);
     }
 
+    /** @return HasMany<CardVariantGroup, $this> */
+    public function cardVariantGroups(): HasMany
+    {
+        return $this->hasMany(CardVariantGroup::class);
+    }
+
+    /** @return HasMany<CardPrinting, $this> */
+    public function cardPrintings(): HasMany
+    {
+        return $this->hasMany(CardPrinting::class);
+    }
+
+    /** @return HasMany<CardTraitTerm, $this> */
+    public function cardTraitTerms(): HasMany
+    {
+        return $this->hasMany(CardTraitTerm::class);
+    }
+
+    /** @return HasMany<CardAssembly, $this> */
+    public function cardAssemblies(): HasMany
+    {
+        return $this->hasMany(CardAssembly::class);
+    }
+
     /** @param array<string, mixed> $options */
     public function save(array $options = []): bool
     {
