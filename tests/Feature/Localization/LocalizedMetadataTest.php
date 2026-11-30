@@ -36,7 +36,7 @@ class LocalizedMetadataTest extends TestCase
         $base = $this->expansion($catalog);
         $base->update(['name' => 'Cards 1']);
         DB::table('expansions')->insert(array_map(fn (int $i): array => [
-            'catalog_id' => $catalog->id, 'key' => 'set-'.$i, 'type' => 'main', 'name' => 'Cards '.$i,
+            'catalog_id' => $catalog->id, 'game_id' => $game->id, 'key' => 'set-'.$i, 'type' => 'main', 'name' => 'Cards '.$i,
         ], range(2, 37)));
         $edition = $this->edition($base);
         $this->assertSame('en', $edition->language->code);

@@ -10,6 +10,7 @@ use App\Models\Language;
 use App\Models\Market;
 use App\Models\SeriesImage;
 use App\Services\CatalogImages;
+use App\Support\Cards\CardProfileRegistry;
 use App\Support\Localization\ContentLanguageUsage;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Seeder;
@@ -78,8 +79,15 @@ class TcgCatalogSeeder extends Seeder
      */
     private function seedGame(array $data, array $languages, array $markets, array $sources): void
     {
-        $game = Game::query()->firstOrNew(['slug' => $data['game']['slug']]);
-        $game = $this->saveGame->handle($game, $data['game']);
+        $attributes = $data['game'];
+        $game = Game::query()->lockForUpdate()->firstOrNew(['slug' => $attributes['slug']]);
+        if ($game->card_profile_key === null
+            && in_array($attributes['slug'], app(CardProfileRegistry::class)->keys(), true)
+            && (! $game->exists || ! $game->cards()->exists())) {
+            $attributes['card_profile_key'] = $attributes['slug'];
+        }
+
+        $game = $this->saveGame->handle($game, $attributes);
 
         foreach ($data['catalogs'] as $catalogData) {
             $attributes = $catalogData['attributes'];

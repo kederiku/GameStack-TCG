@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Support\Cards;
+
+use LogicException;
+
+/**
+ * @phpstan-type Source array{url: string, organization: string, kind: 'publisher'|'observation', accessed_on: string, scope?: array{field?: string, language_id?: int, market_id?: int, period?: string}}
+ * @phpstan-type ExternalReference array{kind: string, identifier: string, url?: string}
+ * @phpstan-type CostComponent array{kind: 'resource'|'action'|'condition', symbol: string, quantity: ?string, condition?: ?string}
+ * @phpstan-type Measure array{type: string, value: string}
+ * @phpstan-type Property array{label: string, value: string, unit?: string}
+ * @phpstan-type FieldKind 'text'|'symbol'|'integer'|'decimal'|'boolean'|'terms'|'cost'|'measures'|'properties'
+ * @phpstan-type ProfileField array{key: string, kind: FieldKind, label_key: string}
+ * @phpstan-type ProfileValue null|bool|int|string|list<string>|list<CostComponent>|list<Measure>|list<Property>
+ */
+final class CardStructuredData
+{
+    /** @return array<string, list<string>> */
+    public static function fieldRules(string $path, string $kind): array
+    {
+        $rules = match ($kind) {
+            'text' => ['string', 'max:255'],
+            'symbol' => ['string', 'max:64'],
+            'integer' => ['integer:strict'],
+            'decimal' => ['string', 'max:64', 'regex:/\A-?[0-9]+(?:\.[0-9]+)?\z/'],
+            'boolean' => ['boolean:strict'],
+            'terms', 'measures', 'properties' => ['array', 'list', 'max:100'],
+            'cost' => ['array', 'list', 'max:30'],
+            default => throw new LogicException("Unknown card field kind [$kind]."),
+        };
+
+        $items = match ($kind) {
+            'terms' => ["$path.*" => ['required', 'string', 'max:255']],
+            'cost' => [
+                "$path.*" => ['required', 'array:kind,symbol,quantity,condition'],
+                "$path.*.kind" => ['required', 'string', 'in:resource,action,condition'],
+                "$path.*.symbol" => ['required', 'string', 'max:64'],
+                "$path.*.quantity" => ['present', 'nullable', 'string', 'max:64'],
+                "$path.*.condition" => ['sometimes', 'nullable', 'string', 'max:255'],
+            ],
+            'measures' => [
+                "$path.*" => ['required', 'array:type,value'],
+                "$path.*.type" => ['required', 'string', 'max:255'],
+                "$path.*.value" => ['required', 'string', 'max:64'],
+            ],
+            'properties' => [
+                "$path.*" => ['required', 'array:label,value,unit'],
+                "$path.*.label" => ['required', 'string', 'max:255'],
+                "$path.*.value" => ['required', 'string', 'max:255'],
+                "$path.*.unit" => ['sometimes', 'required', 'string', 'max:64'],
+            ],
+            default => [],
+        };
+
+        return [$path => ['nullable', ...$rules], ...$items];
+    }
+}

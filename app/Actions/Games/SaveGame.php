@@ -72,6 +72,9 @@ class SaveGame
                     $image = $this->images->rename($image, $attributes['name'], $record->getConnection());
                 }
 
+                if (array_key_exists('card_profile_key', $data)) {
+                    $attributes['card_profile_key'] = $data['card_profile_key'];
+                }
                 $record->fill($attributes);
                 $record->image = $image;
                 TranslationPatch::apply($record, $operations);

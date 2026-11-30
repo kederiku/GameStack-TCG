@@ -2,6 +2,9 @@
 
 namespace App\Support\Localization;
 
+use App\Models\Card;
+use App\Models\CardAbility;
+use App\Models\CardPart;
 use App\Models\Catalog;
 use App\Models\Expansion;
 use App\Models\ExpansionRelease;
@@ -45,7 +48,7 @@ final class ContentLanguageUsage
         if (in_array($code, array_map(CatalogRules::languageCode(...), array_keys(Locales::all())), true)) {
             self::reject();
         }
-        foreach ([Game::class, Catalog::class, Series::class, Expansion::class, Market::class, ExpansionRelease::class] as $model) {
+        foreach ([Game::class, Catalog::class, Series::class, Expansion::class, Market::class, ExpansionRelease::class, Card::class, CardPart::class, CardAbility::class] as $model) {
             $record = new $model;
             foreach (TranslationPatch::attributes($record) as $attribute) {
                 // jsonb_exists includes present nulls. Identifiers are model-owned constants.

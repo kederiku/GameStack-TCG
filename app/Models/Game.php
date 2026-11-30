@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Observers\GameObserver;
+use App\Support\Cards\CardProfileRegistry;
 use App\Support\Catalog\CatalogRules;
 use App\Support\Localization\ContentLanguageUsage;
 use App\Support\Localization\HasContentTranslations;
@@ -16,11 +17,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 /**
  * @property int $id
  * @property string $name
  * @property string $slug
+ * @property ?string $card_profile_key
  * @property string|null $image
  * @property int|null $start_year
  * @property int|null $end_year
@@ -30,7 +33,7 @@ use Illuminate\Support\Str;
  * @property CarbonInterface|null $created_at
  * @property CarbonInterface|null $updated_at
  */
-#[Fillable(['name', 'slug', 'start_year', 'end_year', 'publisher', 'description', 'is_visible', 'display_name', 'reference_description'])]
+#[Fillable(['name', 'slug', 'start_year', 'end_year', 'publisher', 'description', 'is_visible', 'display_name', 'reference_description', 'card_profile_key'])]
 #[ObservedBy([GameObserver::class])]
 class Game extends Model
 {
@@ -43,7 +46,7 @@ class Game extends Model
     use HasFactory;
 
     /** @var array<string, mixed> */
-    protected $attributes = ['is_visible' => true];
+    protected $attributes = ['is_visible' => true, 'card_profile_key' => null];
 
     /** @return array<string, string> */
     protected function casts(): array
@@ -59,6 +62,12 @@ class Game extends Model
     public function catalogs(): HasMany
     {
         return $this->hasMany(Catalog::class);
+    }
+
+    /** @return HasMany<Card, $this> */
+    public function cards(): HasMany
+    {
+        return $this->hasMany(Card::class);
     }
 
     /** @param array<string, mixed> $options */
@@ -79,6 +88,7 @@ class Game extends Model
             }
             $this->setRawAttributes(array_replace($this->getAttributes(), $pending));
             TranslationPatch::apply($this, $operations);
+            $this->validateCardProfile();
 
             return parent::save($options);
         });
@@ -105,6 +115,18 @@ class Game extends Model
             });
         } catch (QueryException $exception) {
             CatalogRules::rejectRestrictedDelete($exception, $this);
+        }
+    }
+
+    private function validateCardProfile(): void
+    {
+        $key = $this->getAttributes()['card_profile_key'] ?? null;
+        if ($key !== null && ! in_array($key, app(CardProfileRegistry::class)->keys(), true)) {
+            throw ValidationException::withMessages(['card_profile_key' => __('validation.cards.profile_unknown')]);
+        }
+
+        if ($this->exists && $this->isDirty('card_profile_key') && $this->cards()->exists()) {
+            throw ValidationException::withMessages(['card_profile_key' => __('validation.cards.profile_in_use')]);
         }
     }
 

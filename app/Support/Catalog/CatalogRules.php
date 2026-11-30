@@ -2,6 +2,7 @@
 
 namespace App\Support\Catalog;
 
+use App\Models\Card;
 use App\Models\Catalog;
 use App\Models\CatalogRecord;
 use App\Models\Expansion;
@@ -13,6 +14,7 @@ use App\Models\Language;
 use App\Models\Market;
 use App\Models\Series;
 use App\Models\SeriesImage;
+use App\Support\Cards\CardRecordRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Validator;
@@ -39,6 +41,12 @@ class CatalogRules
 
     public static function validate(CatalogRecord $record): void
     {
+        if (CardRecordRules::supports($record)) {
+            CardRecordRules::validate($record);
+
+            return;
+        }
+
         $rules = self::fields($record);
         $data = array_map(
             static fn (mixed $value): mixed => is_string($value) ? trim($value) : $value,
@@ -121,12 +129,17 @@ class CatalogRules
 
     public static function rejectDuplicate(CatalogRecord $record): never
     {
+        if (CardRecordRules::supports($record)) {
+            CardRecordRules::rejectDuplicate($record);
+        }
+
         $field = match (true) {
             $record instanceof Language => 'code',
             $record instanceof SeriesImage, $record instanceof ExpansionEdition => 'language_id',
             $record instanceof ExpansionRelease => 'channel',
             $record instanceof ExpansionRelation => 'target_expansion_id',
-            default => 'key',
+            $record instanceof Catalog, $record instanceof Series, $record instanceof Expansion, $record instanceof Market => 'key',
+            default => throw new \LogicException(__('validation.catalog.unknown_type')),
         };
         $message = match ($field) {
             'code' => __('validation.catalog.duplicate_language'),
@@ -146,6 +159,7 @@ class CatalogRules
         }
 
         $message = match (true) {
+            $record instanceof Game && Card::on($record->getConnectionName())->where('game_id', $record->id)->exists() => __('validation.cards.game_has_references'),
             $record instanceof Game => __('validation.catalog.game_has_catalogs'),
             $record instanceof Catalog => __('validation.catalog.catalog_has_children'),
             $record instanceof Series => __('validation.catalog.series_has_expansions'),
@@ -239,6 +253,16 @@ class CatalogRules
     /** @param array<string, mixed> $data */
     private static function checkRelationships(CatalogRecord $record, array &$data): void
     {
+        if ($record instanceof Expansion) {
+            $data['game_id'] = Catalog::on($record->getConnectionName())->whereKey($data['catalog_id'])->value('game_id')
+                ?? self::reject('catalog_id', __('validation.catalog.exists'));
+        }
+
+        if ($record instanceof ExpansionEdition) {
+            $data['game_id'] = Expansion::on($record->getConnectionName())->whereKey($data['expansion_id'])->value('game_id')
+                ?? self::reject('expansion_id', __('validation.catalog.exists'));
+        }
+
         if ($record instanceof Expansion && ($data['series_id'] ?? null) !== null
             && ! Series::on($record->getConnectionName())->whereKey($data['series_id'])->where('catalog_id', $data['catalog_id'])->exists()) {
             self::reject('series_id', __('validation.catalog.series_catalog_mismatch'));

@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Support\Cards;
+
+use Illuminate\Support\Facades\Validator;
+
+final class CardSourceRules
+{
+    /** @param array<array-key, mixed> $sources */
+    public static function validate(array $sources): void
+    {
+        Validator::make(['sources' => $sources], [
+            'sources' => ['present', 'array', 'list', 'max:30'],
+            'sources.*' => ['required', 'array:url,organization,kind,accessed_on,scope'],
+            'sources.*.url' => ['required', 'string', 'url:http,https', 'max:2048'],
+            'sources.*.organization' => ['required', 'string', 'max:255'],
+            'sources.*.kind' => ['required', 'string', 'in:publisher,observation'],
+            'sources.*.accessed_on' => ['required', 'string', 'date_format:Y-m-d'],
+            'sources.*.scope' => ['sometimes', 'array:field,language_id,market_id,period'],
+            'sources.*.scope.field' => ['sometimes', 'required', 'string', 'max:255'],
+            'sources.*.scope.language_id' => ['sometimes', 'required', 'integer:strict', 'min:1'],
+            'sources.*.scope.market_id' => ['sometimes', 'required', 'integer:strict', 'min:1'],
+            'sources.*.scope.period' => ['sometimes', 'required', 'string', 'max:255'],
+        ])->validate();
+    }
+}
