@@ -2,6 +2,10 @@
 
 return [
     'translation' => [
+        'flavor_text' => 'Texte d’ambiance',
+        'text' => 'Texte de capacité',
+        'suppress_flavor_text' => 'Laisser le texte d’ambiance vide dans cette langue, sans repli',
+        'suppress_text' => 'Laisser le texte de capacité vide dans cette langue, sans repli',
         'heading' => 'Traduction',
         'language' => 'Langue du contenu',
         'help' => 'Choisissez la langue du texte à modifier. Enregistrez vos modifications avant de changer de langue.',

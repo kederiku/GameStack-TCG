@@ -34,7 +34,7 @@ class CardProfilesTest extends TestCase
         $saved = $this->saveCatalog($placement, ['printed_snapshot' => $this->snapshot([$field => $observation])]);
 
         $this->assertEquals($observation, $saved->fresh()->printed_snapshot['fields'][$field]);
-        $this->assertInvalidField('printed_snapshot.fields', fn () => $this->saveCatalog($placement, [
+        $this->assertInvalidField('printed_snapshot.fields', fn () => $this->saveCatalog($saved, [
             'printed_snapshot' => $this->snapshot(['invented' => $observation]),
         ]));
     }
@@ -149,7 +149,7 @@ class CardProfilesTest extends TestCase
     {
         $placement = $this->placement();
         $language = $placement->printing->languages()->sole();
-        $this->saveCatalog($placement, ['printed_snapshot' => $this->snapshot([
+        $placement = $this->saveCatalog($placement, ['printed_snapshot' => $this->snapshot([
             'name' => ['status' => 'known', 'value' => [['language_id' => $language->language_id, 'text' => 'Title']]],
         ])]);
 
@@ -236,7 +236,13 @@ class CardProfilesTest extends TestCase
             'cost' => ['status' => 'known', 'value' => $cost],
         ]]];
         $this->saveCatalog($placement, ['printed_snapshot' => $this->snapshot([], $blocks)]);
-        $this->assertEquals($blocks, $placement->fresh()->printed_snapshot['blocks']);
+        $savedBlocks = $placement->fresh()->printed_snapshot['blocks'];
+        $this->assertEquals($blocks, $savedBlocks);
+        foreach ([$part->fresh()->characteristics['mana_cost'], $savedBlocks['value'][0]['cost']['value']] as $savedCost) {
+            $this->assertSame('0', $savedCost[0]['quantity']);
+            $this->assertNull($savedCost[1]['quantity']);
+            $this->assertSame('★', $savedCost[1]['symbol']);
+        }
     }
 
     public function test_null_language_observation_requires_unknown_language_mode(): void

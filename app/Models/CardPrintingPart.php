@@ -26,7 +26,7 @@ use stdClass;
  * @property-read CardPrinting $printing
  * @property-read CardPart $part
  */
-#[Fillable(['state_id', 'card_part_id', 'key', 'fragment_key', 'role', 'sort_order', 'orientation', 'printed_snapshot'])]
+#[Fillable(['lock_version', 'state_id', 'card_part_id', 'key', 'fragment_key', 'role', 'sort_order', 'orientation', 'printed_snapshot'])]
 class CardPrintingPart extends CardRecord
 {
     /** @var array<string, mixed> */

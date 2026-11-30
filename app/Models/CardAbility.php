@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property list<CostComponent> $cost
  * @property ?string $value
  */
-#[Fillable(['card_part_id', 'key', 'kind', 'name', 'display_name', 'reference_text', 'text', 'sort_order', 'cost', 'value'])]
+#[Fillable(['lock_version', 'card_part_id', 'key', 'kind', 'name', 'display_name', 'reference_text', 'text', 'sort_order', 'cost', 'value'])]
 class CardAbility extends CardRecord
 {
     use HasContentTranslations;

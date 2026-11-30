@@ -23,7 +23,7 @@ use stdClass;
  * @property int $lock_version
  * @property array<string, ProfileValue> $characteristics
  */
-#[Fillable(['card_id', 'key', 'role', 'name', 'subtitle', 'display_name', 'reference_flavor_text', 'flavor_text', 'sort_order', 'profile_version', 'characteristics'])]
+#[Fillable(['lock_version', 'card_id', 'key', 'role', 'name', 'subtitle', 'display_name', 'reference_flavor_text', 'flavor_text', 'sort_order', 'profile_version', 'characteristics'])]
 class CardPart extends CardRecord
 {
     use HasContentTranslations;

@@ -3,6 +3,7 @@
 namespace App\Filament\Support\Catalog;
 
 use App\Actions\Catalog\SaveTranslations;
+use App\Models\CardRecord;
 use App\Models\Catalog;
 use App\Models\ExpansionEdition;
 use App\Models\ExpansionRelease;
@@ -67,7 +68,7 @@ final class TranslationFields
             Hidden::make('edited'),
         ];
         foreach ($attributes as $attribute) {
-            $input = $attribute === 'description' ? Textarea::make($attribute)->rows(4) : TextInput::make($attribute)->maxLength(255);
+            $input = in_array($attribute, ['description', 'flavor_text', 'text'], true) ? Textarea::make($attribute)->rows(4) : TextInput::make($attribute)->maxLength(255);
             $fields[] = $input->label(__('admin.translation.'.$attribute))
                 ->visible(fn (Get $get): bool => filled($get('locale')) && ! $get('remove'))
                 ->disabled(fn (Get $get): bool => (bool) $get('suppress_'.$attribute))
@@ -132,6 +133,11 @@ final class TranslationFields
             $codes = [$locale];
             if ($languageId !== null && ($code = Language::query()->whereKey($languageId)->value('code')) !== null) {
                 $codes[] = $code;
+            }
+            if ($record instanceof CardRecord) {
+                $proposal = clone $record;
+                $proposal->fill($data);
+                $codes = [...$codes, ...ContentLanguageUsage::cardCodes($proposal)];
             }
             ContentLanguageUsage::lock($codes, $record->getConnection());
             $saved = $save($record, $data);

@@ -2,7 +2,13 @@
 
 namespace App\Models;
 
+use App\Support\Cards\CardProfileRules;
+use App\Support\Cards\CardPublicationRules;
+use App\Support\Cards\CardRecordRules;
+use App\Support\Cards\CardWriteLocks;
+use App\Support\Localization\ContentLanguageUsage;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Validation\ValidationException;
 
 /**
  * @property int $game_id
@@ -10,6 +16,47 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 abstract class CardRecord extends CatalogRecord
 {
+    public function delete(): ?bool
+    {
+        if (! $this->exists) {
+            return parent::delete();
+        }
+
+        try {
+            return $this->getConnection()->transaction(function (): ?bool {
+                $persisted = $this->newQuery()->find((int) $this->getRawOriginal('id'));
+                if ($persisted === null) {
+                    return null;
+                }
+                ContentLanguageUsage::lock(ContentLanguageUsage::cardCodes($persisted), $this->getConnection());
+                CardWriteLocks::acquire($persisted, []);
+                $printing = CardRecordRules::lockedPrintingLanguageOwner($persisted);
+                $query = $this->newQuery()->whereKey($persisted->id)->lockForUpdate();
+                if ($persisted instanceof CardPrintingLanguage || $persisted instanceof CardPrintingPart) {
+                    $query->where('printing_id', $printing?->id);
+                }
+                $row = $query->first();
+                if ($row === null) {
+                    return null;
+                }
+                if ($row instanceof CardPrintingLanguage && $printing !== null && CardProfileRules::usesPrintedLanguage($printing, $row->language_id)) {
+                    throw ValidationException::withMessages(['language_id' => __('validation.cards.snapshot_language_in_use')]);
+                }
+                $this->setRawAttributes($row->getAttributes(), sync: true);
+                $this->unsetRelations();
+                $deleted = parent::delete();
+                if ($deleted) {
+                    CardPublicationRules::assertAffectedBy($row);
+                }
+
+                return $deleted;
+            });
+        } catch (ValidationException $error) {
+            $this->exists = true;
+            throw $error;
+        }
+    }
+
     protected function setSourcesAttribute(mixed $value): void
     {
         $this->attributes['sources'] = json_encode($value, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);

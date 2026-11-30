@@ -1,6 +1,20 @@
 <?php
 
 return [
+    'cards' => [
+        'graph_changed' => 'Les rattachements ont changé pendant cette modification. Rechargez la fiche et réessayez.',
+        'edition_required' => 'Rattachez au moins une édition avant de publier.',
+        'language_required' => 'Déclarez au moins une langue imprimée.',
+        'default_required' => 'Renseignez au moins un côté et un état par défaut pour chaque côté.',
+        'placement_required' => 'Placez au moins une partie de règles sur cet objet jouable.',
+        'group_mismatch' => 'Les variantes publiées doivent partager la catégorie, les parties de règles et les identités de fragment.',
+        'source_required' => 'Indiquez une source pour cette affirmation.',
+        'distinct_members' => 'Un assemblage exige au moins deux membres distincts. Chaque contribution fonctionnelle doit être unique.',
+        'all_slots' => 'Renseignez tous les emplacements requis avant de publier.',
+        'result_placement' => 'Chaque membre doit contribuer une partie de règles du résultat.',
+        'version_conflict' => 'Rechargez cette fiche avant de modifier ses données structurées.',
+        'reference_not_placed' => 'Choisissez une référence placée sur l’impression source.',
+    ],
     'expansions' => [
         'title' => 'Extensions',
         'count' => ':count extension|:count extensions',

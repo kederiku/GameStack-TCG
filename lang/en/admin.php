@@ -2,6 +2,10 @@
 
 return [
     'translation' => [
+        'flavor_text' => 'Flavor text',
+        'text' => 'Ability text',
+        'suppress_flavor_text' => 'Leave the flavor text empty in this language, without fallback',
+        'suppress_text' => 'Leave the ability text empty in this language, without fallback',
         'heading' => 'Translation',
         'language' => 'Content language',
         'help' => 'Choose the language of the text to edit. Save your changes before switching languages.',

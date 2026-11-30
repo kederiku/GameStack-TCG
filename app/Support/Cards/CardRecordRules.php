@@ -58,14 +58,14 @@ final class CardRecordRules
         return isset(self::IDENTITIES[$record::class]);
     }
 
-    public static function lockPrintingLanguageOwner(CatalogRecord $proposal): ?CardPrinting
+    public static function lockedPrintingLanguageOwner(CatalogRecord $proposal): ?CardPrinting
     {
-        // Serialize transcriptions and language declarations with changes to the printing's language mode.
+        // CardWriteLocks holds this printing. Resolve its persisted identity even on partial models.
         if (! $proposal instanceof CardPrintingLanguage && ! $proposal instanceof CardPrintingPart) {
             return null;
         }
 
-        $printings = CardPrinting::on($proposal->getConnectionName())->lockForUpdate();
+        $printings = CardPrinting::on($proposal->getConnectionName());
         if ($proposal->exists) {
             $owner = $proposal->newQuery()->whereKey((int) $proposal->getRawOriginal('id'))->select('printing_id');
 
@@ -103,7 +103,7 @@ final class CardRecordRules
 
         if (array_key_exists('sources', $fields)) {
             $json = $attributes['sources'] ?? null;
-            CardSourceRules::validate($json);
+            CardSourceRules::validate($json, $record->getConnection()->getName());
             $data['sources'] = CardStructuredData::decodeContainer($json, 'sources', list: true);
         }
         if ($record instanceof CardAssembly) {
@@ -137,7 +137,7 @@ final class CardRecordRules
         $record->forceFill($data);
 
         match (true) {
-            $record instanceof Card => self::validateCard($record),
+            $record instanceof Card => null,
             $record instanceof CardPart => self::validatePart($record),
             $record instanceof CardAbility => self::validateAbility($record),
             $record instanceof CardRelation => self::validateRelation($record),
@@ -319,23 +319,31 @@ final class CardRecordRules
         };
     }
 
-    private static function validateCard(Card $card): void
+    public static function applyVersion(CardRecord $record, mixed $expectedVersion): void
     {
-        if (! $card->exists) {
-            // A profile write and the first reference for a game must serialize.
-            if ($card->game()->lockForUpdate()->first() === null) {
-                self::reject('game_id', 'catalog.exists');
-            }
+        $fields = match (true) {
+            $record instanceof CardPart => ['characteristics', 'profile_version'],
+            $record instanceof CardAbility => ['kind', 'name', 'reference_text', 'cost', 'value', 'sort_order'],
+            $record instanceof CardPrintingPart => ['printed_snapshot'],
+            default => [],
+        };
+        if ($fields === []) {
+            return;
         }
+        $original = $record->getRawOriginal('lock_version');
+        $version = $record->exists ? (int) $original : 1;
+        if ($record->exists && $record->isDirty($fields)) {
+            if (filter_var($expectedVersion, FILTER_VALIDATE_INT) !== $version) {
+                throw ValidationException::withMessages(['lock_version' => __('catalog.cards.version_conflict')]);
+            }
+            $version++;
+        }
+        $record->setAttribute('lock_version', $version);
     }
 
     private static function validatePart(CardPart $part): void
     {
-        $parent = $part->card();
-        if (! $part->exists) {
-            $parent->lockForUpdate();
-        }
-        $card = $parent->first();
+        $card = $part->card()->first();
         if ($card === null) {
             self::reject('card_id', 'catalog.exists');
         }
@@ -351,11 +359,7 @@ final class CardRecordRules
 
     private static function validateAbility(CardAbility $ability): void
     {
-        $parent = $ability->cardPart();
-        if (! $ability->exists) {
-            $parent->lockForUpdate();
-        }
-        $part = $parent->first();
+        $part = $ability->cardPart()->first();
         if ($part === null) {
             self::reject('card_part_id', 'catalog.exists');
         }
@@ -432,11 +436,7 @@ final class CardRecordRules
 
     private static function validateState(CardPrintingState $state): void
     {
-        $parent = $state->side();
-        if (! $state->exists) {
-            $parent->lockForUpdate();
-        }
-        $side = $parent->first();
+        $side = $state->side()->first();
         if ($side === null) {
             self::reject('side_id', 'catalog.exists');
         }
@@ -450,11 +450,7 @@ final class CardRecordRules
 
     private static function validatePlacement(CardPrintingPart $placement): void
     {
-        $parent = $placement->state();
-        if (! $placement->exists) {
-            $parent->lockForUpdate();
-        }
-        $state = $parent->first();
+        $state = $placement->state()->first();
         if ($state === null) {
             self::reject('state_id', 'catalog.exists');
         }
@@ -582,11 +578,7 @@ final class CardRecordRules
 
     private static function validateMember(CardAssemblyMember $member): void
     {
-        $parent = $member->assembly();
-        if (! $member->exists) {
-            $parent->lockForUpdate();
-        }
-        $assembly = $parent->first();
+        $assembly = $member->assembly()->first();
         if ($assembly === null) {
             self::reject('assembly_id', 'catalog.exists');
         }

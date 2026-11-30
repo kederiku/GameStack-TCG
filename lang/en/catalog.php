@@ -1,6 +1,20 @@
 <?php
 
 return [
+    'cards' => [
+        'graph_changed' => 'The owners changed during this edit. Reload and try again.',
+        'edition_required' => 'Attach at least one edition before publishing.',
+        'language_required' => 'Declare at least one printed language.',
+        'default_required' => 'Provide at least one side and a default state for each side.',
+        'placement_required' => 'Place at least one rules part on this playable object.',
+        'group_mismatch' => 'Published variants must share their object type, rules parts and fragment identities.',
+        'source_required' => 'Provide a source for this claim.',
+        'distinct_members' => 'An assembly requires at least two distinct members. Each functional contribution must be unique.',
+        'all_slots' => 'Fill all required slots before publishing.',
+        'result_placement' => 'Each member must contribute a rules part of the result.',
+        'version_conflict' => 'Reload this record before editing its structured data.',
+        'reference_not_placed' => 'Choose a reference placed on the source printing.',
+    ],
     'expansions' => [
         'title' => 'Expansions',
         'count' => ':count expansion|:count expansions',

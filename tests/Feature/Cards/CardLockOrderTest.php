@@ -87,7 +87,7 @@ class CardLockOrderTest extends TestCase
                 return;
             }
             foreach (['card_printings', 'card_printing_parts'] as $table) {
-                if (str_starts_with($query->sql, 'select * from "'.$table.'"')) {
+                if (str_contains($query->sql, 'from "'.$table.'"')) {
                     $rowLocks[] = $table;
                 }
             }
@@ -95,7 +95,7 @@ class CardLockOrderTest extends TestCase
         $this->assertSame('gamestackr_testing', $writer->scalar('SELECT current_database()'));
         $this->assertSame($this->isolatedSchema, $writer->scalar('SELECT current_schema()'));
 
-        $projected = CardPrintingPart::on('card_lock_order')->select('id')->findOrFail($placement->id);
+        $projected = CardPrintingPart::on('card_lock_order')->select('id', 'lock_version')->findOrFail($placement->id);
         $projected->printed_snapshot = [
             'version' => 1,
             'fields' => ['name' => ['status' => 'known', 'value' => [
