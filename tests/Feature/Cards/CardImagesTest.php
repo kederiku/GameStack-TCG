@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\BuildsCards;
 use Tests\Concerns\UsesIsolatedSchema;
 use Tests\TestCase;
@@ -191,6 +192,85 @@ class CardImagesTest extends TestCase
         $this->assertSame($back->side_id, $image->fresh()->side_id);
         $this->assertSame($path, $image->fresh()->image);
         $this->assertSame([$path], CatalogImages::disk()->allFiles());
+    }
+
+    public static function imageArrayPatchEntrypoints(): array
+    {
+        return [
+            'fill and save' => [fn (CardImage $image, array $data) => $image->fill($data)->save()],
+            'update or fail' => [fn (CardImage $image, array $data) => $image->updateOrFail($data)],
+            'quiet update' => [fn (CardImage $image, array $data) => $image->updateQuietly($data)],
+            'query update or create' => [fn (CardImage $image, array $data) => CardImage::query()->updateOrCreate(['id' => $image->id], $data)],
+            'related update or create' => [fn (CardImage $image, array $data) => $image->printing->images()->updateOrCreate(['id' => $image->id], $data)],
+        ];
+    }
+
+    #[DataProvider('imageArrayPatchEntrypoints')]
+    public function test_explicit_surface_fields_survive_array_writes(Closure $write): void
+    {
+        $printing = $this->printingFixture();
+        $front = $printing->sides()->sole()->states()->sole();
+        $back = $printing->sides()->create(['side' => 'back'])->states()->create(['key' => 'standard', 'is_default' => true]);
+        $image = $this->upload($printing, ['state_id' => $front->id]);
+
+        $this->invalid('state_id', fn () => $write($image, ['state_id' => $back->id, 'side_id' => $front->side_id]));
+        $this->assertSame($front->id, $image->fresh()->state_id);
+        $this->assertSame($front->side_id, $image->fresh()->side_id);
+
+        $write($image, ['side_id' => $front->side_id, 'credit' => 'Initial credit']);
+        $write($image, ['state_id' => $back->id]);
+        $write($image, ['credit' => 'Updated credit']);
+        $current = $image->fresh();
+        $this->assertSame($back->id, $current->state_id);
+        $this->assertSame($back->side_id, $current->side_id);
+        $this->assertSame('Updated credit', $current->credit);
+        $this->assertSame($image->image, $current->image);
+    }
+
+    public function test_saved_array_inputs_do_not_reappear_in_a_later_metadata_patch(): void
+    {
+        $printing = $this->printingFixture();
+        $front = $printing->sides()->sole()->states()->sole();
+        $back = $printing->sides()->create(['side' => 'back'])->states()->create(['key' => 'standard', 'is_default' => true]);
+        $image = $this->upload($printing, ['state_id' => $front->id, 'side_id' => $front->side_id]);
+        $image = $this->saveCatalog($image, ['state_id' => $front->id, 'side_id' => $front->side_id, 'credit' => 'Catalogue']);
+        $this->assertTrue($image->fresh()->update(['state_id' => $back->id]));
+
+        $this->assertTrue($image->fill(['credit' => 'Stale editor'])->save());
+        $this->assertSame($back->id, $image->fresh()->state_id);
+        $this->assertSame($back->side_id, $image->fresh()->side_id);
+
+        $this->assertTrue($image->fill(['state_id' => $back->id, 'side_id' => $back->side_id])->save());
+        $this->assertTrue($image->fresh()->update(['state_id' => $front->id]));
+        $this->assertTrue($image->updateOrFail(['credit' => 'Another edit']));
+        $this->assertSame($front->id, $image->fresh()->state_id);
+        $this->assertSame($front->side_id, $image->fresh()->side_id);
+
+        $image->fill(['state_id' => $front->id, 'side_id' => $front->side_id])->refresh();
+        $this->assertTrue($image->fresh()->update(['state_id' => $back->id]));
+        $this->assertTrue($image->update(['credit' => 'After refresh']));
+        $this->assertSame($back->id, $image->fresh()->state_id);
+        $this->assertSame($back->side_id, $image->fresh()->side_id);
+    }
+
+    public function test_a_cancelled_metadata_save_does_not_resubmit_the_surface(): void
+    {
+        $printing = $this->printingFixture();
+        $front = $printing->sides()->sole()->states()->sole();
+        $back = $printing->sides()->create(['side' => 'back'])->states()->create(['key' => 'standard', 'is_default' => true]);
+        $image = $this->upload($printing, ['state_id' => $front->id]);
+        $cancel = true;
+        CardImage::saving(function () use (&$cancel): bool {
+            return ! $cancel;
+        });
+
+        $this->assertFalse($image->update(['credit' => 'Cancelled']));
+        $cancel = false;
+        $this->assertTrue($image->fresh()->update(['state_id' => $back->id]));
+        $this->assertTrue($image->update(['credit' => 'Retried']));
+        $this->assertSame($back->id, $image->fresh()->state_id);
+        $this->assertSame($back->side_id, $image->fresh()->side_id);
+        $this->assertSame('Retried', $image->fresh()->credit);
     }
 
     public function test_a_language_used_only_in_an_image_source_cannot_be_deleted(): void

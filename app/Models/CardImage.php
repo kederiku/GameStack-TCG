@@ -46,25 +46,41 @@ class CardImage extends CardRecord
         'sort_order' => 0,
     ];
 
+    /** @var array<string, true> */
+    private array $submittedSurfaceFields = [];
+
     /** @return array<string, string> */
     protected function casts(): array
     {
         return ['sources' => 'array', 'sort_order' => 'integer'];
     }
 
-    /**
-     * @param  array<string, mixed>  $attributes
-     * @param  array<string, mixed>  $options
-     */
-    public function update(array $attributes = [], array $options = []): bool
+    /** @param array<string, mixed> $attributes */
+    public function fill(array $attributes): static
     {
-        if (! $this->exists) {
-            return false;
+        parent::fill($attributes);
+
+        foreach (['side_id', 'state_id'] as $field) {
+            if (array_key_exists($field, $attributes) && $this->isFillable($field)) {
+                $this->submittedSurfaceFields[$field] = true;
+            }
         }
 
-        $submittedSurface = array_intersect_key($attributes, ['side_id' => true, 'state_id' => true]);
+        return $this;
+    }
 
-        return $this->fill($attributes)->savePendingAttributes($options, array_keys($submittedSurface));
+    /** @param array<string, mixed> $options */
+    public function save(array $options = []): bool
+    {
+        return $this->savePendingAttributes($options, array_keys($this->submittedSurfaceFields));
+    }
+
+    public function syncOriginal(): static
+    {
+        // A saved or refreshed model starts with a fresh set of submitted fields.
+        $this->submittedSurfaceFields = [];
+
+        return parent::syncOriginal();
     }
 
     /** @return BelongsTo<CardPrinting, $this> */

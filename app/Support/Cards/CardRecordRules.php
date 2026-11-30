@@ -136,7 +136,10 @@ final class CardRecordRules
 
         // Sources and external references retain the JSON container shapes just validated.
         unset($data['sources'], $data['external_references']);
-        $record->forceFill($data);
+        // These values fill out the validated row. The submitted fields are tracked separately.
+        foreach ($data as $field => $value) {
+            $record->setAttribute($field, $value);
+        }
 
         match (true) {
             $record instanceof Card => null,
