@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Fiche carte — Maquette GamestackrTCG</title>
+    <style>
+        :root {
+            --background: #181e29;
+            --foreground: #f3f6fb;
+            --card: #212937;
+            --secondary: #283244;
+            --muted: #a9b6cb;
+            --border: #344056;
+            --ring: #86b9ff;
+            --warm: #f3bb72;
+            --warm-surface: #302b29;
+            --deep: #151b25;
+            color-scheme: dark;
+            font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+            color: var(--foreground);
+            background: var(--background);
+            font-synthesis: none;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; }
+        button, summary { cursor: pointer; }
+        button { color: inherit; font: inherit; }
+        :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+        [hidden] { display: none !important; }
+        h1, h2, p, figure, dl, dd, blockquote { margin: 0; }
+        .icon {
+            width: 1.125rem;
+            height: 1.125rem;
+            flex: none;
+            vertical-align: middle;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.65;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+        .wrap { width: min(100% - 3rem, 70.5rem); margin-inline: auto; }
+        .masthead { border-bottom: 1px solid var(--border); background: var(--deep); }
+        .masthead-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            min-height: 4.15rem;
+        }
+        .brand { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
+        .brand-name {
+            font-family: 'Big Shoulders Display', 'Arial Narrow', system-ui, sans-serif;
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: -.065em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+        .brand-tag {
+            display: grid;
+            width: .95rem;
+            height: 1.55rem;
+            place-items: center;
+            border-radius: 2px;
+            color: var(--background);
+            background: var(--warm);
+            font-size: .58rem;
+            font-weight: 900;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+        .masthead-label { color: var(--muted); font-size: .875rem; }
+        .demo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .8rem 1.25rem;
+            margin-block: 1.35rem 1.8rem;
+            padding: .62rem .7rem .62rem 1rem;
+            border: 1px solid #604d3c;
+            border-radius: .625rem;
+            background: var(--warm-surface);
+        }
+        .demo-label { display: flex; align-items: center; gap: .6rem; color: #f1c994; font-size: .84rem; }
+        .demo-controls, .face-controls { display: flex; flex-wrap: wrap; gap: .3rem; }
+        .segmented {
+            min-height: 2.45rem;
+            padding: .38rem .75rem;
+            border: 1px solid transparent;
+            border-radius: .42rem;
+            background: transparent;
+            color: var(--muted);
+            font-size: .85rem;
+            font-weight: 650;
+        }
+        .segmented:hover { color: var(--foreground); background: var(--secondary); }
+        .segmented[aria-pressed='true'] {
+            color: var(--warm);
+            background: #f3bb7214;
+            border-color: #f3bb7270;
+        }
+        .breadcrumbs {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .45rem;
+            margin-bottom: 1.2rem;
+            color: var(--muted);
+            font-size: .875rem;
+        }
+        .breadcrumbs .icon { width: .9rem; height: .9rem; opacity: .72; }
+        .breadcrumbs [aria-current] { color: var(--foreground); }
+        .card-layout {
+            display: grid;
+            grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr);
+            grid-template-areas: 'media identity' 'media details';
+            align-items: start;
+            column-gap: clamp(1.4rem, 4vw, 3.15rem);
+            row-gap: 1.15rem;
+            padding-bottom: 4rem;
+        }
+        .identity { grid-area: identity; min-width: 0; padding-top: .15rem; }
+        .media { grid-area: media; display: grid; gap: 1rem; min-width: 0; }
+        .details { grid-area: details; display: grid; align-content: start; gap: 1.05rem; min-width: 0; }
+        .identity-context {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .35rem .6rem;
+            margin-bottom: .55rem;
+            font-size: .83rem;
+            font-weight: 650;
+        }
+        .identity-context span:first-child { color: var(--warm); }
+        .identity-context span + span { color: var(--muted); }
+        h1 {
+            max-width: 17ch;
+            font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+            font-size: clamp(2.12rem, 4.15vw, 3.55rem);
+            font-weight: 780;
+            letter-spacing: -.055em;
+            line-height: 1.03;
+            text-wrap: balance;
+            overflow-wrap: anywhere;
+        }
+        .subtitle { margin-top: .45rem; color: var(--muted); font-size: 1.13rem; }
+        .card-stage {
+            display: grid;
+            justify-items: center;
+            min-width: 0;
+            padding: clamp(1.25rem, 3.4vw, 2.5rem) 1rem 1.02rem;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: .8rem;
+            background:
+                radial-gradient(ellipse at 50% 40%, var(--stage, #2f4e52) 0%, transparent 67%),
+                linear-gradient(153deg, #242d3c, #1a212d 69%);
+        }
+        .zoom-trigger {
+            display: grid;
+            justify-items: center;
+            gap: 1rem;
+            width: min(100%, 18.6rem);
+            padding: 0;
+            border: 0;
+            border-radius: .85rem;
+            background: transparent;
+        }
+        .card-image {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            aspect-ratio: 5 / 7;
+            border-radius: 5%;
+            box-shadow: 0 1.25rem 2.4rem #080b1090, 0 .22rem .5rem #080b10aa;
+        }
+        .zoom-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            min-height: 2rem;
+            color: #dce4ef;
+            font-size: .85rem;
+            font-weight: 620;
+        }
+        .zoom-trigger:hover .zoom-hint { color: var(--warm); }
+        .face-controls {
+            justify-content: center;
+            margin-top: .75rem;
+            padding: .2rem;
+            border: 1px solid var(--border);
+            border-radius: .63rem;
+            background: var(--deep);
+        }
+        .face-controls .segmented { min-width: 5.8rem; }
+        .card-panel { border: 1px solid var(--border); border-radius: .72rem; background: var(--card); }
+        .edition {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) auto minmax(0, 1fr);
+            margin-top: 1.1rem;
+            padding: .9rem 1rem;
+            gap: .62rem 1rem;
+        }
+        dt { color: var(--muted); font-size: .78rem; font-weight: 550; }
+        dd { margin-top: .24rem; font-size: .9rem; font-weight: 650; overflow-wrap: anywhere; }
+        .number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .variants h2, .rules h2 { font-size: 1.02rem; font-weight: 720; }
+        .variant-grid {
+            display: grid;
+            grid-template-columns: repeat(var(--variant-count, 3), minmax(0, 1fr));
+            gap: .55rem;
+            margin-top: .65rem;
+        }
+        .variant-option {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: start;
+            gap: .54rem;
+            min-height: 4.4rem;
+            padding: .7rem .6rem;
+            border: 1px solid var(--border);
+            border-radius: .55rem;
+            background: var(--card);
+            text-align: left;
+        }
+        .variant-option:hover { background: var(--secondary); }
+        .variant-option[aria-pressed='true'] {
+            border-color: var(--warm);
+            background: var(--warm-surface);
+        }
+        .variant-option .variant-indicator {
+            width: .85rem;
+            height: .85rem;
+            margin-top: .13rem;
+            border: 1px solid var(--muted);
+            border-radius: 50%;
+        }
+        .variant-option[aria-pressed='true'] .variant-indicator {
+            border-color: var(--warm);
+            background: radial-gradient(circle, var(--warm) 0 35%, transparent 39%);
+        }
+        .variant-name { display: block; font-size: .84rem; font-weight: 690; line-height: 1.26; }
+        .variant-reference { display: block; margin-top: .28rem; color: var(--muted); font-size: .74rem; line-height: 1.3; }
+        .rules { padding: .95rem 1rem 1rem; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.8rem), 1fr));
+            gap: .42rem;
+            margin-block: .73rem .9rem;
+        }
+        .stat { padding: .54rem .64rem; border: 1px solid #374359; border-radius: .48rem; background: var(--deep); }
+        .stat dd { font-size: .93rem; }
+        .stat .number-stat { color: var(--warm); font-size: 1.25rem; line-height: 1.12; }
+        .effects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+        .effect { padding: .73rem 0; border-bottom: 1px solid var(--border); }
+        .effect:last-child { padding-bottom: 0; border-bottom: 0; }
+        .effect-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .6rem; }
+        .effect-name { margin-right: auto; font-size: .91rem; font-weight: 720; }
+        .effect-cost { color: #c4d1e6; font-size: .77rem; }
+        .effect-result { min-width: 2.2rem; text-align: right; color: var(--warm); font-weight: 750; font-variant-numeric: tabular-nums; }
+        .effect-text { margin-top: .25rem; color: #d4deed; line-height: 1.51; font-size: .87rem; }
+        .flavor { padding: .85rem 1rem; border-inline-start: 2px solid #775c43; background: #1b222e; border-radius: 0 .45rem .45rem 0; }
+        .flavor h2 { color: var(--muted); font-size: .78rem; font-weight: 650; }
+        .flavor blockquote { margin-top: .35rem; font-size: .95rem; font-style: italic; color: #e5ebf4; line-height: 1.48; }
+        .printing summary {
+            display: flex;
+            align-items: center;
+            gap: .48rem;
+            min-height: 3rem;
+            padding: .72rem .92rem;
+            list-style: none;
+            font-size: .84rem;
+            font-weight: 700;
+        }
+        .printing summary::-webkit-details-marker { display: none; }
+        .printing summary:hover { color: var(--warm); }
+        .printing summary .printing-icon { color: var(--muted); }
+        .printing .chevron-down { margin-left: auto; }
+        .printing[open] .chevron-down { transform: rotate(180deg); }
+        .printing-body { padding: 0 .92rem .9rem; }
+        .printing-data { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem .7rem; }
+        .printing-data dd { font-size: .83rem; }
+        .printing-source {
+            margin-top: .7rem;
+            padding-top: .6rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: .79rem;
+            line-height: 1.45;
+        }
+        dialog {
+            width: min(calc(100% - 1.5rem), 35rem);
+            max-height: calc(100dvh - 1.5rem);
+            padding: .85rem 1rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: .9rem;
+            background: var(--card);
+            color: var(--foreground);
+        }
+        dialog::backdrop { background: #090c13da; }
+        .dialog-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
+        .dialog-top h2 { font-size: .96rem; }
+        .close-zoom {
+            display: grid;
+            min-width: 2.65rem;
+            min-height: 2.65rem;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: .5rem;
+            background: var(--deep);
+        }
+        .close-zoom:hover { color: var(--warm); }
+        .zoomed-image { width: min(100%, 27rem, calc((100dvh - 7rem) * 5 / 7)); margin-inline: auto; }
+
+        @media (max-width: 60rem) {
+            .edition { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .variant-option { grid-template-columns: 1fr; gap: .38rem; }
+        }
+        @media (max-width: 43rem) {
+            .wrap { width: calc(100% - 2rem); }
+            .masthead-inner { min-height: 3.55rem; }
+            .masthead-label { display: none; }
+            .demo { align-items: start; flex-direction: column; padding: .7rem .65rem; margin-block: .85rem 1.15rem; }
+            .demo-label { font-size: .78rem; }
+            .demo-controls { width: 100%; }
+            .demo-controls .segmented { flex: 1; padding-inline: .38rem; }
+            .breadcrumbs { margin-bottom: .75rem; }
+            .card-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'identity' 'media' 'details'; }
+            .identity { padding-top: 0; }
+            .card-stage { padding-block: 1.2rem .65rem; }
+            .zoom-trigger { width: min(76%, 15.2rem); gap: .7rem; }
+            .variant-option { grid-template-columns: auto minmax(0, 1fr); }
+        }
+        @media (max-width: 29rem) {
+            .variant-option { min-height: 3.25rem; }
+            .variant-grid { grid-template-columns: minmax(0, 1fr); }
+            .variant-option > span:last-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; }
+            .variant-reference { margin-top: 0; }
+        }
+    </style>
+</head>
+<body>
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute; overflow:hidden">
+        <symbol id="icon-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-5.3 8.1A1.9 1.9 0 0 0 6.3 21h11.4a1.9 1.9 0 0 0 1.6-2.9L14 10V3M7.5 15h9"/></symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+        <symbol id="icon-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="icon-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15 15 4.5 4.5M7.8 10.5h5.4m-2.7-2.7v5.4"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="17" rx="2"/><path d="M16 21H6a2 2 0 0 1-2-2V7m6 2h7m-7 4h7"/></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    </svg>
+
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <div class="brand" aria-label="GamestackrTCG">
+                <span class="brand-name" aria-hidden="true">GameStackr</span>
+                <span class="brand-tag" aria-hidden="true">TCG</span>
+            </div>
+            <span class="masthead-label">Catalogue de cartes</span>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <aside class="demo" aria-label="Contrôles de la maquette">
+            <p class="demo-label"><svg class="icon" aria-hidden="true"><use href="#icon-flask"/></svg>Maquette — cartes et visuels de démonstration fictifs</p>
+            <div class="demo-controls" role="group" aria-label="Jeu de démonstration">
+                <button class="segmented" type="button" data-game="pokemon" aria-pressed="true" aria-controls="card-detail">Pokémon</button>
+                <button class="segmented" type="button" data-game="magic" aria-pressed="false" aria-controls="card-detail">Magic</button>
+                <button class="segmented" type="button" data-game="lorcana" aria-pressed="false" aria-controls="card-detail">Lorcana</button>
+            </div>
+        </aside>
+
+        <main id="card-detail">
+            <p class="breadcrumbs" aria-label="Emplacement dans le catalogue">
+                <span>Cartes</span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+                <span id="path-game"></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+                <span id="path-set" aria-current="page"></span>
+            </p>
+            <article class="card-layout" aria-labelledby="card-name">
+                <header class="identity">
+                    <p class="identity-context"><span id="card-game"></span><span id="card-format"></span></p>
+                    <h1 id="card-name"></h1>
+                    <p class="subtitle" id="card-subtitle" hidden></p>
+                    <dl class="card-panel edition" id="edition"></dl>
+                </header>
+
+                <section class="media" aria-label="Visuel et impression de la carte">
+                    <figure class="card-stage" id="card-stage">
+                        <button class="zoom-trigger" id="zoom-trigger" type="button" aria-haspopup="dialog" aria-controls="image-dialog">
+                            <span class="card-image" id="card-image" aria-hidden="true"></span>
+                            <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#icon-zoom"/></svg>Agrandir le visuel</span>
+                        </button>
+                        <div class="face-controls" id="face-controls" role="group" aria-label="Face de la carte" hidden>
+                            <button class="segmented" type="button" data-face="0" aria-pressed="true" aria-controls="card-name card-image game-rules">Recto</button>
+                            <button class="segmented" type="button" data-face="1" aria-pressed="false" aria-controls="card-name card-image game-rules">Verso</button>
+                        </div>
+                    </figure>
+                    <details class="card-panel printing" id="printing">
+                        <summary>
+                            <svg class="icon printing-icon" aria-hidden="true"><use href="#icon-print"/></svg>
+                            Informations d’impression
+                            <svg class="icon chevron-down" aria-hidden="true"><use href="#icon-down"/></svg>
+                        </summary>
+                        <div class="printing-body">
+                            <dl class="printing-data" id="printing-data"></dl>
+                            <p class="printing-source" id="printing-source"></p>
+                        </div>
+                    </details>
+                </section>
+
+                <div class="details">
+                    <section class="variants" aria-labelledby="variants-heading">
+                        <h2 id="variants-heading">Variantes</h2>
+                        <div class="variant-grid" id="variants" role="group" aria-labelledby="variants-heading"></div>
+                    </section>
+                    <section class="rules card-panel" id="game-rules" aria-labelledby="rules-heading">
+                        <h2 id="rules-heading">Règles de jeu</h2>
+                        <dl class="stats" id="stats"></dl>
+                        <ol class="effects" id="effects" aria-label="Effets dans l’ordre de la carte"></ol>
+                    </section>
+                    <section class="flavor" aria-labelledby="flavor-heading">
+                        <h2 id="flavor-heading">Texte d’ambiance</h2>
+                        <blockquote id="flavor"></blockquote>
+                    </section>
+                </div>
+            </article>
+            <p id="selection-status" class="sr-only" role="status"></p>
+        </main>
+    </div>
+
+    <dialog id="image-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-top">
+            <h2 id="dialog-title"></h2>
+            <button class="close-zoom" type="button" aria-label="Fermer le zoom" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+        </div>
+        <div class="card-image zoomed-image" id="zoomed-image" aria-hidden="true"></div>
+    </dialog>
+
+    <noscript><p class="wrap">JavaScript est nécessaire pour explorer les exemples de la maquette.</p></noscript>
+    <script>
+        // Toutes les cartes, extensions et sources affichées sont fictives.
+        const art = {
+            tide: {
+                stage: '#2a525a', frame: '#9fc5bf', top: '#285b70', bottom: '#0c303a', light: '#d9f5dc', tint: '#73bdb1', warm: '#f7bb83',
+                shapes: `<path d="M-12 177C40 132 70 193 114 167s92-30 138 6v82H-12Z" fill="var(--art-bottom)"/>
+                    <path d="M-8 190c42-40 66 10 114-3 56-16 63-44 146-2M-8 205c47-32 73 14 119-1 52-17 81-27 136-8M-8 219c43-16 71 13 113 0 65-20 94-15 148-11M-8 233c57-4 69 9 110 0s94-18 145-11" fill="none" stroke="var(--art-tint)" stroke-opacity=".65" stroke-width="1.1"/>
+                    <circle cx="120" cy="104" r="62" fill="none" stroke="var(--art-tint)" stroke-opacity=".5"/>
+                    <circle cx="120" cy="104" r="48" fill="none" stroke="var(--art-tint)" stroke-opacity=".5" stroke-dasharray="2 6"/>
+                    <path d="M119 39c-12 34-35 53-35 77a35 35 0 0 0 70 0c0-24-23-42-35-77Z" fill="var(--art-light)"/>
+                    <path d="M119 39c-3 51 14 58 14 81 0 13-6 23-14 31a35 35 0 0 0 35-35c0-24-23-42-35-77Z" fill="var(--art-tint)"/>
+                    <path d="M97 118c0 14 11 23 19 25" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M166 71v23m-12-11h24M66 111v15m-7.5-7.5h15M185 140v10m-5-5h10" stroke="var(--art-warm)" stroke-width="1.4"/>
+                    <circle cx="179" cy="56" r="2" fill="var(--art-warm)"/><circle cx="51" cy="83" r="2.5" fill="var(--art-light)"/>`,
+            },
+            coral: {
+                stage: '#524659', frame: '#d5ad9e', top: '#745788', bottom: '#272c52', light: '#ffe4c2', tint: '#c487ab', warm: '#ffe5a1',
+                shapes: `<circle cx="132" cy="102" r="64" fill="none" stroke="var(--art-tint)" stroke-width="1.2"/>
+                    <circle cx="132" cy="102" r="52" fill="var(--art-warm)" opacity=".86"/>
+                    <path d="M42 160 79 97l24 44 44-67 55 86 54 25H-10Z" fill="var(--art-bottom)"/>
+                    <path d="m79 97 12 22-11-6-9 2Zm68-23 23 36-19-9-12 5-9-6Z" fill="var(--art-light)" opacity=".83"/>
+                    <path d="M-5 185c77-31 61 36 133 10 42-16 74-35 118-17v66H-5Z" fill="var(--art-tint)"/>
+                    <path d="M-4 204c61-20 72 18 129 2 46-14 76-24 122-17M-4 219c62-16 80 18 134-1 50-17 78-22 116-15M-4 234c69-8 102 8 143-4 46-14 63-13 108-13" fill="none" stroke="var(--art-bottom)" stroke-width="1.15"/>
+                    <path d="M40 54v19m-9.5-9.5h19M184 133v21m-10.5-10.5h21" stroke="var(--art-light)" stroke-width="1.3"/>
+                    <circle cx="207" cy="59" r="2" fill="var(--art-warm)"/><circle cx="65" cy="62" r="2" fill="var(--art-warm)"/>`,
+            },
+            gate: {
+                stage: '#554238', frame: '#d4b788', top: '#90704e', bottom: '#262938', light: '#ffe2a9', tint: '#be7e5a', warm: '#f1b483',
+                shapes: `<circle cx="120" cy="103" r="70" fill="none" stroke="var(--art-warm)" stroke-width="1.2" opacity=".65"/>
+                    <path d="M-5 171 51 132l25 20L120 60l51 93 25-17 49 33v75H-5Z" fill="var(--art-bottom)"/>
+                    <path d="M88 184v-75l32-41 32 41v75Zm10 0v-67l22-33 22 33v67Z" fill="var(--art-warm)" fill-rule="evenodd"/>
+                    <path d="M112 183v-65l8-12 8 12v65" fill="var(--art-light)"/>
+                    <path d="M-15 238 95 181h50l110 57M31 239l79-58m21 0 80 58M120 181v58M3 228h234M27 216h186M52 203h136M75 192h90" stroke="var(--art-tint)" stroke-width="1.15" fill="none"/>
+                    <path d="M64 74v18m-9-9h18m113-10v14m-7-7h14" stroke="var(--art-light)" stroke-width="1.2"/>`,
+            },
+            passage: {
+                stage: '#403c60', frame: '#b9aed6', top: '#606290', bottom: '#211f45', light: '#e4ecff', tint: '#9791cf', warm: '#efb3ae',
+                shapes: `<circle cx="120" cy="112" r="70" fill="none" stroke="var(--art-tint)" opacity=".58"/>
+                    <ellipse cx="120" cy="112" rx="89" ry="56" transform="rotate(-30 120 112)" fill="none" stroke="var(--art-light)" opacity=".5"/>
+                    <path d="M120 48 167 111 120 180 72 111Z" fill="var(--art-light)"/>
+                    <path d="M120 48v132l47-69Z" fill="var(--art-tint)"/>
+                    <path d="m120 75 29 36-29 40-28-40Z" fill="var(--art-bottom)"/>
+                    <path d="M120 87v48m-20-24h40m-59 77v15m-7.5-7.5h15M179 57v20m-10-10h20" stroke="var(--art-warm)" stroke-width="1.45"/>
+                    <path d="M-5 221c64-39 113 16 167-10 33-16 54-19 83-11M-5 235c65-39 113 16 167-10 33-16 54-19 83-11" fill="none" stroke="var(--art-tint)" stroke-width="1.2"/>`,
+            },
+            reef: {
+                stage: '#2e4c60', frame: '#a8c6d5', top: '#396b89', bottom: '#15334d', light: '#deeff4', tint: '#76a7bb', warm: '#f6cc9c',
+                shapes: `<circle cx="133" cy="93" r="58" fill="none" stroke="var(--art-light)" stroke-opacity=".5"/>
+                    <path d="M-10 157 52 114l37 24 45-18 38 26 40-37 37 25v114H-10Z" fill="var(--art-bottom)" opacity=".64"/>
+                    <path d="M-10 177c45 33 84-23 120-2s67 25 140-10v85H-10Z" fill="var(--art-bottom)"/>
+                    <path d="M77 190c2-31-20-37-21-63m15 41c14-15 8-24 21-31m-22 24c-9-3-18-4-24-10m126 43c4-31 31-32 31-58m-21 34c-7-9-6-16-14-21" fill="none" stroke="var(--art-tint)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M128 44c6 21 19 36 40 41-21 5-34 20-40 41-6-21-19-36-40-41 21-5 34-20 40-41Z" fill="var(--art-light)"/>
+                    <path d="M128 58v54m-26-27h52m-89-9v19m-9.5-9.5h19m119 12v15m-7.5-7.5h15" stroke="var(--art-warm)" stroke-width="1.5"/>
+                    <path d="M-8 208c54 28 73-27 120-7s76 19 136-7M-8 223c49 23 81-25 123-7s75 15 133-7" fill="none" stroke="var(--art-tint)" stroke-opacity=".8"/>`,
+            },
+            prism: {
+                stage: '#51446a', frame: '#c9b7df', top: '#75598e', bottom: '#302745', light: '#f5d7f7', tint: '#ce91c7', warm: '#ffdbb4',
+                shapes: `<path d="M7 235 74 80l39 154M119 236l41-175 76 174" fill="none" stroke="var(--art-tint)" stroke-width="1.1"/>
+                    <circle cx="119" cy="112" r="73" fill="none" stroke="var(--art-light)" opacity=".4"/>
+                    <circle cx="119" cy="112" r="57" fill="none" stroke="var(--art-light)" opacity=".4" stroke-dasharray="2 5"/>
+                    <path d="M119 54 165 113l-46 61-45-61Z" fill="var(--art-light)"/>
+                    <path d="M119 54v120l46-61Z" fill="var(--art-tint)"/>
+                    <path d="M119 76v74m-37-37h74" fill="none" stroke="var(--art-bottom)" opacity=".62"/>
+                    <path d="M-6 218c73-63 99 27 166-2 34-14 45-27 85-24v51H-6Z" fill="var(--art-bottom)"/>
+                    <path d="M-4 229c70-50 100 23 165-4 32-14 54-24 87-24" fill="none" stroke="var(--art-tint)"/>
+                    <path d="M42 79v21m-10.5-10.5h21m137-9.5v18m-9-9h18m-1 57v10m-5-5h10" stroke="var(--art-warm)" stroke-width="1.45"/>`,
+            },
+        };
+
+        const games = {
+            pokemon: {
+                name: 'Pokémon', set: 'Éclats de l’horizon',
+                faces: [{
+                    name: 'Nacrelune', format: 'Pokémon de base',
+                    stats: [['Points de vie', '90', true], ['Type', 'Eau'], ['Faiblesse', 'Électrique ×2'], ['Retraite', '1 Énergie']],
+                    effects: [
+                        { name: 'Brume douce', cost: '1 Énergie Eau', result: '20', text: 'Soignez 10 dégâts de ce Pokémon.' },
+                        { name: 'Onde lunaire', cost: '1 Énergie Eau + 1 Incolore', result: '50', text: 'Lancez une pièce. Si c’est face, le Pokémon Actif de votre adversaire est maintenant Endormi.' },
+                    ],
+                    flavor: 'Quand la mer se retire, une lueur reste accrochée aux récifs.',
+                }],
+                variants: [
+                    { name: 'Standard', number: '024/108', rarity: 'Peu commune', finish: 'Non holographique', artist: 'Atelier Aster', art: ['tide'] },
+                    { name: 'Holo estampillée', number: '024/108', rarity: 'Peu commune', finish: 'Holographique', stamp: 'Avant-première fictive', artist: 'Atelier Aster', foil: true, art: ['tide'] },
+                    { name: 'Illustration alternative', number: '107/108', rarity: 'Illustration rare', finish: 'Holographique', artist: 'Atelier Corail', foil: true, art: ['coral'] },
+                ],
+            },
+            magic: {
+                name: 'Magic', set: 'Veilles du méridien',
+                faces: [
+                    {
+                        name: 'Vigie du seuil', format: 'Carte double face',
+                        stats: [['Coût de mana', '{1}{W}'], ['Types', 'Créature — humain et éclaireur'], ['Force / Endurance', '2 / 2', true]],
+                        effects: [
+                            { name: 'Vigilance' },
+                            { name: 'Transformation', text: 'Au début de votre étape de fin, si vous avez lancé deux sorts ou plus ce tour-ci, transformez la Vigie du seuil.' },
+                        ],
+                        flavor: 'De ce côté du seuil, chaque ombre a un nom.',
+                    },
+                    {
+                        name: 'Gardienne du passage', format: 'Carte double face',
+                        stats: [['Coût de mana', '—'], ['Types', 'Créature — esprit et éclaireur'], ['Force / Endurance', '3 / 4', true]],
+                        effects: [
+                            { name: 'Vol' },
+                            { name: 'Protection du passage', text: 'À chaque fois que la Gardienne du passage attaque, une autre créature ciblée que vous contrôlez gagne +1/+1 jusqu’à la fin du tour.' },
+                        ],
+                        flavor: 'De l’autre côté, les ombres lui montrent la route.',
+                    },
+                ],
+                variants: [
+                    { name: 'Standard', number: '046', rarity: 'Rare', finish: 'Non foil', artist: 'Atelier Méridien', art: ['gate', 'passage'] },
+                    { name: 'Foil', number: '046', rarity: 'Rare', finish: 'Foil', artist: 'Atelier Méridien', foil: true, art: ['gate', 'passage'] },
+                ],
+            },
+            lorcana: {
+                name: 'Lorcana', set: 'Les eaux de verre',
+                faces: [{
+                    name: 'Mira des Récifs', subtitle: 'Cartographe des brumes', format: 'Personnage · Saphir',
+                    stats: [['Coût', '3', true], ['Encrable', 'Oui'], ['Force', '2', true], ['Volonté', '4', true], ['Points de lore', '2', true]],
+                    effects: [
+                        { name: 'Courant favorable', text: 'Lorsque vous jouez ce personnage, regardez la première carte de votre pioche. Vous pouvez la placer sous votre pioche.' },
+                    ],
+                    flavor: '« Une bonne carte laisse toujours de la place à la marée. »',
+                }],
+                variants: [
+                    { name: 'Standard', number: '092/204', rarity: 'Rare', finish: 'Non brillante', artist: 'Atelier Aster', art: ['reef'] },
+                    { name: 'Illustration alternative', number: '210/204', rarity: 'Enchantée', finish: 'Brillante', artist: 'Atelier Prisme', foil: true, art: ['prism'] },
+                ],
+            },
+        };
+
+        const state = { game: 'pokemon', variant: 0, face: 0 };
+        const byId = (id) => document.getElementById(id);
+        const gameControls = [...document.querySelectorAll('[data-game]')];
+        const faceControls = [...document.querySelectorAll('[data-face]')];
+        const dialog = byId('image-dialog');
+        const zoomTrigger = byId('zoom-trigger');
+
+        function selection() {
+            const game = games[state.game];
+            const variant = game.variants[state.variant];
+            return { game, variant, face: game.faces[state.face], artwork: art[variant.art[state.face]] };
+        }
+
+        function cardImage(prefix, { game, variant, face, artwork }) {
+            const { frame, top, bottom, light, tint, warm, shapes } = artwork;
+            const printName = face.name.length > 18 ? 22 : 27;
+            const finish = variant.foil ? `<rect x="5" y="5" width="310" height="438" rx="13" fill="url(#${prefix}-foil)" opacity=".31"/>` : '';
+            const stamp = variant.stamp ? `<g transform="translate(252 313) rotate(-10)" fill="#172f37" stroke="#f3cd87">
+                <circle r="32" stroke-width="1.8"/><circle r="26" fill="none" stroke-dasharray="1.2 3"/>
+                <path d="M0-15v14m-7-7h14" stroke-width="1.5"/>
+                <text y="11" text-anchor="middle" fill="#fff3d3" stroke="none" font-size="8.4" font-weight="750">AVANT-</text>
+                <text y="21" text-anchor="middle" fill="#fff3d3" stroke="none" font-size="8.4" font-weight="750">PREMIÈRE</text></g>` : '';
+            const backLabel = game.faces.length > 1 ? (state.face === 0 ? ' · RECTO' : ' · VERSO') : '';
+
+            return `<svg viewBox="0 0 320 448" width="100%" height="100%" aria-hidden="true" focusable="false"
+                style="display:block;--art-bottom:${bottom};--art-light:${light};--art-tint:${tint};--art-warm:${warm}">
+                <defs>
+                    <linearGradient id="${prefix}-base" x2=".2" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>
+                    <linearGradient id="${prefix}-scene" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>
+                    <linearGradient id="${prefix}-foil" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#80d9ff"/><stop offset=".27" stop-color="#80d9ff" stop-opacity="0"/><stop offset=".45" stop-color="#f4bbf1"/><stop offset=".63" stop-color="#f4bbf1" stop-opacity="0"/><stop offset=".91" stop-color="#fff0a0"/></linearGradient>
+                    <pattern id="${prefix}-grain" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M2 3h.6m8 8h.6" stroke="${light}" stroke-width=".6" stroke-linecap="round" opacity=".36"/></pattern>
+                </defs>
+                <rect x="1" y="1" width="318" height="446" rx="17" fill="${frame}"/>
+                <rect x="6" y="6" width="308" height="436" rx="12" fill="url(#${prefix}-base)"/>
+                <rect x="11" y="11" width="298" height="426" rx="9" fill="none" stroke="${frame}" stroke-opacity=".62"/>
+                <svg x="18" y="80" width="284" height="278" viewBox="0 0 240 235" preserveAspectRatio="xMidYMid meet" overflow="hidden" aria-hidden="true">
+                    <rect width="240" height="235" fill="url(#${prefix}-scene)"/>
+                    <rect width="240" height="235" fill="url(#${prefix}-grain)"/>
+                    <path d="M20 24H220M20 211h200M24 19v197m192-197v197" fill="none" stroke="${light}" stroke-opacity=".2"/>
+                    <path d="M36 35h16m-8-8v16m147 155h16m-8-8v16" stroke="${light}" stroke-opacity=".5" stroke-width=".85"/>
+                    ${shapes}
+                </svg>
+                <rect x="17.5" y="79.5" width="285" height="279" fill="none" stroke="${frame}" stroke-opacity=".72"/>
+                <path d="M28 373h264m-264 30h264" fill="none" stroke="${frame}" stroke-opacity=".55"/>
+                ${finish}
+                <text x="27" y="37" fill="#f6fbfc" font-size="10" font-weight="700" letter-spacing="2">${game.name.toLocaleUpperCase('fr')}${backLabel}</text>
+                <text x="26" y="64" fill="#fff" font-size="${printName}" font-weight="750" letter-spacing="-.7">${face.name}</text>
+                ${stamp}
+                <text x="28" y="392" fill="#f6fbfc" font-size="12" font-weight="710">${variant.number}</text>
+                <text x="292" y="392" text-anchor="end" fill="#f6fbfc" font-size="11">${variant.rarity}</text>
+                <text x="160" y="422" text-anchor="middle" fill="#f6fbfc" font-size="8.5" font-weight="700" letter-spacing="2">VISUEL FICTIF</text>
+            </svg>`;
+        }
+
+        function definitionList(items, className = '') {
+            return items.map(([label, value, highlighted]) => `<div${className ? ` class="${className}"` : ''}>
+                <dt>${label}</dt><dd${highlighted ? ` class="${highlighted === true ? 'number-stat' : highlighted}"` : ''}>${value}</dd>
+            </div>`).join('');
+        }
+
+        function renderVariants(game) {
+            const container = byId('variants');
+            container.style.setProperty('--variant-count', game.variants.length);
+            container.innerHTML = game.variants.map((variant, index) => `<button class="variant-option" type="button"
+                data-variant="${index}" aria-pressed="false" aria-controls="edition card-image printing-data">
+                <span class="variant-indicator" aria-hidden="true"></span>
+                <span><span class="variant-name">${variant.name}</span><span class="variant-reference">${variant.number} · ${variant.rarity}</span></span>
+            </button>`).join('');
+        }
+
+        function renderCard() {
+            const current = selection();
+            const { game, variant, face, artwork } = current;
+            byId('path-game').textContent = game.name;
+            byId('path-set').textContent = game.set;
+            byId('card-game').textContent = game.name;
+            byId('card-format').textContent = `· ${face.format}`;
+            byId('card-name').textContent = face.name;
+            byId('card-subtitle').textContent = face.subtitle ?? '';
+            byId('card-subtitle').hidden = !face.subtitle;
+            byId('edition').innerHTML = definitionList([
+                ['Extension', game.set], ['Langue', 'Français'], ['Numéro', variant.number, 'number'], ['Rareté', variant.rarity],
+            ]);
+            byId('card-stage').style.setProperty('--stage', artwork.stage);
+            byId('card-image').innerHTML = cardImage('preview', current);
+            const faceLabel = game.faces.length === 1 ? '' : (state.face === 0 ? ', recto' : ', verso');
+            zoomTrigger.setAttribute('aria-label', `Agrandir le visuel de ${face.name}${faceLabel} — ${variant.name}`);
+            byId('face-controls').hidden = game.faces.length < 2;
+            byId('printing-data').innerHTML = definitionList([
+                ['Illustration', variant.artist], ['Finition', variant.finish], ['Tampon', variant.stamp ?? 'Aucun'],
+            ]);
+            byId('printing-source').textContent = 'Source de démonstration — fiche d’impression fictive créée pour cette maquette.';
+            byId('stats').innerHTML = definitionList(face.stats, 'stat');
+            byId('effects').innerHTML = face.effects.map(({ name, cost, result, text }) => `<li class="effect">
+                <div class="effect-heading"><span class="effect-name">${name}</span>${cost ? `<span class="effect-cost">${cost}</span>` : ''}${result ? `<span class="effect-result">${result}<span class="sr-only"> dégâts</span></span>` : ''}</div>
+                ${text ? `<p class="effect-text">${text}</p>` : ''}
+            </li>`).join('');
+            byId('flavor').textContent = face.flavor;
+
+            gameControls.forEach((button) => button.setAttribute('aria-pressed', button.dataset.game === state.game));
+            faceControls.forEach((button) => button.setAttribute('aria-pressed', Number(button.dataset.face) === state.face));
+            byId('variants').querySelectorAll('[data-variant]').forEach((button) => {
+                button.setAttribute('aria-pressed', Number(button.dataset.variant) === state.variant);
+            });
+        }
+
+        function announceSelection() {
+            const { game, variant, face } = selection();
+            const side = game.faces.length === 1 ? '' : (state.face === 0 ? ', recto' : ', verso');
+            byId('selection-status').textContent = `${face.name}${side}. ${variant.name}, numéro ${variant.number}, ${variant.rarity}.`;
+        }
+
+        gameControls.forEach((button) => button.addEventListener('click', () => {
+            if (button.dataset.game === state.game) return;
+            state.game = button.dataset.game;
+            state.variant = 0;
+            state.face = 0;
+            byId('printing').open = false;
+            renderVariants(games[state.game]);
+            renderCard();
+            announceSelection();
+        }));
+
+        byId('variants').addEventListener('click', (event) => {
+            const button = event.target.closest('[data-variant]');
+            if (!button || Number(button.dataset.variant) === state.variant) return;
+            state.variant = Number(button.dataset.variant);
+            renderCard();
+            announceSelection();
+        });
+
+        faceControls.forEach((button) => button.addEventListener('click', () => {
+            if (Number(button.dataset.face) === state.face) return;
+            state.face = Number(button.dataset.face);
+            renderCard();
+            announceSelection();
+        }));
+
+        zoomTrigger.addEventListener('click', () => {
+            const current = selection();
+            byId('dialog-title').textContent = `${current.face.name} — ${current.variant.name}`;
+            byId('zoomed-image').innerHTML = cardImage('zoom', current);
+            dialog.showModal();
+        });
+        dialog.querySelector('button').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => zoomTrigger.focus());
+
+        renderVariants(games[state.game]);
+        renderCard();
+    </script>
+</body>
+</html>
