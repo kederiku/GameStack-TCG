@@ -3,6 +3,8 @@
 namespace App\Support\Catalog;
 
 use App\Models\Card;
+use App\Models\CardAbility;
+use App\Models\CardPart;
 use App\Models\Catalog;
 use App\Models\CatalogRecord;
 use App\Models\Expansion;
@@ -333,12 +335,14 @@ class CatalogRules
     }
 
     /** @param array<string, mixed> $data */
-    private static function proposeKey(CatalogRecord $record, array $data): string
+    public static function proposeKey(CatalogRecord $record, array $data): string
     {
-        $base = trim(substr(Str::slug((string) $data['name']), 0, 240), '-');
+        $base = trim(substr(Str::slug((string) ($data['name'] ?? $data['kind'] ?? '')), 0, 240), '-');
         $base = $base === '' ? Str::kebab(class_basename($record)) : $base;
         $scope = match (true) {
-            $record instanceof Catalog => ['game_id' => $data['game_id']],
+            $record instanceof Catalog, $record instanceof Card => ['game_id' => $data['game_id']],
+            $record instanceof CardPart => ['card_id' => $record->card_id],
+            $record instanceof CardAbility => ['card_part_id' => $record->card_part_id],
             $record instanceof Series, $record instanceof Expansion => ['catalog_id' => $data['catalog_id']],
             default => [],
         };

@@ -34,6 +34,32 @@ class CardDeletionTest extends TestCase
         Storage::fake('s3');
     }
 
+    public function test_versioned_children_require_a_read_version_before_deletion(): void
+    {
+        $printing = $this->printingFixture();
+        $placement = $printing->placements()->sole();
+        $part = $placement->part;
+        $ability = $part->abilities()->create(['key' => 'attack', 'kind' => 'attack']);
+        $stalePart = $part->fresh();
+        $staleAbility = $ability->fresh();
+        $stalePlacement = $placement->fresh();
+
+        $part->update(['characteristics' => ['hp' => 20]]);
+        $ability->update(['reference_text' => 'Updated text']);
+        $placement->update(['printed_snapshot' => ['version' => 1, 'fields' => [], 'blocks' => ['status' => 'absent']]]);
+
+        foreach ([$stalePart, $staleAbility, $stalePlacement] as $stale) {
+            $this->invalid('lock_version', fn () => $stale->delete());
+            $projected = $stale->newQuery()->select('id')->findOrFail($stale->id);
+            $this->invalid('lock_version', fn () => $projected->delete());
+            $this->assertModelExists($stale);
+        }
+
+        $this->assertTrue($ability->delete());
+        $this->assertTrue($placement->delete());
+        $this->assertTrue($part->delete());
+    }
+
     public function test_restricted_or_rolled_back_graph_delete_keeps_media(): void
     {
         $printing = $this->printingFixture();

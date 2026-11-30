@@ -3,6 +3,7 @@
 namespace App\Support\Localization;
 
 use App\Filament\Pages\DevelopmentServices;
+use App\Filament\Resources\Cards\CardResource;
 use App\Filament\Resources\Catalogs\CatalogResource;
 use App\Filament\Resources\ExpansionEditions\ExpansionEditionResource;
 use App\Filament\Resources\Expansions\ExpansionResource;
@@ -49,7 +50,7 @@ final class AdminPanels
             'games' => GameResource::class, 'catalogs' => CatalogResource::class,
             'series' => SeriesResource::class, 'expansions' => ExpansionResource::class,
             'expansion-editions' => ExpansionEditionResource::class,
-            'languages' => LanguageResource::class, 'markets' => MarketResource::class,
+            'cards' => CardResource::class, 'languages' => LanguageResource::class, 'markets' => MarketResource::class,
         ];
     }
 

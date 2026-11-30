@@ -58,6 +58,7 @@ return [
             'catalogs' => 'catalogs',
             'series' => 'series',
             'expansions' => 'expansions',
+            'cards' => 'cards',
             'expansion-editions' => 'expansion-editions',
             'languages' => 'languages',
             'markets' => 'markets',

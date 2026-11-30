@@ -3,7 +3,25 @@
 namespace App\Providers;
 
 use App\Http\Routing\LocalIntendedRedirector;
+use App\Models\Card;
+use App\Models\CardAbility;
+use App\Models\CardAssembly;
+use App\Models\CardAssemblyMember;
+use App\Models\CardCatalogEntry;
+use App\Models\CardDistribution;
 use App\Models\CardImage;
+use App\Models\CardPart;
+use App\Models\CardPrinting;
+use App\Models\CardPrintingLanguage;
+use App\Models\CardPrintingPart;
+use App\Models\CardPrintingRelation;
+use App\Models\CardPrintingSide;
+use App\Models\CardPrintingState;
+use App\Models\CardPrintingTrait;
+use App\Models\CardReference;
+use App\Models\CardRelation;
+use App\Models\CardTraitTerm;
+use App\Models\CardVariantGroup;
 use App\Models\Catalog;
 use App\Models\Expansion;
 use App\Models\ExpansionEdition;
@@ -52,6 +70,11 @@ class AppServiceProvider extends ServiceProvider
             Catalog::class, Series::class, Expansion::class, Language::class, Market::class,
             SeriesImage::class, ExpansionEdition::class, CardImage::class,
             ExpansionRelease::class, ExpansionRelation::class,
+            Card::class, CardPart::class, CardAbility::class, CardRelation::class,
+            CardVariantGroup::class, CardPrinting::class, CardPrintingLanguage::class, CardPrintingSide::class,
+            CardPrintingState::class, CardPrintingPart::class, CardReference::class, CardTraitTerm::class,
+            CardPrintingTrait::class, CardPrintingRelation::class, CardCatalogEntry::class, CardDistribution::class,
+            CardAssembly::class, CardAssemblyMember::class,
         ] as $model) {
             Gate::policy($model, CatalogPolicy::class);
         }

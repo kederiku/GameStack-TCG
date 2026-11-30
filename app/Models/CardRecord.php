@@ -18,7 +18,7 @@ use LogicException;
  */
 abstract class CardRecord extends CatalogRecord
 {
-    public function delete(): ?bool
+    public function delete(?int $expectedVersion = null): ?bool
     {
         if (! $this->exists) {
             return parent::delete();
@@ -30,7 +30,9 @@ abstract class CardRecord extends CatalogRecord
         }
 
         try {
-            return $this->getConnection()->transaction(function (): ?bool {
+            $expectedVersion ??= $this->getRawOriginal('lock_version');
+
+            return $this->getConnection()->transaction(function () use ($expectedVersion): ?bool {
                 $persisted = $this->newQuery()->find((int) $this->getRawOriginal('id'));
                 if ($persisted === null) {
                     return null;
@@ -46,6 +48,7 @@ abstract class CardRecord extends CatalogRecord
                 if ($row === null) {
                     return null;
                 }
+                CardRecordRules::assertVersion($row, $expectedVersion);
                 if ($row instanceof CardPrintingLanguage && $printing !== null && CardProfileRules::usesPrintedLanguage($printing, $row->language_id)) {
                     throw ValidationException::withMessages(['language_id' => __('validation.cards.snapshot_language_in_use')]);
                 }

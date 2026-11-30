@@ -29,6 +29,7 @@ return [
         'catalogs' => 'Catalogs',
         'series' => 'Series',
         'expansions' => 'Expansions',
+        'cards' => 'Reference cards',
         'expansion-editions' => 'Editions',
         'languages' => 'Languages',
         'markets' => 'Markets',
@@ -49,6 +50,10 @@ return [
         'expansions' => [
             'singular' => 'expansion or set',
             'plural' => 'expansions and sets',
+        ],
+        'cards' => [
+            'singular' => 'Reference card',
+            'plural' => 'Reference cards',
         ],
         'expansion-editions' => [
             'singular' => 'edition',

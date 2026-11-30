@@ -55,11 +55,12 @@ final class CardCopyData
      *
      * @param  Closure():list<CardRecord|Game|CatalogRecord>  $read
      * @param  list<CardRecord>  $proposals
+     * @param  list<string>  $translationLocales  Locales of separate translation patches, including removals.
      */
-    public static function lock(Connection $connection, Closure $read, array $proposals): void
+    public static function lock(Connection $connection, Closure $read, array $proposals, array $translationLocales = []): void
     {
         $records = $read();
-        $codes = [];
+        $codes = $translationLocales;
         foreach ($proposals as $proposal) {
             $proposal->setConnection($connection->getName());
         }

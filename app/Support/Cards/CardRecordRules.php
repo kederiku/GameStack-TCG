@@ -345,12 +345,22 @@ final class CardRecordRules
         $original = $record->getRawOriginal('lock_version');
         $version = $record->exists ? (int) $original : 1;
         if ($record->exists && $record->isDirty($fields)) {
-            if (filter_var($expectedVersion, FILTER_VALIDATE_INT) !== $version) {
-                throw ValidationException::withMessages(['lock_version' => __('catalog.cards.version_conflict')]);
-            }
+            self::assertVersion($record, $expectedVersion);
             $version++;
         }
         $record->setAttribute('lock_version', $version);
+    }
+
+    public static function assertVersion(CardRecord $record, mixed $expectedVersion): void
+    {
+        if (! $record instanceof CardPart && ! $record instanceof CardAbility && ! $record instanceof CardPrintingPart) {
+            return;
+        }
+
+        $version = $record->getRawOriginal('lock_version');
+        if ($version === null || filter_var($expectedVersion, FILTER_VALIDATE_INT) !== (int) $version) {
+            throw ValidationException::withMessages(['lock_version' => __('catalog.cards.version_conflict')]);
+        }
     }
 
     private static function validatePart(CardPart $part): void
