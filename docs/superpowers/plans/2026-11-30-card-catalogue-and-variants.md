@@ -39,19 +39,19 @@
 
 Les nouvelles classes de modèles sont dans `app/Models/`, conformément au catalogue. Les classes concrètes listées ci-dessous héritent de `CatalogRecord` via `CardRecord`, base commune aux seuls nouveaux objets. `CardRecord` ne crée pas un second chemin de persistance. `CatalogRules` délègue explicitement ces classes à `CardRecordRules`, avec un registre fermé ; aucun modèle ne tombe dans l'unicité générique vide.
 
-| Frontière | Fichiers nouveaux principaux | Responsabilité |
-| --- | --- | --- |
-| Références | `app/Models/CardRecord.php`, `Card.php`, `CardPart.php`, `CardAbility.php`, `CardRelation.php` | Identité, règles et liens de famille, sans données de tirage |
-| Profils | `app/Support/Cards/CardProfile.php`, `CardProfileRegistry.php`, `CardProfileRules.php`, `CardStructuredData.php`, `CardSourceRules.php`, `config/card-profiles.php` | Schémas fermés, types et libellés ; pas de dépendance Filament |
-| Impressions | `app/Models/CardVariantGroup.php`, `CardPrinting.php`, `CardPrintingLanguage.php`, `CardPrintingSide.php`, `CardPrintingState.php`, `CardPrintingPart.php`, `CardReference.php`, `CardTraitTerm.php`, `CardPrintingTrait.php`, `CardPrintingRelation.php` | Support physique, contenu imprimé et variantes attestées |
-| Catalogue et compositions | `app/Models/CardCatalogEntry.php`, `CardDistribution.php`, `CardAssembly.php`, `CardAssemblyMember.php` | Éditions/distributions et compositions explicites |
-| Validation | `app/Support/Cards/CardRecordRules.php`, `CardPublicationRules.php`, `CardWriteLocks.php`, `CardTraitDimensions.php`, `CardAssemblyProfiles.php` | Même validation pour action, Eloquent, Livewire et seed |
-| Actions | `app/Actions/Cards/CreateSimpleCard.php`, `CopyCardVariant.php`, `CopyMechanicalVariant.php`, `CopyPrintedSnapshot.php`, `DeleteCardGraph.php` | Opérations transactionnelles de domaine |
-| Médias | `app/Models/CardImage.php` + extensions des trois classes catalogue existantes | Stockage AVIF, références et nettoyage transactionnel |
-| Administration | `app/Filament/Resources/Cards/`, `CardPrintings/`, `CardAssemblies/`, `app/Filament/Support/Cards/` | Formulaires guidés, composants avancés et actions partagées |
-| Lecture | `app/Support/Cards/CardVisibility.php`, `PublicCards.php`, `PublicCardPresentation.php`, `CardViewSelection.php` | Filtrage SQL, sélection cohérente, DTO sans modèles bruts |
-| React | `resources/js/types/cards.ts`, `resources/js/pages/games/card.tsx`, `resources/js/components/cards/` | Rendu profilé, galerie, variantes, assemblages, liste d'édition |
-| Exemples | `app/Console/Commands/SeedCardsDemo.php`, `database/seeders/CardDemoSeeder.php`, `database/seeders/data/cards-demo.php` | Peuplement explicite, autonome et préservant les retouches |
+| Frontière                 | Fichiers nouveaux principaux                                                                                                                                                                                                                              | Responsabilité                                                  |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Références                | `app/Models/CardRecord.php`, `Card.php`, `CardPart.php`, `CardAbility.php`, `CardRelation.php`                                                                                                                                                            | Identité, règles et liens de famille, sans données de tirage    |
+| Profils                   | `app/Support/Cards/CardProfile.php`, `CardProfileRegistry.php`, `CardProfileRules.php`, `CardStructuredData.php`, `CardSourceRules.php`, `config/card-profiles.php`                                                                                       | Schémas fermés, types et libellés ; pas de dépendance Filament  |
+| Impressions               | `app/Models/CardVariantGroup.php`, `CardPrinting.php`, `CardPrintingLanguage.php`, `CardPrintingSide.php`, `CardPrintingState.php`, `CardPrintingPart.php`, `CardReference.php`, `CardTraitTerm.php`, `CardPrintingTrait.php`, `CardPrintingRelation.php` | Support physique, contenu imprimé et variantes attestées        |
+| Catalogue et compositions | `app/Models/CardCatalogEntry.php`, `CardDistribution.php`, `CardAssembly.php`, `CardAssemblyMember.php`                                                                                                                                                   | Éditions/distributions et compositions explicites               |
+| Validation                | `app/Support/Cards/CardRecordRules.php`, `CardPublicationRules.php`, `CardWriteLocks.php`, `CardTraitDimensions.php`, `CardAssemblyProfiles.php`                                                                                                          | Même validation pour action, Eloquent, Livewire et seed         |
+| Actions                   | `app/Actions/Cards/CreateSimpleCard.php`, `CopyCardVariant.php`, `CopyMechanicalVariant.php`, `CopyPrintedSnapshot.php`, `DeleteCardGraph.php`                                                                                                            | Opérations transactionnelles de domaine                         |
+| Médias                    | `app/Models/CardImage.php` + extensions des trois classes catalogue existantes                                                                                                                                                                            | Stockage AVIF, références et nettoyage transactionnel           |
+| Administration            | `app/Filament/Resources/Cards/`, `CardPrintings/`, `CardAssemblies/`, `app/Filament/Support/Cards/`                                                                                                                                                       | Formulaires guidés, composants avancés et actions partagées     |
+| Lecture                   | `app/Support/Cards/CardVisibility.php`, `PublicCards.php`, `PublicCardPresentation.php`, `CardViewSelection.php`                                                                                                                                          | Filtrage SQL, sélection cohérente, DTO sans modèles bruts       |
+| React                     | `resources/js/types/cards.ts`, `resources/js/pages/games/card.tsx`, `resources/js/components/cards/`                                                                                                                                                      | Rendu profilé, galerie, variantes, assemblages, liste d'édition |
+| Exemples                  | `app/Console/Commands/SeedCardsDemo.php`, `database/seeders/CardDemoSeeder.php`, `database/seeders/data/cards-demo.php`                                                                                                                                   | Peuplement explicite, autonome et préservant les retouches      |
 
 ### Identité et schéma
 
@@ -88,7 +88,7 @@ Les types PHP sont documentés par aliases PHPStan dans `CardStructuredData.php`
 
 - [ ] Écrire les tests de définitions : `test_two_cards_and_parts_can_be_saved_without_default_uniqueness_collision`, `test_keys_and_game_parents_are_immutable`, `test_game_profile_survives_slug_changes_and_seed`, `test_definition_relations_are_same_game_and_non_transitive`. Assertions : deux racines distinctes acceptées ; même clé autorisée dans un autre jeu ; champ `game_id`/`key` modifié refusé ; relation de famille n'ajoute aucune troisième équivalence. Vérifier aussi l'interdiction de changer un profil utilisé.
 - [ ] Écrire `test_additive_upgrade_preserves_catalog_and_backfills_game_ids` : dans la base de tests gardée, installer les migrations historiques, créer compte/catalogue/édition et chemin de média, appliquer uniquement les nouvelles migrations, puis comparer IDs, valeurs et chemin avant/après. Vérifier les FK par une écriture SQL croisant deux jeux. Garder une isolation dédiée à ce test, sans rollback manuel d'une base applicative. L'installation neuve est couverte par les autres tests `RefreshDatabase`.
-Assertions minimales de `test_game_profile_survives_slug_changes_and_seed`, après renommage du slug puis réexécution du seed :
+      Assertions minimales de `test_game_profile_survives_slug_changes_and_seed`, après renommage du slug puis réexécution du seed :
 
 ```php
 $this->assertSame('pokemon', $game->fresh()->card_profile_key);
@@ -110,7 +110,7 @@ $this->assertSame($game->id, $edition->fresh()->game_id);
 - [ ] Écrire `test_same_edition_language_number_accepts_distinct_printings` avec deux numéros `OP09-078` et raretés `R`/`SP` : deux impressions et deux rattachements, jamais de fusion. Ajouter `test_edition_language_does_not_force_printed_language`, `test_multiple_parts_and_two_identities_can_share_a_front`, `test_back_and_printed_states_do_not_duplicate_game_identity`, `test_multiple_stamps_and_side_rarity_override`, `test_release_distribution_inherits_its_edition`.
 - [ ] Dans `CardOwnershipTest`, vérifier par SQL direct autant que par `SaveCatalogRecord` : côté d'une autre impression du même jeu, placement étranger pour une référence, langue principale en double, second état par défaut, termes d'un autre jeu, release d'une autre édition et membre fonctionnel d'un autre résultat. Chaque écriture invalide échoue ; les données initiales restent intactes. Tester NULL dans les portées uniques, pas seulement les IDs renseignés.
 - [ ] Dans `CardProfilesTest`, fournir un cas valide et une clé inconnue par chacun des 13 profils. `test_symbolic_and_unknown_values_remain_distinct` vérifie `power => '*'`, coût `X`, dégâts `120+`, ATK `?`, lore `0` et défense `null` sans conversion indue. `test_printed_snapshot_is_independent_from_current_rules` modifie les règles après transcription, puis vérifie texte imprimé inchangé et distinction `absent`/`unknown`. Tester plusieurs langues imprimées, valeurs trop longues, listes dépassant la limite et clés imbriquées inconnues.
-Assertions de `test_same_edition_language_number_accepts_distinct_printings`, après création des deux références `OP09-078` :
+      Assertions de `test_same_edition_language_number_accepts_distinct_printings`, après création des deux références `OP09-078` :
 
 ```php
 $this->assertSame(2, CardReference::where('value', 'OP09-078')->count());
@@ -133,7 +133,7 @@ $this->assertSame('OP09-078', $regular->references()->sole()->value);
 - [ ] Écrire `test_editing_published_children_revalidates_affected_graph` : publier deux variantes, puis tenter de changer un placement/catégorie, supprimer le dernier défaut ou membre fonctionnel. Assertions : erreur localisée et mêmes valeurs en base ; masquer le parent autorise son édition incomplète. Revalider les autres membres publiés du groupe, pas seulement l'objet courant. Retirer une langue encore présente dans une transcription est refusé, même si l'impression est masquée.
 - [ ] Écrire les tests des actions : copie cosmétique→mêmes IDs de parties et groupe, nouvelle impression masquée, nouveaux enfants ; l'assertion de non-copie des images est ajoutée en tâche 4 dès que ce modèle existe ; copie mécanique→nouvelle carte/parties/groupe et lien de famille, source inchangée. La référence choisie doit être placée sur la source ; seules ses parties sont clonées/remplacées, les autres identités éventuelles du support sont conservées. Copier la transcription ne crée pas de synchronisation ultérieure. Vérifier une carte simple créée en une transaction, rollback intégral si édition d'un autre jeu.
 - [ ] Tester concurrence avec deux processus, sur la connexion de tests explicitement propagée comme dans `TranslationConcurrencyTest` : deux patches FR/EN tous deux conservés ; profil lu à version 2, premier save→3, second à 2 refusé ; supprimer une langue pendant son affectation ne crée aucune référence orpheline. Écrire `test_different_language_patches_merge_but_stale_structured_edit_fails` avec ces assertions, sans sleeps destinés à masquer une course.
-Assertions de la copie cosmétique dans `CardVariantActionsTest` :
+      Assertions de la copie cosmétique dans `CardVariantActionsTest` :
 
 ```php
 $copy = app(CopyCardVariant::class)->handle($source, ['key' => 'foil']);
@@ -157,7 +157,7 @@ $this->assertSame(0, CardPrintingPart::where('printing_id', $copy->id)
 
 - [ ] Écrire tests upload valide→AVIF UUID, dimensions/types/taille refusés selon `AvifImages`, chemin forgé rejeté, propriété exclusive et état/côté appartenant au bon propriétaire. Ajouter `test_variant_copy_does_not_clone_images` avec une source illustrée et une copie sans média. Remplacement conservant l'ancien fichier sur rollback ; suppression après commit seulement si aucune `SeriesImage`, `ExpansionEdition` ou `CardImage` ne le référence.
 - [ ] Écrire `test_restricted_or_rolled_back_graph_delete_keeps_media` et `test_successful_delete_removes_owned_children_and_unreferenced_files` : impression membre d'un assemblage refusée ; définition/terme utilisés refusés ; édition avec rattachements refusée avec dépendance expliquée. Supprimer un membre seulement sur assemblage masqué, puis supprimer l'impression fonctionne. Ajouter les mêmes cycles utiles au test Garage réel, nettoyage limité aux UUID créés par le test.
-Assertions après rollback du remplacement, dans `CardImagesTest` (disque simulé défini comme pour `CatalogImagesTest`) :
+      Assertions après rollback du remplacement, dans `CardImagesTest` (disque simulé défini comme pour `CatalogImagesTest`) :
 
 ```php
 $this->assertSame($oldPath, $image->fresh()->image);
@@ -176,7 +176,7 @@ $this->assertFalse(CatalogImages::disk()->exists($rolledBackPath));
 **Interfaces:** ressources suivant les signatures Filament déjà utilisées (`form(Schema): Schema`, `table(Table): Table`) ; `CardProfileFields::schema(CardProfile $profile, string $statePath): array` retourne les composants ordinaires ; `CardAbilityFields::schema(CardProfile $profile): array`, `CardSourceFields::schema(string $statePath = 'sources'): array`. Aucun type Filament dans le registre de profils.
 
 - [ ] Écrire tests Livewire d'accès : administrateur vérifié autorisé, utilisateur ordinaire/non vérifié refusé, appels d'actions forgés refusés. `test_admin_creates_reference_with_ordered_attacks_and_flavor` vérifie deux attaques distinctes, coût structuré, lore statistique indépendant du texte d'ambiance, ordre persistant. Tester choix des 13 profils, changement du slug sans changement de profil et traductions longues par patch.
-Assertions de `test_admin_creates_reference_with_ordered_attacks_and_flavor`, après soumission Livewire des deux attaques dans cet ordre :
+      Assertions de `test_admin_creates_reference_with_ordered_attacks_and_flavor`, après soumission Livewire des deux attaques dans cet ordre :
 
 ```php
 $this->assertSame(['first-attack', 'second-attack'],
@@ -198,7 +198,7 @@ $this->assertSame('X', $part->abilities()->orderBy('sort_order')->first()->cost[
 - [ ] Écrire tests Livewire : créer une carte simple depuis une édition ; rattacher une version existante ; ajouter une finition depuis son sélecteur ; créer une variante cosmétique puis mécanique ; publier un brouillon valide et afficher erreurs des incomplets. Vérifier données et droits serveur, pas seulement boutons visibles.
 - [ ] Écrire `test_admin_edits_back_state_snapshot_and_distribution` avec recto/verso, état masqué/révélé, transcription absente, distribution héritant d'une sortie et seconde distribution autonome. Tester qu'une mise à jour de référence ne réécrit aucune transcription et que la copie explicite indique sa provenance. Tester références multiples et langue différente de l'édition.
 - [ ] Écrire `test_admin_creates_functional_assembly_and_panorama` : résultat éditable, slots complets, image facultative, publication/masquage, dépendances empêchant suppression. Tester saisie d'une valeur symbolique et action avec version périmée signalant un conflit sans perdre la saisie.
-Assertions après création et publication de l'assemblage fonctionnel V-UNION par Livewire :
+      Assertions après création et publication de l'assemblage fonctionnel V-UNION par Livewire :
 
 ```php
 $this->assertTrue($assembly->fresh()->is_visible);
@@ -224,38 +224,73 @@ Contrat de sélection et de rendu à déclarer dans `types/cards.ts` (les petits
 
 ```ts
 export type CardSelection = {
-    sideKey: 'front' | 'back'; stateKey: string;
-    placementKey: string | null; assemblyKey: string | null;
+    sideKey: 'front' | 'back';
+    stateKey: string;
+    placementKey: string | null;
+    assemblyKey: string | null;
 };
 export type CardViewQuery = {
-    side?: string; state?: string; part?: string; assembly?: string;
+    side?: string;
+    state?: string;
+    part?: string;
+    assembly?: string;
 };
 export type CardReferenceView = {
-    name: LocalizedText; fields: PublicCardField[]; flavorText: LocalizedText;
-    abilities: { key: string; kind: string; title: LocalizedText;
-        text: LocalizedText; cost: CostComponent[]; value: string | null }[];
+    name: LocalizedText;
+    fields: PublicCardField[];
+    flavorText: LocalizedText;
+    abilities: {
+        key: string;
+        kind: string;
+        title: LocalizedText;
+        text: LocalizedText;
+        cost: CostComponent[];
+        value: string | null;
+    }[];
 };
 export type CardSurface = {
-    key: 'front' | 'back'; label: string;
-    states: { key: string; label: LocalizedText; isDefault: boolean;
+    key: 'front' | 'back';
+    label: string;
+    states: {
+        key: string;
+        label: LocalizedText;
+        isDefault: boolean;
         images: PublicCardImage[];
-        placements: { key: string; fragmentKey: string | null;
-            role: 'rules' | 'visual-reference'; reference: CardReferenceView;
-            printedSnapshot: PrintedSnapshot | null }[] }[];
+        placements: {
+            key: string;
+            fragmentKey: string | null;
+            role: 'rules' | 'visual-reference';
+            reference: CardReferenceView;
+            printedSnapshot: PrintedSnapshot | null;
+        }[];
+    }[];
 };
 export type CardAssemblyView = {
-    key: string; title: LocalizedText; kind: 'functional' | 'panorama';
-    result: CardReferenceView[]; images: PublicCardImage[];
+    key: string;
+    title: LocalizedText;
+    kind: 'functional' | 'panorama';
+    result: CardReferenceView[];
+    images: PublicCardImage[];
     members: { slot: string; orientation: number; printing: CardSummary }[];
 };
 export type CardPage = {
-    data: CardSummary[]; total: number; currentPage: number; lastPage: number;
+    data: CardSummary[];
+    total: number;
+    currentPage: number;
+    lastPage: number;
     links: { url: string | null; label: string; active: boolean }[];
-    filters: { q: string; cardLanguage: string | null; rarity: string | null;
-        finish: string | null; cardSort: 'catalog' | 'name' };
-    facets: { languages: { code: string; name: string }[];
+    filters: {
+        q: string;
+        cardLanguage: string | null;
+        rarity: string | null;
+        finish: string | null;
+        cardSort: 'catalog' | 'name';
+    };
+    facets: {
+        languages: { code: string; name: string }[];
         rarities: { key: string; name: string }[];
-        finishes: { key: string; name: string }[] };
+        finishes: { key: string; name: string }[];
+    };
 };
 ```
 
@@ -265,7 +300,7 @@ Le résultat d'un assemblage est une liste de parties de référence : ne pas su
 - [ ] Écrire `test_hidden_entry_metadata_never_leaks_through_visible_printing` : même impression dans deux éditions, une masquée contenant nom/événement uniques ; page 200, ces chaînes et URLs absentes de tout le payload, total 1. Masquer tour à tour jeu, catalogue, série, extension, édition, rattachement, impression ou référence→404/absence lorsque plus aucun chemin public. Assemblage masqué ou membre masqué→aucun membre/résultat/média de cet assemblage sérialisé.
 - [ ] Écrire `test_foreign_or_missing_view_parameters_use_one_coherent_selection` : côté/état/placement étrangers ignorés, sélection déterministe du recto puis défaut puis premier placement ; aucune image étrangère. Un état valide d'un autre côté ne doit pas être associé au côté demandé. Paramètre assemblage limité aux assemblages visibles contenant cette impression.
 - [ ] Écrire tests FR/EN : route `games.cards.show` aux chemins exacts de la conception, catalogues nommés `cartes`/`cards` toujours accessibles ; locale change gardant `printingKey`, paramètres de vue autorisés conservés ; canonical sans paramètres visuels, alternates cohérents, direct hidden 404 et aucune métadonnée de son titre. Recherche/cartes filtrées suivent la politique noindex existante.
-Assertions de `test_hidden_entry_metadata_never_leaks_through_visible_printing` sur la réponse Inertia :
+      Assertions de `test_hidden_entry_metadata_never_leaks_through_visible_printing` sur la réponse Inertia :
 
 ```php
 $response->assertOk()->assertDontSee('SECRET-EDITION')->assertDontSee('SECRET-EVENT');
@@ -288,7 +323,7 @@ $this->assertSame(1, app(PublicCards::class)->forEdition($visibleEdition, [])->t
 
 - [ ] Écrire tests SSR avec l'infrastructure `tests/Frontend/ssr-server.ts` : rendu FR/EN, textes `lang` et fallback, texte d'ambiance distinct du lore 0, `*`/`X`/`120+`, valeur inconnue affichée comme telle, `<script>` transcrit rendu comme texte. Image absente→`EmptyState`, aucune image vide ; transcription inconnue jamais remplacée par règles actuelles ; effet Pendule/Trigger distinct.
 - [ ] Écrire tests de navigation pure : changement de variante utilise son URL ; sélection verso donne ensemble image/nom/stats correspondant, état supprimé retombe sur un état valide ; paramètres conservés au changement de langue ; filtre remet `cardPage` à 1 mais garde l'édition. Mettre à jour les fixtures des tests d'extension existants pour inclure le DTO `cards`.
-Assertions de navigation, avec une fixture `card` possédant recto et verso mais aucun état `missing` :
+      Assertions de navigation, avec une fixture `card` possédant recto et verso mais aucun état `missing` :
 
 ```ts
 const selected = selectCardView(card, { side: 'back', state: 'missing' });
@@ -311,7 +346,7 @@ assert.doesNotMatch(htmlWithMissingImage, /src=""/);
 **Interfaces:** commande `cards:seed-demo` appelée par `make seed-cards-demo`, `SeedCardsDemo::handle(): int` ; `CardDemoSeeder::run(): void` via les actions partagées. Clés réservées préfixées `demo-`, jamais basées seulement sur numéro/nom ; manifeste versionné, pas d'appel réseau au peuplement.
 
 - [ ] Écrire tests : production refusée avant toute écriture ; parent manquant listé et sortie non nulle sans demi-import ; une carte par chacun des 12 profils disponibles, entre 20 et 40 impressions ; pas de treizième jeu. Deux exécutions mêmes IDs/comptes/médias ; retoucher nom, texte, visibilité et image puis réexécuter→retouches intactes ; élément réellement absent recréé sans reset de ses voisins. `make seed` ne déclenche pas cette commande.
-Assertions du second lancement après retouche manuelle :
+      Assertions du second lancement après retouche manuelle :
 
 ```php
 $this->artisan('cards:seed-demo')->assertSuccessful();

@@ -33,10 +33,10 @@ maquette ne constituent pas des exemples officiels.
 
 ## 2. Approches et périmètre
 
-| Approche considérée | Avantage | Compromis |
-| --- | --- | --- |
-| Socle relationnel commun et profils validés par TCG — retenu pour la proposition | Navigation, médias, variantes et intégrité partagés ; caractéristiques adaptées à chaque jeu. | Exige une frontière précise entre règles, impression et exemplaire. |
-| Tables et formulaires spécialisés par jeu | Champs et contraintes très explicites pour chaque TCG. | Duplique les parcours, traductions et rendus ; davantage de migrations pour chaque nouveau jeu. |
+| Approche considérée                                                              | Avantage                                                                                      | Compromis                                                                                       |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Socle relationnel commun et profils validés par TCG — retenu pour la proposition | Navigation, médias, variantes et intégrité partagés ; caractéristiques adaptées à chaque jeu. | Exige une frontière précise entre règles, impression et exemplaire.                             |
+| Tables et formulaires spécialisés par jeu                                        | Champs et contraintes très explicites pour chaque TCG.                                        | Duplique les parcours, traductions et rendus ; davantage de migrations pour chaque nouveau jeu. |
 
 Il s'agit d'une fonctionnalité complète : modèle, administration, fiches publiques,
 images, exemples et contrôles. Le plan la découpera en tranches testables.
@@ -88,11 +88,11 @@ et contraintes sont conservées.
 
 ### Définitions et règles
 
-| Entité | Contenu |
-| --- | --- |
-| `Card` | Jeu, clé stable unique dans le jeu, nom et langue de référence, affichage/description traduisibles, visibilité, sources et références externes typées. Aucun numéro d'extension unique ici. |
-| `CardPart` | Carte parente, clé stable, rôle/ordre, nom et sous-titre, texte d'ambiance traduisible, caractéristiques spécialisées validées et version du profil. Nombre de parties non limité à deux. |
-| `CardAbility` | Partie parente, clé, catégorie de bloc, ordre, nom/texte et traductions, coût structuré, valeur affichée éventuelle telle que dégâts. |
+| Entité         | Contenu                                                                                                                                                                                                  |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Card`         | Jeu, clé stable unique dans le jeu, nom et langue de référence, affichage/description traduisibles, visibilité, sources et références externes typées. Aucun numéro d'extension unique ici.              |
+| `CardPart`     | Carte parente, clé stable, rôle/ordre, nom et sous-titre, texte d'ambiance traduisible, caractéristiques spécialisées validées et version du profil. Nombre de parties non limité à deux.                |
+| `CardAbility`  | Partie parente, clé, catégorie de bloc, ordre, nom/texte et traductions, coût structuré, valeur affichée éventuelle telle que dégâts.                                                                    |
 | `CardRelation` | Deux cartes du même jeu, type et preuve : famille de variantes mécaniques, noms de jeu interchangeables, réimpression fonctionnelle ou rapprochement éditorial. Aucune équivalence transitive implicite. |
 
 Un titre promotionnel comme Godzilla appartient à l'impression ; il ne crée pas
@@ -103,17 +103,17 @@ révisions historiques. Leur correction ne modifie jamais les textes imprimés.
 
 ### Versions physiques
 
-| Entité | Contenu |
-| --- | --- |
-| `CardPrinting` | Jeu, clé stable unique, libellé de référence et affichage traduisible, catégorie d'objet, visibilité initialement désactivée, dimensions/matériau facultatifs, données de tirage et sources. Une ligne par combinaison attestée. |
-| `CardVariantGroup` | Jeu, clé et libellé ; regroupe explicitement les impressions d'un même contenu de jeu ou d'un même fragment. Une impression appartient à un groupe ; les autres pièces d'un assemblage sont dans d'autres groupes. |
-| `CardPrintingLanguage` | Langues imprimées avec FK vers `Language`, ordre et rôle principal/secondaire. L'impression indique langue connue, sans texte ou inconnue. Une carte sans règles imprimées peut avoir une langue connue pour son titre. |
-| `CardPrintingSide` | Impression, côté `front` ou `back`, rôle, ordre, crédit d'illustration et intitulé. Un dos standard n'exige ni image ni règles fictives. |
-| `CardPrintingState` | Côté parent, clé, libellé, ordre et état par défaut ; distingue des couches/surfaces matériellement différentes. Un côté ordinaire a un seul état. |
-| `CardPrintingPart` | État imprimé et `CardPart` du même jeu, clé de placement, ordre/orientation, clé de fragment éventuelle, rôle de règles ou simple référence visuelle, transcription imprimée structurée. |
-| `CardReference` | Impression, placement facultatif, type/namespace, valeur textuelle, dénominateur facultatif, ordre et référence principale éventuelle. Plusieurs codes peuvent coexister. |
-| `CardTraitTerm` / `CardPrintingTrait` | Vocabulaire par jeu et association à l'impression ou à un côté : rareté, finition, texture, motif, cadre, bordure, tampon, tirage, sécurité, signature reproduite, etc. Clés stables et libellés traduisibles. |
-| `CardPrintingRelation` | Liens sourcés entre impressions : correction matérielle, réimpression, reproduction ou relation documentée. Aucun effet implicite sur la distribution ou l'identité mécanique. |
+| Entité                                | Contenu                                                                                                                                                                                                                          |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CardPrinting`                        | Jeu, clé stable unique, libellé de référence et affichage traduisible, catégorie d'objet, visibilité initialement désactivée, dimensions/matériau facultatifs, données de tirage et sources. Une ligne par combinaison attestée. |
+| `CardVariantGroup`                    | Jeu, clé et libellé ; regroupe explicitement les impressions d'un même contenu de jeu ou d'un même fragment. Une impression appartient à un groupe ; les autres pièces d'un assemblage sont dans d'autres groupes.               |
+| `CardPrintingLanguage`                | Langues imprimées avec FK vers `Language`, ordre et rôle principal/secondaire. L'impression indique langue connue, sans texte ou inconnue. Une carte sans règles imprimées peut avoir une langue connue pour son titre.          |
+| `CardPrintingSide`                    | Impression, côté `front` ou `back`, rôle, ordre, crédit d'illustration et intitulé. Un dos standard n'exige ni image ni règles fictives.                                                                                         |
+| `CardPrintingState`                   | Côté parent, clé, libellé, ordre et état par défaut ; distingue des couches/surfaces matériellement différentes. Un côté ordinaire a un seul état.                                                                               |
+| `CardPrintingPart`                    | État imprimé et `CardPart` du même jeu, clé de placement, ordre/orientation, clé de fragment éventuelle, rôle de règles ou simple référence visuelle, transcription imprimée structurée.                                         |
+| `CardReference`                       | Impression, placement facultatif, type/namespace, valeur textuelle, dénominateur facultatif, ordre et référence principale éventuelle. Plusieurs codes peuvent coexister.                                                        |
+| `CardTraitTerm` / `CardPrintingTrait` | Vocabulaire par jeu et association à l'impression ou à un côté : rareté, finition, texture, motif, cadre, bordure, tampon, tirage, sécurité, signature reproduite, etc. Clés stables et libellés traduisibles.                   |
+| `CardPrintingRelation`                | Liens sourcés entre impressions : correction matérielle, réimpression, reproduction ou relation documentée. Aucun effet implicite sur la distribution ou l'identité mécanique.                                                   |
 
 Les dimensions de traits sont contrôlées dans le code ; leurs valeurs commerciales
 sont administrables sans migration. La rareté principale est unique par portée
@@ -148,12 +148,12 @@ angles d'un lenticulaire peuvent partager un seul état et sa transcription. Auc
 
 ### Catalogue, distribution, composition et médias
 
-| Entité | Contenu |
-| --- | --- |
-| `CardCatalogEntry` | Impression et `ExpansionEdition` du même jeu, ordre et visibilité ; association unique pour cette paire. Plusieurs éditions peuvent référencer une impression réellement identique. |
-| `CardDistribution` | Rattachement parent, lien facultatif vers une `ExpansionRelease` de cette édition, sinon marché/canal/date ou période facultatifs, produit/événement, notes et sources. Plusieurs événements par canal sont possibles. Visibilité héritée du rattachement, sans brouillon individuel. |
-| `CardAssembly` / `CardAssemblyMember` | Jeu, clé, titre, type fonctionnel/panorama, profil de composition, résultat `Card` facultatif, visibilité/sources ; membres par impression, placement requis pour un résultat fonctionnel et facultatif pour un panorama, emplacement unique, orientation et ordre. |
-| `CardImage` | Propriétaire exclusif : impression ou assemblage ; côté/état facultatif appartenant à l'impression, rôle de vue, ordre, chemin AVIF, texte alternatif traduisible, crédit/source et nature du visuel. Plusieurs images peuvent représenter un état. |
+| Entité                                | Contenu                                                                                                                                                                                                                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CardCatalogEntry`                    | Impression et `ExpansionEdition` du même jeu, ordre et visibilité ; association unique pour cette paire. Plusieurs éditions peuvent référencer une impression réellement identique.                                                                                                   |
+| `CardDistribution`                    | Rattachement parent, lien facultatif vers une `ExpansionRelease` de cette édition, sinon marché/canal/date ou période facultatifs, produit/événement, notes et sources. Plusieurs événements par canal sont possibles. Visibilité héritée du rattachement, sans brouillon individuel. |
+| `CardAssembly` / `CardAssemblyMember` | Jeu, clé, titre, type fonctionnel/panorama, profil de composition, résultat `Card` facultatif, visibilité/sources ; membres par impression, placement requis pour un résultat fonctionnel et facultatif pour un panorama, emplacement unique, orientation et ordre.                   |
+| `CardImage`                           | Propriétaire exclusif : impression ou assemblage ; côté/état facultatif appartenant à l'impression, rôle de vue, ordre, chemin AVIF, texte alternatif traduisible, crédit/source et nature du visuel. Plusieurs images peuvent représenter un état.                                   |
 
 L'édition ne force pas la langue imprimée de la carte : certains produits
 contiennent des cartes dans une autre langue. Le filtre de langue des cartes est
@@ -215,21 +215,21 @@ autorisées ; les relations, identités, langues et traits restent relationnels.
 Les clés inconnues sont rejetées, jamais perdues silencieusement. Les valeurs
 manquantes restent inconnues au lieu de devenir zéro.
 
-| Profil | Caractéristiques et blocs à couvrir |
-| --- | --- |
-| Pokémon | Catégorie, stade, PV, types, évolution, attaques/coûts d'énergie, talents, dégâts, faiblesse, résistance, retraite, régulation. |
-| Magic | Mana/symboles, valeur de mana connue, couleurs/identité couleur, surtypes/types/sous-types, force/endurance, loyauté/défense, parties et capacités distinctes. |
-| Yu-Gi-Oh! | Catégorie, attribut, types de monstre, niveau/rang/Link, ATK/DEF symboliques, flèches, échelles et effet Pendule séparé. |
-| ONE PIECE | Catégorie, couleurs, coût, puissance, vie, Counter, attributs/types, effets et Trigger séparés. |
-| Lorcana | Encres, coût, encrable, classifications, force, volonté, points de lore, capacités/coûts alternatifs. |
-| Flesh and Blood | Classe/talents, catégorie, pitch, coût, puissance, défense, vie/intelligence pertinentes, parties scindées. |
-| FINAL FANTASY TCG | Éléments, CP, catégorie, job, catégories d'univers, puissance, marqueurs/capacités et Limit Break distinct. |
-| Star Wars Unlimited | Catégorie, aspects, arène, coût, puissance/PV, traits et effets propres à chaque côté de leader. |
-| Altered | Faction, catégorie, coûts main/réserve, statistiques forêt/montagne/eau, effets et définition propre des uniques. |
-| Riftbound | Catégorie, domaines, énergie, coût de Power, Might, tags/capacités et informations de bloc. |
-| NARUTO Mythos | Catégorie, chakra/coût, puissance, affiliations/traits et blocs Main/Upgrade/Ambush ordonnés. Intitulés finaux à vérifier lors du peuplement. |
-| Cyberpunk TCG | Catégorie, factions/tags, coût, RAM, caractéristiques de combat du type et effets/mots-clés. |
-| Générique | Paires libellé/valeur/unité, listes de types, coûts et blocs nommés dans une structure prédéfinie et limitée. Aucun éditeur de code ou de schémas arbitraires. |
+| Profil              | Caractéristiques et blocs à couvrir                                                                                                                            |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pokémon             | Catégorie, stade, PV, types, évolution, attaques/coûts d'énergie, talents, dégâts, faiblesse, résistance, retraite, régulation.                                |
+| Magic               | Mana/symboles, valeur de mana connue, couleurs/identité couleur, surtypes/types/sous-types, force/endurance, loyauté/défense, parties et capacités distinctes. |
+| Yu-Gi-Oh!           | Catégorie, attribut, types de monstre, niveau/rang/Link, ATK/DEF symboliques, flèches, échelles et effet Pendule séparé.                                       |
+| ONE PIECE           | Catégorie, couleurs, coût, puissance, vie, Counter, attributs/types, effets et Trigger séparés.                                                                |
+| Lorcana             | Encres, coût, encrable, classifications, force, volonté, points de lore, capacités/coûts alternatifs.                                                          |
+| Flesh and Blood     | Classe/talents, catégorie, pitch, coût, puissance, défense, vie/intelligence pertinentes, parties scindées.                                                    |
+| FINAL FANTASY TCG   | Éléments, CP, catégorie, job, catégories d'univers, puissance, marqueurs/capacités et Limit Break distinct.                                                    |
+| Star Wars Unlimited | Catégorie, aspects, arène, coût, puissance/PV, traits et effets propres à chaque côté de leader.                                                               |
+| Altered             | Faction, catégorie, coûts main/réserve, statistiques forêt/montagne/eau, effets et définition propre des uniques.                                              |
+| Riftbound           | Catégorie, domaines, énergie, coût de Power, Might, tags/capacités et informations de bloc.                                                                    |
+| NARUTO Mythos       | Catégorie, chakra/coût, puissance, affiliations/traits et blocs Main/Upgrade/Ambush ordonnés. Intitulés finaux à vérifier lors du peuplement.                  |
+| Cyberpunk TCG       | Catégorie, factions/tags, coût, RAM, caractéristiques de combat du type et effets/mots-clés.                                                                   |
+| Générique           | Paires libellé/valeur/unité, listes de types, coûts et blocs nommés dans une structure prédéfinie et limitée. Aucun éditeur de code ou de schémas arbitraires. |
 
 Les coûts sont des listes de composantes typées avec symboles/quantités et
 condition facultative. `X`, `*`, `?` et `120+` restent des valeurs affichées
