@@ -4,6 +4,7 @@ namespace App\Actions\Cards;
 
 use App\Models\Card;
 use App\Models\CardPrinting;
+use App\Models\CardRelation;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
 
@@ -29,13 +30,21 @@ final class CopyMechanicalVariant
 
                 return $records;
             };
-            CardCopyData::lock($source->getConnection(), $read, compact('definition', 'printing'));
+            $partOverrides = $definition['parts'] ?? [];
+            $proposals = [
+                new Card(Arr::except($definition, ['parts', 'family_sources'])),
+                new CardRelation(['sources' => $definition['family_sources'] ?? []]),
+                new CardPrinting($printing),
+            ];
+            foreach ($partOverrides as $data) {
+                array_push($proposals, ...CardCopyData::partInputs($data, $data['abilities'] ?? []));
+            }
+            CardCopyData::lock($source->getConnection(), $read, $proposals);
             $source = $this->variants->source($source);
             $reference = $readReference();
             if (! $source->placements()->whereHas('part', fn ($q) => $q->where('card_id', $reference->id))->exists()) {
                 throw ValidationException::withMessages(['reference' => __('catalog.cards.reference_not_placed')]);
             }
-            $partOverrides = $definition['parts'] ?? [];
             if (array_diff(array_keys($partOverrides), $reference->parts->pluck('key')->all()) !== []) {
                 throw ValidationException::withMessages(['parts' => __('validation.catalog.exists')]);
             }

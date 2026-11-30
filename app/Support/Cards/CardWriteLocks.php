@@ -4,6 +4,7 @@ namespace App\Support\Cards;
 
 use App\Models\CardRecord;
 use App\Models\CatalogRecord;
+use App\Models\Expansion;
 use App\Models\Game;
 use Illuminate\Database\Connection;
 use Illuminate\Validation\ValidationException;
@@ -40,7 +41,7 @@ final class CardWriteLocks
     ];
 
     /** @param array<string, mixed> $changes */
-    public static function acquire(CardRecord $record, array $changes): void
+    public static function acquire(CardRecord|Expansion $record, array $changes): void
     {
         self::acquireMany($record->getConnection(), [$record], $changes, $record);
     }
@@ -52,7 +53,7 @@ final class CardWriteLocks
      * @param  list<CatalogRecord|Game>  $records
      * @param  array<string, mixed>  $changes  Proposed values when locking a single record.
      */
-    public static function acquireMany(Connection $connection, array $records, array $changes = [], ?CardRecord $writeTarget = null): void
+    public static function acquireMany(Connection $connection, array $records, array $changes = [], CardRecord|Expansion|null $writeTarget = null): void
     {
         $seeds = [];
         foreach ($records as $record) {

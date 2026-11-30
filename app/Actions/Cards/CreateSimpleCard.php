@@ -2,7 +2,9 @@
 
 namespace App\Actions\Cards;
 
+use App\Models\Card;
 use App\Models\CardPrinting;
+use App\Models\CardPrintingLanguage;
 use App\Models\ExpansionEdition;
 use App\Models\Game;
 use Illuminate\Support\Arr;
@@ -27,7 +29,12 @@ final class CreateSimpleCard
 
                 return [$game->newQuery()->findOrFail($gameId), $edition->newQuery()->findOrFail($editionId), ...$terms];
             };
-            CardCopyData::lock($game->getConnection(), $read, compact('definition', 'printing'));
+            CardCopyData::lock($game->getConnection(), $read, [
+                new Card(Arr::except($definition, ['part', 'abilities'])),
+                ...CardCopyData::partInputs($definition['part'] ?? [], $definition['abilities'] ?? []),
+                new CardPrinting(Arr::except($printing, ['language_id', 'reference', 'trait_ids'])),
+                new CardPrintingLanguage(Arr::only($printing, 'language_id')),
+            ]);
             $game = $game->newQuery()->findOrFail($gameId);
             $edition = $edition->newQuery()->findOrFail($editionId);
             if ($edition->game_id !== $game->id) {

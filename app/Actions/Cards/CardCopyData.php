@@ -2,6 +2,8 @@
 
 namespace App\Actions\Cards;
 
+use App\Models\CardAbility;
+use App\Models\CardPart;
 use App\Models\CardRecord;
 use App\Models\CatalogRecord;
 use App\Models\Game;
@@ -52,18 +54,21 @@ final class CardCopyData
      * during discovery must be read again, since the new graph may require a different lock set.
      *
      * @param  Closure():list<CardRecord|Game|CatalogRecord>  $read
-     * @param  array<string,mixed>  $input
+     * @param  list<CardRecord>  $proposals
      */
-    public static function lock(Connection $connection, Closure $read, array $input): void
+    public static function lock(Connection $connection, Closure $read, array $proposals): void
     {
         $records = $read();
-        $codes = self::inputCodes($connection, $input);
-        foreach ($records as $record) {
+        $codes = [];
+        foreach ($proposals as $proposal) {
+            $proposal->setConnection($connection->getName());
+        }
+        foreach ([...$records, ...$proposals] as $record) {
             if ($record instanceof CardRecord) {
                 $codes = [...$codes, ...ContentLanguageUsage::cardCodes($record)];
-                foreach (TranslationPatch::attributes($record) as $field) {
-                    $codes = [...$codes, ...array_keys(TranslationPatch::decode($record->getRawOriginal($field) ?? '{}', $field))];
-                }
+                // A copied row becomes a new model: every submitted translation becomes an insert patch.
+                $patches = TranslationPatch::forRecord($record->newInstance(), $record->getAttributes());
+                $codes = [...$codes, ...array_column($patches, 'locale')];
             }
         }
         ContentLanguageUsage::lock($codes, $connection);
@@ -87,25 +92,18 @@ final class CardCopyData
         return $attributes;
     }
 
-    /** @param array<array-key,mixed> $input
-     * @return list<string>
+    /**
+     * @param  array<string,mixed>  $part
+     * @param  list<array<string,mixed>>  $abilities
+     * @return list<CardRecord>
      */
-    private static function inputCodes(Connection $connection, array $input): array
+    public static function partInputs(array $part, array $abilities): array
     {
-        $codes = [];
-        foreach ($input as $key => $value) {
-            if (in_array($key, ['language_id', 'reference_language_id'], true) && filter_var($value, FILTER_VALIDATE_INT)) {
-                $code = $connection->table('languages')->where('id', $value)->value('code');
-                if (is_string($code)) {
-                    $codes[] = $code;
-                }
-            } elseif (in_array($key, ['description', 'display_name', 'flavor_text', 'text'], true) && is_array($value) && ! array_is_list($value)) {
-                $codes = [...$codes, ...array_keys(TranslationPatch::decode($value, $key))];
-            } elseif (is_array($value) || is_object($value)) {
-                $codes = [...$codes, ...self::inputCodes($connection, (array) $value)];
-            }
+        $records = [new CardPart(Arr::except($part, 'abilities'))];
+        foreach ($abilities as $ability) {
+            $records[] = new CardAbility($ability);
         }
 
-        return $codes;
+        return $records;
     }
 }

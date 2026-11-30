@@ -2,9 +2,14 @@
 
 namespace Tests\Feature\Cards;
 
+use App\Actions\Cards\CopyCardVariant;
+use App\Actions\Cards\CreateSimpleCard;
 use App\Models\Card;
 use App\Models\CardPrintingPart;
+use App\Models\Expansion;
+use App\Models\ExpansionEdition;
 use App\Models\Game;
+use Illuminate\Database\Connection;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +21,102 @@ class CardLockOrderTest extends TestCase
 {
     use BuildsCards;
     use UsesIsolatedSchema;
+
+    private function secondConnection(): Connection
+    {
+        config(['database.connections.card_lock_order' => config('database.connections.pgsql')]);
+        $writer = DB::connection('card_lock_order');
+        $this->assertSame('gamestackr_testing', $writer->scalar('SELECT current_database()'));
+        $this->assertSame($this->isolatedSchema, $writer->scalar('SELECT current_schema()'));
+        $writer->statement("SET lock_timeout TO '250ms'");
+        $this->beforeApplicationDestroyed(fn () => DB::purge('card_lock_order'));
+
+        return $writer;
+    }
+
+    public function test_simple_card_locks_the_scalar_translation_locale_before_the_game(): void
+    {
+        $this->createIsolatedSchema();
+        $this->artisan('migrate')->assertSuccessful();
+        app()->setLocale('fr');
+        $game = Game::factory()->create(['card_profile_key' => 'pokemon']);
+        $french = $this->language('fr', 'Français');
+        $japanese = $this->language('ja', 'Japonais');
+        $edition = $this->edition($this->expansion($this->catalog($game, $japanese)), $japanese);
+        $writer = $this->secondConnection();
+        $gameLocks = [];
+        $writer->listen(function (QueryExecuted $query) use (&$gameLocks): void {
+            if ($query->connectionName === 'card_lock_order' && str_contains($query->sql, 'from "games"') && str_contains($query->sql, 'for update')) {
+                $gameLocks[] = $query->sql;
+            }
+        });
+        $create = fn () => app(CreateSimpleCard::class)->handle(
+            Game::on('card_lock_order')->findOrFail($game->id),
+            ExpansionEdition::on('card_lock_order')->findOrFail($edition->id),
+            ['key' => 'simple', 'name' => '原名', 'reference_language_id' => $japanese->id, 'display_name' => 'Titre'],
+            ['key' => 'normal', 'language_id' => $japanese->id],
+        );
+        DB::transaction(function () use ($french, $create, &$gameLocks): void {
+            $french->newQuery()->whereKey($french->id)->lockForUpdate()->firstOrFail();
+            try {
+                $create();
+                $this->fail('The held French language must block the writer.');
+            } catch (QueryException $error) {
+                $this->assertSame('55P03', $error->getCode());
+                $this->assertStringContainsString('from "languages"', $error->getSql());
+                $this->assertContains('fr', $error->getBindings());
+                $this->assertSame([], $gameLocks, 'French must be locked before the game.');
+            }
+        });
+        $created = $create();
+        $this->assertSame(['fr' => 'Titre'], $created->placements()->sole()->part->card->getTranslations('display_name'));
+        $this->assertSame($japanese->id, $created->languages()->sole()->language_id);
+    }
+
+    public function test_series_move_waits_before_locking_an_expansion_in_a_multiedition_copy(): void
+    {
+        $this->createIsolatedSchema();
+        $this->artisan('migrate')->assertSuccessful();
+        $card = $this->cardDefinition();
+        $catalog = $this->catalog($card->game);
+        $seriesA = $this->series($catalog, 'series-a');
+        $seriesB = $this->series($catalog, 'series-b');
+        $expansion = $this->expansion($catalog, $seriesA);
+        $source = $this->printing($card, $this->edition($expansion));
+        $otherEdition = $this->edition($this->expansion($catalog, $seriesB, 'other'));
+        $source->catalogEntries()->create(['edition_id' => $otherEdition->id]);
+        $writer = $this->secondConnection();
+        $move = fn () => Expansion::on('card_lock_order')->findOrFail($expansion->id)->update(['series_id' => $seriesB->id]);
+        $expansionLocks = [];
+        $blocked = false;
+        $writer->listen(function (QueryExecuted $query) use (&$blocked, &$expansionLocks, $move): void {
+            if (! str_contains($query->sql, 'for update')) {
+                return;
+            }
+            if ($query->connectionName === 'card_lock_order' && str_contains($query->sql, 'from "expansions"')) {
+                $expansionLocks[] = $query->sql;
+            }
+            if ($blocked || $query->connectionName !== 'pgsql' || ! str_contains($query->sql, 'from "series"')) {
+                return;
+            }
+            $blocked = true;
+            // At this point the copy owns both series but has not yet requested either expansion.
+            try {
+                $move();
+                $this->fail('The copy must block the concurrent move.');
+            } catch (QueryException $error) {
+                $this->assertSame('55P03', $error->getCode());
+                $this->assertSame([], $expansionLocks, 'The move held the expansion while waiting for its parent.');
+                $this->assertStringContainsString('for update', $error->getSql());
+            }
+        });
+
+        $copy = app(CopyCardVariant::class)->handle($source, ['key' => 'copy']);
+        $this->assertTrue($blocked);
+        $this->assertSame(2, $copy->catalogEntries()->count());
+        $this->assertTrue($move());
+        $this->assertSame($seriesB->id, $expansion->fresh()->series_id);
+    }
 
     public function test_card_creation_waits_for_its_reference_language_before_locking_the_game(): void
     {

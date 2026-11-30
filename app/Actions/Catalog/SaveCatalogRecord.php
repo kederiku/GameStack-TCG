@@ -6,6 +6,7 @@ use App\Models\CardPrintingLanguage;
 use App\Models\CardPrintingPart;
 use App\Models\CardRecord;
 use App\Models\CatalogRecord;
+use App\Models\Expansion;
 use App\Models\ExpansionEdition;
 use App\Models\ExpansionRelease;
 use App\Models\Language;
@@ -86,7 +87,8 @@ class SaveCatalogRecord
         try {
             return $record->getConnection()->transaction(function () use ($record, $proposal, $apply, $write, $changes, $acceptImageUpload, $operations, $codes, $expectedVersion, &$current): bool {
                 ContentLanguageUsage::lock($codes, $record->getConnection());
-                if ($proposal instanceof CardRecord) {
+                // A move between series updates an FK; lock both parents before locking the expansion.
+                if ($proposal instanceof CardRecord || ($proposal instanceof Expansion && $proposal->exists && array_key_exists('series_id', $changes))) {
                     CardWriteLocks::acquire($proposal, $changes);
                 }
                 $printing = CardRecordRules::lockedPrintingLanguageOwner($proposal);

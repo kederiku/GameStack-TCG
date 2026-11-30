@@ -12,7 +12,7 @@ final class CopyCardVariant
     public function handle(CardPrinting $source, array $overrides): CardPrinting
     {
         return $source->getConnection()->transaction(function () use ($source, $overrides): CardPrinting {
-            CardCopyData::lock($source->getConnection(), fn (): array => $this->records($this->source($source)), $overrides);
+            CardCopyData::lock($source->getConnection(), fn (): array => $this->records($this->source($source)), [new CardPrinting($overrides)]);
             $printing = $this->source($source);
 
             return $this->duplicate($printing, $printing->variant_group_id, [], $overrides);

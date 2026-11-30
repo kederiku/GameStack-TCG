@@ -10,6 +10,7 @@ use App\Models\Card;
 use App\Models\CardPrintingPart;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\BuildsCards;
 use Tests\TestCase;
 
@@ -67,6 +68,29 @@ class CardVariantActionsTest extends TestCase
         $this->assertDatabaseHas('card_relations', ['source_card_id' => $card->id, 'target_card_id' => $replacement->card_id, 'type' => 'mechanical_family']);
         $this->expectException(ValidationException::class);
         app(CopyMechanicalVariant::class)->handle($source, $replacement->card, ['key' => 'unrelated', 'family_sources' => $this->sources()], ['key' => 'third']);
+    }
+
+    public static function partKeys(): array
+    {
+        return [['text'], ['description']];
+    }
+
+    #[DataProvider('partKeys')]
+    public function test_a_mechanical_part_key_can_match_a_translation_field(string $key): void
+    {
+        $card = $this->cardDefinition();
+        $this->cardPart($card, $key, ['hp' => 40]);
+        $source = $this->printing($card, $this->edition($this->expansion($this->catalog($card->game))));
+        $copy = app(CopyMechanicalVariant::class)->handle($source, $card, [
+            'key' => 'revised', 'family_sources' => $this->sources(), 'parts' => [$key => [
+                'characteristics' => ['hp' => 80], 'display_name' => ['fr' => 'Partie'],
+            ]],
+        ], ['key' => 'revised-printing']);
+        $part = $copy->placements()->sole()->part;
+        $this->assertSame($key, $part->key);
+        $this->assertSame(80, $part->characteristics['hp']);
+        $this->assertSame(['fr' => 'Partie'], $part->getTranslations('display_name'));
+        $this->assertSame(40, $source->placements()->sole()->part->characteristics['hp']);
     }
 
     public function test_printed_snapshot_is_an_independent_copy_in_the_reference_language(): void
