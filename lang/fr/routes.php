@@ -59,6 +59,8 @@ return [
             'series' => 'series',
             'expansions' => 'extensions',
             'cards' => 'cartes',
+            'card-printings' => 'versions-de-cartes',
+            'card-assemblies' => 'assemblages',
             'expansion-editions' => 'editions',
             'languages' => 'langues',
             'markets' => 'marches',

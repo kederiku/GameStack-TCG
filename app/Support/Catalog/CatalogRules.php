@@ -4,7 +4,11 @@ namespace App\Support\Catalog;
 
 use App\Models\Card;
 use App\Models\CardAbility;
+use App\Models\CardAssembly;
 use App\Models\CardPart;
+use App\Models\CardPrinting;
+use App\Models\CardTraitTerm;
+use App\Models\CardVariantGroup;
 use App\Models\Catalog;
 use App\Models\CatalogRecord;
 use App\Models\Expansion;
@@ -340,7 +344,8 @@ class CatalogRules
         $base = trim(substr(Str::slug((string) ($data['name'] ?? $data['kind'] ?? '')), 0, 240), '-');
         $base = $base === '' ? Str::kebab(class_basename($record)) : $base;
         $scope = match (true) {
-            $record instanceof Catalog, $record instanceof Card => ['game_id' => $data['game_id']],
+            $record instanceof Catalog, $record instanceof Card, $record instanceof CardAssembly, $record instanceof CardPrinting, $record instanceof CardVariantGroup => ['game_id' => $data['game_id']],
+            $record instanceof CardTraitTerm => ['game_id' => $data['game_id'], 'dimension' => $data['dimension']],
             $record instanceof CardPart => ['card_id' => $record->card_id],
             $record instanceof CardAbility => ['card_part_id' => $record->card_part_id],
             $record instanceof Series, $record instanceof Expansion => ['catalog_id' => $data['catalog_id']],

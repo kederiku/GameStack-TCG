@@ -73,7 +73,7 @@ final class CardCopyData
             }
         }
         ContentLanguageUsage::lock($codes, $connection);
-        CardWriteLocks::acquireMany($connection, $records);
+        CardWriteLocks::acquireMany($connection, [...$records, ...$proposals]);
         if (self::attributes($read()) !== self::attributes($records)) {
             throw ValidationException::withMessages(['record' => __('catalog.cards.graph_changed')]);
         }

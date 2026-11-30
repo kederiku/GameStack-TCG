@@ -224,7 +224,7 @@ final class CardReferenceEditor
         return array_filter($data, static fn (mixed $value, string $key): bool => ! self::sameInput($value, $original[$key] ?? null), ARRAY_FILTER_USE_BOTH);
     }
 
-    private static function sameInput(mixed $value, mixed $original): bool
+    public static function sameInput(mixed $value, mixed $original): bool
     {
         if (! is_array($value) || ! is_array($original)) {
             return $value === $original;
