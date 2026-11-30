@@ -1,6 +1,6 @@
 # Fiches de cartes multi-TCG et variantes
 
-30 novembre 2026 — proposition détaillée à valider.
+30 novembre 2026 — conception validée par l'utilisateur, avec respect du design system existant.
 Branche : `codex/card-catalogue-and-variants`, à conserver sans fusion.
 Base examinée : `c9fab5a6b2a67ff73dee39deb5c9336700037eb5`.
 
@@ -14,8 +14,17 @@ mécaniques. Le visiteur doit comprendre quelle version il consulte.
 L'utilisateur a retenu la saisie dans l'administration avec des cartes d'exemple.
 Il veut tester la fonctionnalité avant toute fusion. Après présentation de la
 recherche approfondie et de la recommandation, il a donné son accord pour
-poursuivre et demandé une maquette navigateur. Les choix précis ci-dessous sont
-des propositions de conception à valider, pas des exigences attribuées au client.
+poursuivre et demandé une maquette navigateur. Il a ensuite validé cette
+conception en précisant : « respect de design systeme deja en place ».
+
+L'interface définitive réutilise le layout public, la marque, les composants et
+les tokens de `resources/css/app.css` : couleurs sémantiques, polices Instrument
+Sans / Big Shoulders Display, échelle d'espacement et rayons existants. Elle
+respecte les styles clair/sombre disponibles sans ajouter de réglage de thème.
+Les composants partagés de filtres, sélecteurs, boutons, badges, états vides et
+dialogues restent la référence. L'administration conserve les conventions
+Filament du catalogue. La maquette guide la disposition et les interactions ;
+elle n'introduit pas une nouvelle identité visuelle ni une palette par TCG.
 
 Références : [inventaire initial](../../research/2026-11-30-tcg-card-cases.md) et
 [recherche approfondie](../../research/2026-11-30-tcg-card-variants-deep-dive.md).
@@ -459,6 +468,12 @@ La [maquette de fiche](../mockups/2026-11-30-card-detail.html) est autonome et
 jetable. Elle illustre présentation/interactions avec des données fictives ;
 aucune donnée n'est importée dans le catalogue. Elle ne valide ni contraintes
 SQL, ni sécurité, ni performances, ni comportement définitif du produit.
+
+Après la validation utilisateur, ses accents ont été alignés sur le bleu des
+tokens existants et ses titres sur la famille display du projet. La disposition
+ajustée a été vérifiée sur ordinateur et à 390 px sans débordement horizontal.
+Le produit réutilisera les vrais composants React ; cette maquette HTML autonome
+ne les remplace pas.
 
 Le plan choisira les noms privés définitifs, DTO, limites des listes, organisation
 des services, ordre précis des verrous, index complémentaires et découpage des
