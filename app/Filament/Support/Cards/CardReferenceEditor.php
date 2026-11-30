@@ -156,18 +156,18 @@ final class CardReferenceEditor
         $records = $part->abilities()->orderBy('sort_order')->orderBy('id')->get()->keyBy('id');
         $order = [];
         $seen = [];
-        foreach ($inputs as $input) {
+        foreach ($inputs as $key => $input) {
             $id = CatalogFields::positiveId($input['id'] ?? null);
             if (($id === null && filled($input['id'] ?? null))
-                || ($id !== null && (! isset($before[$id], $records[$id]) || isset($seen[$id])))) {
+                || ($id !== null && (! isset($before[$id]) || isset($seen[$id])))) {
                 throw ValidationException::withMessages([$path.'.abilities' => __('catalog.cards.graph_changed')]);
             }
-            $order[] = $id;
+            $order[$key] = $id;
             if ($id !== null) {
                 $seen[$id] = true;
             }
         }
-        $reordered = $order !== array_keys($before);
+        $reordered = array_values($order) !== array_keys($before);
         if ($reordered && array_keys($before) !== $records->keys()->all()) {
             throw ValidationException::withMessages([$path.'.abilities' => __('catalog.cards.version_conflict')]);
         }
@@ -184,17 +184,33 @@ final class CardReferenceEditor
 
         $position = 0;
         foreach ($inputs as $key => $input) {
-            $id = $order[$position];
+            $id = $order[$key];
             unset($input['id'], $input['lock_version']);
-            $record = $id === null ? $part->abilities()->make() : $records[$id];
+            $record = $id === null ? $part->abilities()->make() : ($records[$id] ?? null);
             if ($id !== null) {
-                $input = [...self::changes($input, $before[$id]), 'lock_version' => $before[$id]['lock_version']];
+                $input = self::changes($input, $before[$id]);
+                if (TranslationFields::patchLocale($record ?? new CardAbility, $input) === null) {
+                    unset($input['translation']);
+                }
+            }
+            if ($record === null) {
+                // An untouched row can disappear while another administrator edits this part.
+                if ($input !== []) {
+                    throw ValidationException::withMessages([$path.'.abilities' => __('catalog.cards.graph_changed')]);
+                }
+
+                continue;
             }
             if ($reordered) {
-                $input['sort_order'] = $position;
+                $input['sort_order'] = $position++;
+            }
+            if ($id !== null) {
+                if ($input === []) {
+                    continue;
+                }
+                $input['lock_version'] = $before[$id]['lock_version'];
             }
             self::saveWithKey($record, $input, $path.'.abilities.'.$key, ['lock_version' => 'kind', 'card_part_id' => 'kind']);
-            $position++;
         }
     }
 

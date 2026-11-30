@@ -20,6 +20,7 @@ use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\BuildsCards;
 use Tests\TestCase;
 
@@ -199,6 +200,56 @@ class CardResourceTest extends TestCase
         $this->assertSame(2, $ability->lock_version);
         $this->assertSame(70, $part->refresh()->characteristics['hp']);
         $this->assertSame(2, $part->lock_version);
+    }
+
+    public static function survivingTranslationTargets(): array
+    {
+        return ['part' => [true], 'ability' => [false]];
+    }
+
+    #[DataProvider('survivingTranslationTargets')]
+    public function test_translation_can_be_saved_after_another_editor_removes_a_sibling_ability(bool $translatePart): void
+    {
+        $card = $this->cardDefinition();
+        $part = $this->cardPart($card);
+        $survivor = $part->abilities()->create(['key' => 'first', 'kind' => 'attack']);
+        $removed = $part->abilities()->create(['key' => 'second', 'kind' => 'ability', 'sort_order' => 1]);
+        $context = ['ownerRecord' => $card, 'pageClass' => EditCard::class];
+        $translator = Livewire::test(PartsRelationManager::class, $context)->mountTableAction(EditAction::class, $part);
+        $remover = Livewire::test(PartsRelationManager::class, $context)->mountTableAction(EditAction::class, $part);
+        $abilities = 'mountedActions.0.data.abilities';
+        $remover->set($abilities, array_slice($remover->get($abilities), 0, 1, true))
+            ->call('callMountedAction')->assertHasNoActionErrors();
+
+        $row = array_key_first($translator->get($abilities));
+        $path = $translatePart ? 'mountedActions.0.data.translation' : $abilities.'.'.$row.'.translation';
+        $field = $translatePart ? 'flavor_text' : 'text';
+        $translator->set($path.'.locale', 'en')->set($path.'.'.$field, 'Updated translation')
+            ->call('callMountedAction')->assertHasNoActionErrors();
+
+        $translated = $translatePart ? $part : $survivor;
+        $this->assertSame('Updated translation', $translated->refresh()->getTranslation($field, 'en'));
+        $this->assertModelMissing($removed);
+        $this->assertSame([$survivor->id], $part->abilities()->pluck('id')->all());
+    }
+
+    public function test_changing_a_concurrently_removed_ability_rolls_back_the_rest_of_the_form(): void
+    {
+        $card = $this->cardDefinition();
+        $part = $this->cardPart($card);
+        $removed = $part->abilities()->create(['key' => 'attack', 'kind' => 'attack', 'name' => 'Original']);
+        $editor = Livewire::test(PartsRelationManager::class, ['ownerRecord' => $card, 'pageClass' => EditCard::class])
+            ->mountTableAction(EditAction::class, $part);
+        $abilities = 'mountedActions.0.data.abilities';
+        $row = array_key_first($editor->get($abilities));
+        $this->assertTrue($removed->delete());
+
+        $editor->set($abilities.'.'.$row.'.name', 'Stale change')
+            ->set('mountedActions.0.data.name', 'New part name')
+            ->call('callMountedAction')->assertHasActionErrors(['abilities']);
+
+        $this->assertSame('Example part', $part->refresh()->name);
+        $this->assertModelMissing($removed);
     }
 
     public function test_the_part_editor_reorders_blocks_and_rejects_a_later_stale_structured_edit(): void
