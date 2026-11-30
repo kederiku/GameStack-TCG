@@ -155,6 +155,44 @@ class CardImagesTest extends TestCase
         $this->assertTrue($language->delete());
     }
 
+    public function test_image_state_patches_derive_the_side_and_validate_explicit_constraints(): void
+    {
+        $printing = $this->printingFixture();
+        $front = $printing->sides()->sole()->states()->sole();
+        $back = $printing->sides()->create(['side' => 'back'])->states()->create(['key' => 'standard', 'is_default' => true]);
+        $other = $this->printing($printing->placements()->sole()->part->card, $printing->catalogEntries()->sole()->edition, 'other');
+        $foreign = $other->sides()->sole()->states()->sole();
+        $image = $this->upload($printing, ['state_id' => $front->id]);
+        $path = $image->image;
+        $printing->update(['is_visible' => true]);
+
+        $this->invalid('state_id', fn () => $this->saveCatalog($image, ['state_id' => $back->id, 'side_id' => $front->side_id]));
+        $this->invalid('state_id', fn () => $image->update(['state_id' => $back->id, 'side_id' => $front->side_id]));
+        $image = $this->saveCatalog($image, ['state_id' => $back->id]);
+        $this->assertSame($back->id, $image->fresh()->state_id);
+        $this->assertSame($back->side_id, $image->fresh()->side_id);
+
+        $this->assertTrue($image->update(['credit' => 'Catalogue team']));
+        $this->assertSame($back->id, $image->fresh()->state_id);
+        $this->assertSame($back->side_id, $image->fresh()->side_id);
+        $this->invalid('state_id', fn () => $image->update(['state_id' => $foreign->id]));
+        $this->assertSame($back->id, $image->fresh()->state_id);
+        $this->assertSame($back->side_id, $image->fresh()->side_id);
+        $this->assertTrue($image->update(['state_id' => $front->id]));
+        $this->assertSame($front->id, $image->fresh()->state_id);
+        $this->assertSame($front->side_id, $image->fresh()->side_id);
+
+        $image = $this->saveCatalog($image, ['state_id' => null]);
+        $this->assertNull($image->fresh()->state_id);
+        $this->assertSame($front->side_id, $image->fresh()->side_id);
+        $image->state_id = $back->id;
+        $this->assertTrue($image->save());
+        $this->assertSame($back->id, $image->fresh()->state_id);
+        $this->assertSame($back->side_id, $image->fresh()->side_id);
+        $this->assertSame($path, $image->fresh()->image);
+        $this->assertSame([$path], CatalogImages::disk()->allFiles());
+    }
+
     public function test_a_language_used_only_in_an_image_source_cannot_be_deleted(): void
     {
         $language = $this->language('ja', 'Japanese');

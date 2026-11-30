@@ -13,6 +13,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use LogicException;
 use RuntimeException;
 use Tests\Concerns\BuildsCards;
 use Tests\Concerns\UsesIsolatedSchema;
@@ -83,6 +84,26 @@ class CardDeletionTest extends TestCase
         CatalogImages::disk()->assertExists($image->image);
         $this->assertTrue($restored->delete());
         CatalogImages::disk()->assertMissing($image->image);
+    }
+
+    public function test_the_graph_primitive_cannot_delete_a_published_assembly_member(): void
+    {
+        $printing = $this->printingFixture();
+        $other = $this->printing($printing->placements()->sole()->part->card, $printing->catalogEntries()->sole()->edition, 'other');
+        $assembly = $this->panorama($printing);
+        $member = $assembly->members()->create(['slot' => 'left', 'printing_id' => $printing->id]);
+        $assembly->members()->create(['slot' => 'right', 'printing_id' => $other->id]);
+        $assembly->update(['is_visible' => true]);
+
+        try {
+            $member->deleteGraphRoot();
+            $this->fail('The root deletion primitive must reject a member.');
+        } catch (LogicException $exception) {
+            $this->assertSame('Graph deletion requires a printing or an assembly.', $exception->getMessage());
+        }
+        $this->assertModelExists($member);
+        $this->assertTrue($assembly->fresh()->is_visible);
+        $this->invalid('members', fn () => $member->delete());
     }
 
     public function test_successful_delete_removes_owned_children_and_unreferenced_files(): void

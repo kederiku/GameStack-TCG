@@ -52,6 +52,21 @@ class CardImage extends CardRecord
         return ['sources' => 'array', 'sort_order' => 'integer'];
     }
 
+    /**
+     * @param  array<string, mixed>  $attributes
+     * @param  array<string, mixed>  $options
+     */
+    public function update(array $attributes = [], array $options = []): bool
+    {
+        if (! $this->exists) {
+            return false;
+        }
+
+        $submittedSurface = array_intersect_key($attributes, ['side_id' => true, 'state_id' => true]);
+
+        return $this->fill($attributes)->savePendingAttributes($options, array_keys($submittedSurface));
+    }
+
     /** @return BelongsTo<CardPrinting, $this> */
     public function printing(): BelongsTo
     {

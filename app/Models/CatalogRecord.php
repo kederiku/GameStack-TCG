@@ -16,11 +16,19 @@ abstract class CatalogRecord extends Model
     /** @param array<string, mixed> $options */
     public function save(array $options = []): bool
     {
+        return $this->savePendingAttributes($options);
+    }
+
+    /** @param array<string, mixed> $options
+     * @param  list<string>  $submittedFields  Fields whose explicit presence matters even if their value is unchanged.
+     */
+    protected function savePendingAttributes(array $options, array $submittedFields = []): bool
+    {
         $original = $this->getRawOriginal();
         // Compare raw inputs before validation, especially dates that may not parse.
         $pending = array_filter(
             $this->getAttributes(),
-            fn (mixed $value, string $field): bool => ! array_key_exists($field, $original) || $original[$field] !== $value,
+            fn (mixed $value, string $field): bool => in_array($field, $submittedFields, true) || ! array_key_exists($field, $original) || $original[$field] !== $value,
             ARRAY_FILTER_USE_BOTH,
         );
 

@@ -10,6 +10,7 @@ use App\Support\Cards\CardWriteLocks;
 use App\Support\Localization\ContentLanguageUsage;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Validation\ValidationException;
+use LogicException;
 
 /**
  * @property int $game_id
@@ -67,8 +68,12 @@ abstract class CardRecord extends CatalogRecord
     }
 
     /** @internal DeleteCardGraph calls this after removing the locked root's children. */
-    public function deleteGraphRoot(): ?bool
+    final public function deleteGraphRoot(): ?bool
     {
+        if (! $this instanceof CardPrinting && ! $this instanceof CardAssembly) {
+            throw new LogicException('Graph deletion requires a printing or an assembly.');
+        }
+
         return parent::delete();
     }
 

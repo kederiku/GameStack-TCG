@@ -108,6 +108,11 @@ class SaveCatalogRecord
                 }
 
                 $apply();
+                if ($record instanceof CardImage && array_key_exists('state_id', $changes)
+                    && ! array_key_exists('side_id', $changes) && filled($record->state_id)) {
+                    // A state-only patch derives its side from the submitted state.
+                    $record->side_id = null;
+                }
                 $attributes = $record->getAttributes();
                 foreach (TranslationPatch::attributes($record) as $attribute) {
                     $attributes[$attribute] = $current?->getRawOriginal($attribute) ?? '{}';
