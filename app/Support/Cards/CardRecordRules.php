@@ -33,9 +33,10 @@ final class CardRecordRules
     {
         $identity = self::identity($record);
         $fields = self::fields($record);
+        $attributes = $record->getAttributes();
         $data = array_map(
             static fn (mixed $value): mixed => is_string($value) ? trim($value) : $value,
-            array_intersect_key($record->getAttributes(), $fields),
+            array_intersect_key($attributes, $fields),
         );
 
         foreach ($fields as $field => $rules) {
@@ -45,17 +46,17 @@ final class CardRecordRules
         }
 
         if ($record instanceof Card || $record instanceof CardRelation) {
-            $data['sources'] = $record->getAttribute('sources');
+            $data['sources'] = CardStructuredData::decodeContainer($attributes['sources'] ?? null, 'sources', list: true);
         }
         if ($record instanceof Card) {
-            $data['external_references'] = $record->getAttribute('external_references');
+            $data['external_references'] = CardStructuredData::decodeContainer($attributes['external_references'] ?? null, 'external_references', list: true);
         }
 
         $data = Validator::make($data, $fields)->validate();
 
         if ($record->exists) {
             foreach (array_unique(['id', 'game_id', ...$identity]) as $field) {
-                $value = $data[$field] ?? $record->getAttributes()[$field] ?? null;
+                $value = $data[$field] ?? $attributes[$field] ?? null;
                 if (! is_scalar($value) || (string) $value !== (string) $record->getRawOriginal($field)) {
                     self::reject($field, 'catalog.immutable_identity');
                 }
@@ -232,6 +233,7 @@ final class CardRecordRules
         }
 
         $record->game_id = $gameId;
+        $record->unsetRelation('game');
     }
 
     private static function reject(string $field, string $message): never

@@ -2,6 +2,7 @@
 
 namespace App\Actions\Catalog;
 
+use App\Models\Card;
 use App\Models\CatalogRecord;
 use App\Models\ExpansionEdition;
 use App\Models\ExpansionRelease;
@@ -59,7 +60,9 @@ class SaveCatalogRecord
         $operations = TranslationPatch::forRecord($record, $proposal->getAttributes());
         $codes = array_column($operations, 'locale');
         $languageId = $proposal->getAttributes()['language_id'] ?? $proposal->getAttributes()['default_language_id'] ?? null;
-        if ($record instanceof ExpansionRelease) {
+        if ($record instanceof Card) {
+            $languageId = filter_var($proposal->getAttribute('reference_language_id'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: null;
+        } elseif ($record instanceof ExpansionRelease) {
             $languageId = ExpansionEdition::on($record->getConnectionName())->whereKey($proposal->getAttribute('edition_id'))->value('language_id');
         }
         if ($languageId !== null) {

@@ -13,7 +13,8 @@ final class CardProfileRules
     public function validatePart(CardPart $part): void
     {
         $profile = $this->profiles->forGame($part->game);
-        $characteristics = $part->getAttribute('characteristics');
+        $attributes = $part->getAttributes();
+        $characteristics = CardStructuredData::decodeContainer($attributes['characteristics'] ?? null, 'characteristics', list: false);
         $rules = [
             'profile_version' => ['required', 'integer', 'in:'.$profile->version],
             'characteristics' => ['present', 'array:'.implode(',', array_keys($profile->fields))],
@@ -24,14 +25,14 @@ final class CardProfileRules
             $rules += CardStructuredData::fieldRules($path, $field['kind']);
 
             // Laravel skips ordinary type rules for blank strings.
-            $value = is_array($characteristics) ? ($characteristics[$field['key']] ?? null) : null;
+            $value = $characteristics[$field['key']] ?? null;
             if (is_string($value) && trim($value) === '') {
                 $rules[$path][] = 'required';
             }
         }
 
         Validator::make([
-            'profile_version' => $part->getAttributes()['profile_version'] ?? null,
+            'profile_version' => $attributes['profile_version'] ?? null,
             'characteristics' => $characteristics,
         ], $rules)->validate();
     }
@@ -42,7 +43,7 @@ final class CardProfileRules
         Validator::make([
             'kind' => $ability->kind,
             'value' => $ability->value,
-            'cost' => $ability->getAttribute('cost'),
+            'cost' => CardStructuredData::decodeContainer($ability->getAttributes()['cost'] ?? null, 'cost', list: true),
         ], [
             'kind' => ['required', 'string', 'in:'.implode(',', $profile->blocks)],
             'value' => ['nullable', 'string', 'max:64'],

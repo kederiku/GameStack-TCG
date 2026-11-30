@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use stdClass;
 use Tests\Concerns\BuildsCards;
 use Tests\TestCase;
 
@@ -210,6 +211,86 @@ class CardDefinitionsTest extends TestCase
         $card = $this->cardDefinition();
 
         $this->assertInvalidField('characteristics.hp', fn () => $this->cardPart($card, characteristics: ['hp' => 1.0]));
+    }
+
+    #[DataProvider('invalidContainers')]
+    public function test_card_writes_reject_malformed_json_containers(string $field, mixed $value): void
+    {
+        $card = $this->cardDefinition();
+        $part = $this->cardPart($card);
+
+        [$record, $data] = match ($field) {
+            'characteristics' => [$part, [$field => $value]],
+            'cost' => [$part->abilities()->make(), ['key' => 'attack', 'kind' => 'attack', $field => $value]],
+            default => [$card, [$field => $value]],
+        };
+
+        $this->assertInvalidField($field, fn () => $this->saveCatalog($record, $data));
+    }
+
+    public static function invalidContainers(): iterable
+    {
+        foreach (['characteristics', 'cost', 'sources', 'external_references'] as $field) {
+            yield "$field whitespace" => [$field, ' '];
+            yield "$field null" => [$field, null];
+        }
+
+        yield 'characteristics list' => ['characteristics', ['unexpected']];
+        foreach (['cost', 'sources', 'external_references'] as $field) {
+            yield "$field object" => [$field, new stdClass];
+        }
+    }
+
+    public function test_card_writes_keep_each_empty_json_container_in_its_schema_shape(): void
+    {
+        $card = $this->saveCatalog($this->cardDefinition(), ['sources' => [], 'external_references' => []]);
+        $part = $this->cardPart($card, characteristics: []);
+        $ability = $this->saveCatalog($part->abilities()->make(), ['key' => 'attack', 'kind' => 'attack', 'cost' => []]);
+
+        $this->assertSame('{}', $part->fresh()->getRawOriginal('characteristics'));
+        $this->assertSame('[]', $ability->fresh()->getRawOriginal('cost'));
+        $this->assertSame('[]', $card->fresh()->getRawOriginal('sources'));
+        $this->assertSame('[]', $card->fresh()->getRawOriginal('external_references'));
+    }
+
+    #[DataProvider('preloadedGames')]
+    public function test_a_new_part_uses_its_owning_game_after_a_game_relation_was_preloaded(bool $stale): void
+    {
+        $card = $this->cardDefinition();
+        $part = $card->parts()->make(['key' => 'main', 'name' => 'Example', 'characteristics' => ['hp' => 50]]);
+        if ($stale) {
+            $part->setRelation('game', Game::factory()->create(['card_profile_key' => 'magic']));
+        } else {
+            $this->assertNull($part->game);
+        }
+
+        $this->assertTrue($part->save());
+        $this->assertSame($card->game_id, $part->game->id);
+        $this->assertSame(['hp' => 50], $part->fresh()->characteristics);
+    }
+
+    #[DataProvider('preloadedGames')]
+    public function test_a_new_ability_uses_its_owning_game_after_a_game_relation_was_preloaded(bool $stale): void
+    {
+        $card = $this->cardDefinition();
+        $part = $this->cardPart($card);
+        $ability = $part->abilities()->make();
+        if ($stale) {
+            $ability->setRelation('game', Game::factory()->create(['card_profile_key' => 'magic']));
+        } else {
+            $this->assertNull($ability->game);
+        }
+
+        $saved = $this->saveCatalog($ability, ['key' => 'attack', 'kind' => 'attack']);
+
+        $this->assertSame($card->game_id, $saved->game->id);
+        $this->assertSame('attack', $saved->fresh()->kind);
+    }
+
+    public static function preloadedGames(): iterable
+    {
+        yield 'cached null before derived game ID' => [false];
+        yield 'cached game with a different profile' => [true];
     }
 
     public function test_source_and_translation_validation_stays_in_the_catalog_pipeline(): void

@@ -2,6 +2,7 @@
 
 namespace App\Support\Cards;
 
+use Illuminate\Validation\ValidationException;
 use LogicException;
 
 /**
@@ -16,6 +17,19 @@ use LogicException;
  */
 final class CardStructuredData
 {
+    /** @return array<array-key, mixed> */
+    public static function decodeContainer(mixed $json, string $field, bool $list): array
+    {
+        // Associative decoding alone turns both empty objects and lists into [].
+        $opening = $list ? '[' : '{';
+        $value = is_string($json) && str_starts_with(ltrim($json), $opening) ? json_decode($json, true) : null;
+        if (! is_array($value)) {
+            throw ValidationException::withMessages([$field => __('validation.array', ['attribute' => $field])]);
+        }
+
+        return $value;
+    }
+
     /** @return array<string, list<string>> */
     public static function fieldRules(string $path, string $kind): array
     {
