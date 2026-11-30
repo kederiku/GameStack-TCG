@@ -5,6 +5,7 @@ namespace App\Support\Localization;
 use App\Models\Card;
 use App\Models\CardAbility;
 use App\Models\CardAssembly;
+use App\Models\CardImage;
 use App\Models\CardPart;
 use App\Models\CardPrinting;
 use App\Models\CardPrintingLanguage;
@@ -101,7 +102,7 @@ final class ContentLanguageUsage
                 self::reject();
             }
         }
-        foreach (['cards', 'card_relations', 'card_printings', 'card_printing_relations', 'card_distributions', 'card_assemblies'] as $table) {
+        foreach (['cards', 'card_relations', 'card_printings', 'card_printing_relations', 'card_distributions', 'card_assemblies', 'card_images'] as $table) {
             if ($language->getConnection()->table($table)->whereJsonContains('sources', [['scope' => ['language_id' => $language->id]]])->exists()) {
                 self::reject();
             }
@@ -109,7 +110,7 @@ final class ContentLanguageUsage
         foreach ([
             Game::class, Catalog::class, Series::class, Expansion::class, Market::class, ExpansionRelease::class,
             Card::class, CardPart::class, CardAbility::class, CardPrinting::class, CardVariantGroup::class,
-            CardPrintingSide::class, CardPrintingState::class, CardTraitTerm::class, CardAssembly::class,
+            CardPrintingSide::class, CardPrintingState::class, CardTraitTerm::class, CardAssembly::class, CardImage::class,
         ] as $model) {
             $record = new $model;
             foreach (TranslationPatch::attributes($record) as $attribute) {

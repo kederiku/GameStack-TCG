@@ -77,6 +77,12 @@ class CardPrinting extends CardRecord
         return $this->hasMany(CardPrintingSide::class, 'printing_id');
     }
 
+    /** @return HasMany<CardImage, $this> */
+    public function images(): HasMany
+    {
+        return $this->hasMany(CardImage::class, 'printing_id');
+    }
+
     /** @return HasMany<CardPrintingLanguage, $this> */
     public function languages(): HasMany
     {

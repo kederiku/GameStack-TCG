@@ -2,6 +2,7 @@
 
 namespace App\Actions\Catalog;
 
+use App\Models\CardImage;
 use App\Models\CardPrintingLanguage;
 use App\Models\CardPrintingPart;
 use App\Models\CardRecord;
@@ -162,20 +163,25 @@ class SaveCatalogRecord
     {
         $attributes = $record->getAttributes();
 
-        if (! array_key_exists('image', $changes) && ! array_key_exists('image', $attributes)) {
+        if (! $record instanceof CardImage && ! array_key_exists('image', $changes) && ! array_key_exists('image', $attributes)) {
             return false;
         }
 
-        if (! $record instanceof SeriesImage && ! $record instanceof ExpansionEdition) {
+        if (! $record instanceof SeriesImage && ! $record instanceof ExpansionEdition && ! $record instanceof CardImage) {
             throw ValidationException::withMessages(['image' => __('validation.images.unsupported_record')]);
         }
 
         $image = $attributes['image'] ?? null;
+        if ($image === null && $record instanceof CardImage) {
+            throw ValidationException::withMessages(['image' => __('validation.cards.image_required')]);
+        }
 
         if ($acceptImageUpload && $image instanceof UploadedFile && ($changes['image'] ?? null) === $image) {
-            $name = $record instanceof SeriesImage
-                ? ($record->series->getTranslations('display_name')[CatalogRules::languageCode($record->language->code)] ?? $record->series->name)
-                : $record->name;
+            $name = match (true) {
+                $record instanceof SeriesImage => $record->series->getTranslations('display_name')[CatalogRules::languageCode($record->language->code)] ?? $record->series->name,
+                $record instanceof CardImage => ($record->printing_id !== null ? $record->printing()->firstOrFail() : $record->assembly()->firstOrFail())->name,
+                default => $record->name,
+            };
             $record->image = $this->images->store($image, $name, $record->getConnection());
 
             return true;

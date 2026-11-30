@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\CardImage;
 use App\Models\ExpansionEdition;
 use App\Models\SeriesImage;
 use Illuminate\Database\Connection;
@@ -44,7 +45,8 @@ class CatalogImages extends AvifImages
     {
         if ($path === null || ! $this->isManagedPath($path)
             || SeriesImage::on($connection)->where('image', $path)->exists()
-            || ExpansionEdition::on($connection)->where('image', $path)->exists()) {
+            || ExpansionEdition::on($connection)->where('image', $path)->exists()
+            || CardImage::on($connection)->where('image', $path)->exists()) {
             return;
         }
 

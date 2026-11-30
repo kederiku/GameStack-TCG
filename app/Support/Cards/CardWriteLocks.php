@@ -38,6 +38,7 @@ final class CardWriteLocks
         'card_printing_traits' => ['printing_id' => 'card_printings', 'side_id' => 'card_printing_sides', 'term_id' => 'card_trait_terms'],
         'card_printing_relations' => ['source_printing_id' => 'card_printings', 'target_printing_id' => 'card_printings'],
         'card_relations' => ['source_card_id' => 'cards', 'target_card_id' => 'cards'],
+        'card_images' => ['printing_id' => 'card_printings', 'side_id' => 'card_printing_sides', 'state_id' => 'card_printing_states', 'assembly_id' => 'card_assemblies'],
     ];
 
     /** @param array<string, mixed> $changes */

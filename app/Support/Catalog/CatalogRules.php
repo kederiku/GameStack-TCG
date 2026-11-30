@@ -166,6 +166,7 @@ class CatalogRules
             $record instanceof Catalog => __('validation.catalog.catalog_has_children'),
             $record instanceof Series => __('validation.catalog.series_has_expansions'),
             $record instanceof Expansion => __('validation.catalog.expansion_has_children'),
+            $record instanceof ExpansionEdition && $record->cardCatalogEntries()->exists() => __('validation.cards.edition_has_cards'),
             $record instanceof Language => __('validation.catalog.language_in_use'),
             $record instanceof Market => __('validation.catalog.market_in_use'),
             default => __('validation.catalog.record_in_use'),

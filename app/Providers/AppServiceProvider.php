@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Http\Routing\LocalIntendedRedirector;
+use App\Models\CardImage;
 use App\Models\Catalog;
 use App\Models\Expansion;
 use App\Models\ExpansionEdition;
@@ -49,7 +50,7 @@ class AppServiceProvider extends ServiceProvider
 
         foreach ([
             Catalog::class, Series::class, Expansion::class, Language::class, Market::class,
-            SeriesImage::class, ExpansionEdition::class,
+            SeriesImage::class, ExpansionEdition::class, CardImage::class,
             ExpansionRelease::class, ExpansionRelation::class,
         ] as $model) {
             Gate::policy($model, CatalogPolicy::class);

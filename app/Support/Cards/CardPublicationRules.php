@@ -4,6 +4,7 @@ namespace App\Support\Cards;
 
 use App\Models\CardAssembly;
 use App\Models\CardAssemblyMember;
+use App\Models\CardImage;
 use App\Models\CardPrinting;
 use App\Models\CardPrintingPart;
 use App\Models\CardRecord;
@@ -94,7 +95,7 @@ final class CardPublicationRules
         }
 
         $assemblies = CardAssembly::on($record->getConnectionName())->where('is_visible', true);
-        if ($record instanceof CardAssembly || $record instanceof CardAssemblyMember) {
+        if ($record instanceof CardAssembly || $record instanceof CardAssemblyMember || ($record instanceof CardImage && $record->assembly_id !== null)) {
             $assemblies->whereKey($record instanceof CardAssembly ? $record->id : $record->assembly_id);
         } elseif ($record instanceof CardPrinting) {
             $assemblies->whereHas('members', fn ($q) => $q->where('printing_id', $record->id));

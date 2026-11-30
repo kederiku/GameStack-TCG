@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Actions\Cards\DeleteCardGraph;
 use App\Support\Cards\CardProfileRules;
 use App\Support\Cards\CardPublicationRules;
 use App\Support\Cards\CardRecordRules;
@@ -20,6 +21,11 @@ abstract class CardRecord extends CatalogRecord
     {
         if (! $this->exists) {
             return parent::delete();
+        }
+        if ($this instanceof CardPrinting || $this instanceof CardAssembly) {
+            app(DeleteCardGraph::class)->handle($this);
+
+            return $this->exists ? null : true;
         }
 
         try {
@@ -42,6 +48,9 @@ abstract class CardRecord extends CatalogRecord
                 if ($row instanceof CardPrintingLanguage && $printing !== null && CardProfileRules::usesPrintedLanguage($printing, $row->language_id)) {
                     throw ValidationException::withMessages(['language_id' => __('validation.cards.snapshot_language_in_use')]);
                 }
+                if ($row instanceof CardAssemblyMember && $row->assembly()->where('is_visible', true)->exists()) {
+                    throw ValidationException::withMessages(['members' => __('validation.cards.hide_assembly_before_removing_member')]);
+                }
                 $this->setRawAttributes($row->getAttributes(), sync: true);
                 $this->unsetRelations();
                 $deleted = parent::delete();
@@ -55,6 +64,12 @@ abstract class CardRecord extends CatalogRecord
             $this->exists = true;
             throw $error;
         }
+    }
+
+    /** @internal DeleteCardGraph calls this after removing the locked root's children. */
+    public function deleteGraphRoot(): ?bool
+    {
+        return parent::delete();
     }
 
     protected function setSourcesAttribute(mixed $value): void

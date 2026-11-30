@@ -60,4 +60,10 @@ class CardAssembly extends CardRecord
     {
         return $this->hasMany(CardAssemblyMember::class, 'assembly_id');
     }
+
+    /** @return HasMany<CardImage, $this> */
+    public function images(): HasMany
+    {
+        return $this->hasMany(CardImage::class, 'assembly_id');
+    }
 }

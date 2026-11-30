@@ -8,6 +8,7 @@ use App\Models\CardAssembly;
 use App\Models\CardAssemblyMember;
 use App\Models\CardCatalogEntry;
 use App\Models\CardDistribution;
+use App\Models\CardImage;
 use App\Models\CardPart;
 use App\Models\CardPrinting;
 use App\Models\CardPrintingLanguage;
@@ -51,6 +52,7 @@ final class CardRecordRules
         CardDistribution::class => ['catalog_entry_id'],
         CardAssembly::class => ['game_id', 'key'],
         CardAssemblyMember::class => ['assembly_id', 'slot'],
+        CardImage::class => ['printing_id', 'assembly_id'],
     ];
 
     public static function supports(CatalogRecord $record): bool
@@ -153,12 +155,13 @@ final class CardRecordRules
             $record instanceof CardDistribution => self::validateDistribution($record),
             $record instanceof CardAssembly => self::validateAssembly($record),
             $record instanceof CardAssemblyMember => self::validateMember($record),
+            $record instanceof CardImage => self::validateImage($record),
             $record instanceof CardVariantGroup, $record instanceof CardTraitTerm => null,
             default => throw new LogicException(__('validation.catalog.unknown_type')),
         };
 
         $uniqueFields = match (true) {
-            $record instanceof CardDistribution => [],
+            $record instanceof CardDistribution, $record instanceof CardImage => [],
             $record instanceof CardPrintingTrait && ! CardTraitDimensions::all()[$record->dimension]['multiple'] => ['printing_id', 'side_id', 'dimension'],
             $record instanceof CardPrintingPart => ['state_id', 'key'],
             $record instanceof CardReference => $record->is_primary ? ['printing_id', 'is_primary'] : [],
@@ -314,6 +317,12 @@ final class CardRecordRules
             CardAssemblyMember::class => [
                 'assembly_id' => $fk('card_assemblies'), 'printing_id' => $fk('card_printings'), 'placement_id' => $fk('card_printing_parts', true),
                 'slot' => $key, 'orientation' => $orientation, 'sort_order' => $order,
+            ],
+            CardImage::class => [
+                'printing_id' => $fk('card_printings', true), 'assembly_id' => $fk('card_assemblies', true),
+                'side_id' => $fk('card_printing_sides', true), 'state_id' => $fk('card_printing_states', true),
+                'role' => $key, 'kind' => ['required', Rule::in(CardImage::KINDS)], 'credit' => $optionalText,
+                'sort_order' => $order, 'sources' => $sources,
             ],
             default => throw new LogicException(__('validation.catalog.unknown_type')),
         };
@@ -608,6 +617,36 @@ final class CardRecordRules
         $member->result_card_id = $assembly->result_card_id;
         $member->assembly_type = $assembly->type;
         self::deriveGame($member, $assembly->game_id);
+    }
+
+    private static function validateImage(CardImage $image): void
+    {
+        if (($image->printing_id === null) === ($image->assembly_id === null)) {
+            self::reject('printing_id', 'cards.image_owner');
+        }
+
+        $ownerField = $image->printing_id === null ? 'assembly_id' : 'printing_id';
+        $owner = $image->printing_id === null ? $image->assembly()->first() : $image->printing()->first();
+        if ($owner === null) {
+            self::reject($ownerField, 'catalog.exists');
+        }
+
+        if ($image->side_id !== null && ($image->printing_id === null || $image->side()->first()?->printing_id !== (int) $image->printing_id)) {
+            self::reject('side_id', 'cards.owner_mismatch');
+        }
+        if ($image->state_id !== null) {
+            $state = $image->state()->first();
+            if ($image->printing_id === null || $state === null || $state->printing_id !== (int) $image->printing_id
+                || ($image->side_id !== null && $state->side_id !== (int) $image->side_id)) {
+                self::reject('state_id', 'cards.owner_mismatch');
+            }
+            $image->side_id = $state->side_id;
+        }
+
+        if (! $image->exists && $owner->images()->count() >= 50) {
+            self::reject($ownerField, 'cards.image_limit');
+        }
+        self::deriveGame($image, $owner->game_id);
     }
 
     private static function deriveGame(CardRecord $record, int $gameId): void
