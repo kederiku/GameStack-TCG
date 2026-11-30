@@ -58,9 +58,8 @@ final class CardStructuredData
                     continue;
                 }
 
-                // Integer validation skips blank strings unless the field is also required.
-                if (in_array('integer:strict', $rules, true) && is_string($value) && trim($value) === '') {
-                    $validator->errors()->add($path, __('validation.integer', ['attribute' => $path]));
+                if (is_string($value) && trim($value) === '') {
+                    self::validateBlankString($validator, $path, $value, $rules);
                 }
 
                 $expectsList = in_array('list', $rules, true);
@@ -70,6 +69,22 @@ final class CardStructuredData
                 }
             }
         });
+    }
+
+    /** @param list<mixed> $rules */
+    private static function validateBlankString(Validator $validator, string $path, string $value, array $rules): void
+    {
+        // Laravel skips non-implicit type and length rules for blank strings.
+        if (in_array('integer:strict', $rules, true)) {
+            $validator->errors()->add($path, __('validation.integer', ['attribute' => $path]));
+        }
+        if (in_array('nullable', $rules, true) && in_array('string', $rules, true)) {
+            foreach ($rules as $rule) {
+                if (is_string($rule) && preg_match('/\Amax:(\d+)\z/', $rule, $limit) && mb_strlen($value) > (int) $limit[1]) {
+                    $validator->errors()->add($path, __('validation.max.string', ['attribute' => $path, 'max' => $limit[1]]));
+                }
+            }
+        }
     }
 
     /** @return array<string, list<string>> */

@@ -58,18 +58,24 @@ final class CardRecordRules
         return isset(self::IDENTITIES[$record::class]);
     }
 
-    public static function lockPrintingLanguageOwner(CatalogRecord $proposal): void
+    public static function lockPrintingLanguageOwner(CatalogRecord $proposal): ?CardPrinting
     {
         // Serialize transcriptions and language declarations with changes to the printing's language mode.
-        $printingId = match (true) {
-            $proposal instanceof CardPrintingLanguage || ($proposal instanceof CardPrintingPart && $proposal->exists) => $proposal->exists ? $proposal->getRawOriginal('printing_id') : $proposal->getAttribute('printing_id'),
-            $proposal instanceof CardPrintingPart => self::printingIdForState($proposal),
-            default => null,
-        };
-
-        if (filter_var($printingId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false) {
-            CardPrinting::on($proposal->getConnectionName())->lockForUpdate()->find((int) $printingId);
+        if (! $proposal instanceof CardPrintingLanguage && ! $proposal instanceof CardPrintingPart) {
+            return null;
         }
+
+        $printings = CardPrinting::on($proposal->getConnectionName())->lockForUpdate();
+        if ($proposal->exists) {
+            $owner = $proposal->newQuery()->whereKey((int) $proposal->getRawOriginal('id'))->select('printing_id');
+
+            return $printings->whereIn('id', $owner)->first();
+        }
+
+        $printingId = $proposal instanceof CardPrintingPart ? self::printingIdForState($proposal) : $proposal->getAttribute('printing_id');
+        $id = filter_var($printingId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+        return $id === false ? null : $printings->find($id);
     }
 
     private static function printingIdForState(CardPrintingPart $placement): mixed

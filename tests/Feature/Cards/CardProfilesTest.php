@@ -159,6 +159,86 @@ class CardProfilesTest extends TestCase
         $this->assertTrue($language->delete());
     }
 
+    public function test_projected_printing_language_cannot_be_removed_while_a_snapshot_uses_it(): void
+    {
+        $placement = $this->placement();
+        $printing = $placement->printing;
+        $language = $printing->languages()->sole();
+        $this->saveCatalog($placement, ['printed_snapshot' => $this->snapshot([
+            'name' => ['status' => 'known', 'value' => [['language_id' => $language->language_id, 'text' => 'Title']]],
+        ])]);
+        $projected = $printing->languages()->select('id')->sole();
+
+        $this->assertInvalidField('language_id', fn () => $projected->delete());
+        $this->assertNotNull($language->fresh());
+    }
+
+    public function test_deleting_a_projected_language_targets_the_original_row(): void
+    {
+        $printing = $this->placement()->printing;
+        $first = $printing->languages()->sole();
+        $second = $this->saveCatalog($printing->languages()->make(), ['language_id' => $this->language('ja', 'Japonais')->id]);
+        $projected = $printing->languages()->select('id')->findOrFail($first->id);
+        $projected->id = $second->id;
+
+        $this->assertTrue($projected->delete());
+        $this->assertNull($first->fresh());
+        $this->assertNotNull($second->fresh());
+    }
+
+    #[DataProvider('oversizedBlankCostFields')]
+    public function test_profile_costs_reject_oversized_whitespace(string $field, string $value): void
+    {
+        $component = ['kind' => 'resource', 'symbol' => 'X', 'quantity' => null];
+        $component[$field] = $value;
+        $card = $this->cardDefinition('magic');
+        $this->assertInvalidField("characteristics.mana_cost.0.$field", fn () => $this->cardPart($card, characteristics: [
+            'mana_cost' => [$component],
+        ]));
+    }
+
+    #[DataProvider('oversizedBlankCostFields')]
+    public function test_printed_block_costs_reject_oversized_whitespace(string $field, string $value): void
+    {
+        $component = ['kind' => 'resource', 'symbol' => 'X', 'quantity' => null];
+        $component[$field] = $value;
+        $placement = $this->placement('magic');
+        $unknown = ['status' => 'unknown'];
+        $blocks = ['status' => 'known', 'value' => [[
+            'kind' => 'ability', 'title' => $unknown, 'text' => $unknown, 'value' => $unknown,
+            'cost' => ['status' => 'known', 'value' => [$component]],
+        ]]];
+        $this->assertInvalidField("printed_snapshot.blocks.value.0.cost.value.0.$field", fn () => $this->saveCatalog($placement, [
+            'printed_snapshot' => $this->snapshot([], $blocks),
+        ]));
+    }
+
+    public static function oversizedBlankCostFields(): iterable
+    {
+        yield 'quantity' => ['quantity', str_repeat(' ', 65)];
+        yield 'condition' => ['condition', str_repeat(' ', 256)];
+    }
+
+    public function test_profile_and_printed_block_costs_preserve_valid_values_and_boundary_whitespace(): void
+    {
+        $cost = [
+            ['kind' => 'resource', 'symbol' => 'X', 'quantity' => '0', 'condition' => null],
+            ['kind' => 'condition', 'symbol' => '★', 'quantity' => null, 'condition' => str_repeat(' ', 255)],
+            ['kind' => 'resource', 'symbol' => 'U', 'quantity' => str_repeat(' ', 64)],
+        ];
+        $part = $this->cardPart($this->cardDefinition('magic'), characteristics: ['mana_cost' => $cost]);
+        $this->assertEquals($cost, $part->fresh()->characteristics['mana_cost']);
+
+        $placement = $this->placement('magic');
+        $unknown = ['status' => 'unknown'];
+        $blocks = ['status' => 'known', 'value' => [[
+            'kind' => 'ability', 'title' => $unknown, 'text' => $unknown, 'value' => $unknown,
+            'cost' => ['status' => 'known', 'value' => $cost],
+        ]]];
+        $this->saveCatalog($placement, ['printed_snapshot' => $this->snapshot([], $blocks)]);
+        $this->assertEquals($blocks, $placement->fresh()->printed_snapshot['blocks']);
+    }
+
     public function test_null_language_observation_requires_unknown_language_mode(): void
     {
         $placement = $this->placement();

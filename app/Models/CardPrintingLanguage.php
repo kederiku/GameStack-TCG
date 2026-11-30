@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\Cards\CardProfileRules;
+use App\Support\Cards\CardRecordRules;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Validation\ValidationException;
@@ -37,11 +38,22 @@ class CardPrintingLanguage extends CardRecord
         }
 
         return $this->getConnection()->transaction(function (): ?bool {
-            $printing = CardPrinting::on($this->getConnectionName())
-                ->lockForUpdate()->find((int) $this->getRawOriginal('printing_id'));
-            if ($printing !== null && CardProfileRules::usesPrintedLanguage($printing, (int) $this->getRawOriginal('language_id'))) {
+            $printing = CardRecordRules::lockPrintingLanguageOwner($this);
+            if ($printing === null) {
+                return null;
+            }
+
+            $declaration = $this->newQuery()->where('printing_id', $printing->id)->lockForUpdate()
+                ->find((int) $this->getRawOriginal('id'));
+            if ($declaration === null) {
+                return null;
+            }
+            if (CardProfileRules::usesPrintedLanguage($printing, $declaration->language_id)) {
                 throw ValidationException::withMessages(['language_id' => __('validation.cards.snapshot_language_in_use')]);
             }
+
+            // Let the catalog delete path use the same identity as the guarded row.
+            $this->setRawAttributes($declaration->getAttributes(), sync: true);
 
             return parent::delete();
         });

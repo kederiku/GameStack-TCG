@@ -4,6 +4,7 @@ namespace App\Actions\Catalog;
 
 use App\Models\Card;
 use App\Models\CardPrintingLanguage;
+use App\Models\CardPrintingPart;
 use App\Models\CatalogRecord;
 use App\Models\ExpansionEdition;
 use App\Models\ExpansionRelease;
@@ -78,13 +79,17 @@ class SaveCatalogRecord
         try {
             return $record->getConnection()->transaction(function () use ($record, $proposal, $apply, $write, $changes, $acceptImageUpload, $operations, $codes, &$current): bool {
                 ContentLanguageUsage::lock($codes, $record->getConnection());
-                CardRecordRules::lockPrintingLanguageOwner($proposal);
+                $printing = CardRecordRules::lockPrintingLanguageOwner($proposal);
                 // Take the edition lock before the release lock, in that order for every release write.
                 // An edition write locks the same edition before checking its published releases.
                 $edition = $record instanceof ExpansionRelease ? $this->lockEdition($record, $changes) : null;
 
                 if ($record->exists) {
-                    $current = $record->newQuery()->lockForUpdate()->findOrFail((int) $record->getRawOriginal('id'));
+                    $query = $record->newQuery()->lockForUpdate();
+                    if ($record instanceof CardPrintingLanguage || $record instanceof CardPrintingPart) {
+                        $query->where('printing_id', $printing?->id);
+                    }
+                    $current = $query->findOrFail((int) $record->getRawOriginal('id'));
                     $record->setRawAttributes($current->getAttributes(), sync: true);
                     $record->unsetRelations();
                 }
