@@ -1,8 +1,7 @@
-import { Link } from '@inertiajs/react';
 import { Layers2 } from 'lucide-react';
 import { CardTile } from '@/components/cards/card-tile';
 import { EmptyState } from '@/components/empty-state';
-import { Button } from '@/components/ui/button';
+import { CatalogPagination } from '@/components/catalog/catalog-pagination';
 import { useLocale } from '@/hooks/use-locale';
 import type { CardPage } from '@/types/cards';
 
@@ -12,8 +11,6 @@ export function CardGrid({ cards }: { cards: CardPage }) {
     const filtered = Boolean(
         filters.q || filters.cardLanguage || filters.rarity || filters.finish,
     );
-    const previous = cards.links[0]?.url;
-    const next = cards.links.at(-1)?.url;
 
     if (cards.data.length === 0) {
         return (
@@ -42,37 +39,13 @@ export function CardGrid({ cards }: { cards: CardPage }) {
                     </li>
                 ))}
             </ul>
-            {cards.lastPage > 1 && (
-                <nav
-                    aria-label={t('catalog.public-cards.pagination')}
-                    className="flex flex-wrap items-center justify-center gap-4 border-t border-border pt-7"
-                >
-                    {previous ? (
-                        <Button asChild variant="secondary">
-                            <Link href={previous}>
-                                {t('catalog.show.previous')}
-                            </Link>
-                        </Button>
-                    ) : (
-                        <Button variant="secondary" disabled>
-                            {t('catalog.show.previous')}
-                        </Button>
-                    )}
-                    <span className="text-xs text-muted-foreground">
-                        {t('catalog.show.page')} {cards.currentPage} /{' '}
-                        {cards.lastPage}
-                    </span>
-                    {next ? (
-                        <Button asChild variant="secondary">
-                            <Link href={next}>{t('catalog.show.next')}</Link>
-                        </Button>
-                    ) : (
-                        <Button variant="secondary" disabled>
-                            {t('catalog.show.next')}
-                        </Button>
-                    )}
-                </nav>
-            )}
+            <CatalogPagination
+                label={t('catalog.public-cards.pagination')}
+                currentPage={cards.currentPage}
+                lastPage={cards.lastPage}
+                previous={cards.links[0]?.url ?? null}
+                next={cards.links.at(-1)?.url ?? null}
+            />
         </>
     );
 }

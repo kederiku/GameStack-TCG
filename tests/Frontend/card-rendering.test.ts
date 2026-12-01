@@ -25,7 +25,7 @@ const text = (
 function fixture(locale: string): CardDetail {
     const title = text('Title of physical printing', 'en', locale !== 'en');
     const cardUrl =
-        locale === 'fr' ? '/fr/tcg/cartes/versions' : '/en/tcg/cards/versions';
+        locale === 'fr' ? '/fr/tcg/cartes/versions' : '/en/tcg/cards/printings';
     const printing: CardSummary = {
         key: 'sample',
         url: cardUrl + '/sample',
@@ -229,7 +229,30 @@ function fixture(locale: string): CardDetail {
                 kind: 'panorama',
                 result: [],
                 images: [],
-                members: [{ slot: 'left', orientation: 0, printing }],
+                members: [
+                    {
+                        slot: 'left',
+                        orientation: 0,
+                        printing: {
+                            ...printing,
+                            image: {
+                                url: '/default-member.avif',
+                                alt: 'Default member art',
+                                credit: null,
+                                kind: 'provided',
+                            },
+                        },
+                        placement: {
+                            url: printing.url + '?part=01&side=back&state=01',
+                            image: {
+                                url: '/exact-member.avif',
+                                alt: 'Exact member placement art',
+                                credit: null,
+                                kind: 'provided',
+                            },
+                        },
+                    },
+                ],
             },
         ],
         sources: [],
@@ -357,7 +380,7 @@ void test('the selected back supplies its own image, name, traits, stats and cre
 
 void test('variants link to their own printing and identify edition, language and finish', async (context) => {
     const html = await renderCard(context, 'en');
-    assert.match(html, /href="\/en\/tcg\/cards\/versions\/foil"/);
+    assert.match(html, /href="\/en\/tcg\/cards\/printings\/foil"/);
     assert.match(html, /Official Edition/);
     assert.match(html, /Japanese/);
     assert.match(html, /Holographic/);
@@ -368,4 +391,15 @@ void test('variants link to their own printing and identify edition, language an
     assert.match(html, /id="assembly-panorama"/);
     assert.match(html, /63\.50/);
     assert.match(html, /88\.00/);
+});
+
+void test('the assembly links to the member placement and depicts its exact view', async (context) => {
+    const html = await renderCard(context, 'en');
+    const panel = html.slice(html.indexOf('id="assembly-panorama"'));
+    assert.match(
+        panel,
+        /href="\/en\/tcg\/cards\/printings\/sample\?part=01&amp;side=back&amp;state=01"/,
+    );
+    assert.match(panel, /src="\/exact-member.avif"/);
+    assert.doesNotMatch(panel, /default-member.avif/);
 });

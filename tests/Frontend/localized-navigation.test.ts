@@ -22,17 +22,33 @@ void test('language navigation uses server alternates, keeps filters and fragmen
         navigation.cancel,
     );
     navigation.change({ q: 'pending' }, true);
+    const endpoint = '/fr/preferences/langue';
+    const route = 'games.show';
+    const target =
+        '/en/pokemon?q=base&catalog=international&language=fr&edition=ja&page=2';
+    const posts: unknown[] = [];
     navigationModule.switchLocale(
         {
-            en: '/en/pokemon?q=base&catalog=international&language=fr&edition=ja&page=2',
+            alternates: { en: target },
+            locale: 'en',
+            route,
+            endpoint,
+            hash: '#releases',
         },
-        'en',
-        '#releases',
-        (url: string) => visits.push(url),
+        (...request) => posts.push(request),
     );
     await wait(35);
-    assert.deepEqual(visits, [
-        '/en/pokemon?q=base&catalog=international&language=fr&edition=ja&page=2#releases',
+    assert.deepEqual(visits, []);
+    assert.deepEqual(posts, [
+        [
+            endpoint,
+            { locale: 'en', route, target: target + '#releases' },
+            {
+                preserveScroll: true,
+                preserveState: true,
+                headers: { 'X-Locale-Switch': 'true' },
+            },
+        ],
     ]);
     unregister();
 });

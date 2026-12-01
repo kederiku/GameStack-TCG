@@ -421,11 +421,31 @@ final class PublicCardPresentation
             'kind' => $assembly->type,
             'result' => $result?->parts->map(fn (CardPart $part): array => $this->referencePart($part->setRelation('card', $result), $profile, $locale))->all() ?? [],
             'images' => $assembly->images->map(fn (CardImage $image): array => $this->image($image, $locale, $title['value']))->all(),
-            'members' => $assembly->members->map(fn (CardAssemblyMember $member): array => [
-                'slot' => $member->slot, 'orientation' => $member->orientation,
-                'printing' => $this->summary($member->printing, $locale),
-            ])->all(),
+            'members' => $assembly->members->map(fn (CardAssemblyMember $member): array => $this->assemblyMember($member, $locale))->all(),
         ];
+    }
+
+    /** @return array{slot: string, orientation: int, printing: PrintingSummary, placement: array{url: string, image: ?PublicImage}|null} */
+    private function assemblyMember(CardAssemblyMember $member, string $locale): array
+    {
+        $printing = $member->printing;
+        $summary = $this->summary($printing, $locale);
+        $placement = $member->placement;
+        $side = $placement === null ? null : $printing->sides->find($placement->side_id);
+        $state = $placement === null ? null : $side?->states->find($placement->state_id);
+        $view = null;
+        if ($placement !== null && $side !== null && $state !== null) {
+            $image = $this->stateImages($printing, $state)->firstWhere('state_id', '===', $state->id);
+            $view = [
+                'url' => LocalizedRoutes::url('games.cards.show', [
+                    'game' => $printing->game->slug, 'printingKey' => $printing->key,
+                    'part' => $placement->key, 'side' => $side->side, 'state' => $state->key,
+                ], $locale),
+                'image' => $image === null ? null : $this->image($image, $locale, $summary['title']['value']),
+            ];
+        }
+
+        return ['slot' => $member->slot, 'orientation' => $member->orientation, 'printing' => $summary, 'placement' => $view];
     }
 
     /**

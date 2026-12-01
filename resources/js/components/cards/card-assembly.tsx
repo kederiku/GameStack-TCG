@@ -38,46 +38,55 @@ export function CardAssembly({ assembly }: { assembly: CardAssemblyView }) {
                     {t('catalog.public-cards.assembly-pieces')}
                 </h4>
                 <ul className="grid gap-3 sm:grid-cols-2">
-                    {assembly.members.map(({ slot, orientation, printing }) => (
-                        <li key={slot} className="min-w-0">
-                            <Link
-                                href={printing.url}
-                                className="flex h-full min-w-0 items-center gap-3 rounded-lg border border-border p-3 hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
-                            >
-                                {assembly.images.length === 0 &&
-                                    printing.image && (
-                                        <img
-                                            src={printing.image.url}
-                                            alt={printing.image.alt}
-                                            loading="lazy"
-                                            className="size-14 shrink-0 object-contain"
-                                        />
-                                    )}
-                                <div className="min-w-0 space-y-1">
-                                    <p className="text-xs text-muted-foreground">
-                                        {label('slots', slot)} ·{' '}
-                                        {t('catalog.public-cards.orientation', {
-                                            degrees: orientation,
-                                        })}
-                                    </p>
-                                    <p
-                                        className="text-sm font-medium"
-                                        lang={
-                                            printing.title.language ?? undefined
-                                        }
-                                    >
-                                        {printing.title.value ?? printing.key}
-                                    </p>
-                                    {printing.mainReference && (
+                    {assembly.members.map(
+                        ({ slot, orientation, printing, placement }) => (
+                            <li key={slot} className="min-w-0">
+                                <Link
+                                    href={placement?.url ?? printing.url}
+                                    className="flex h-full min-w-0 items-center gap-3 rounded-lg border border-border p-3 hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+                                >
+                                    {assembly.images.length === 0 &&
+                                        placement?.image && (
+                                            <img
+                                                src={placement.image.url}
+                                                alt={placement.image.alt}
+                                                loading="lazy"
+                                                className="size-14 shrink-0 object-contain"
+                                            />
+                                        )}
+                                    <div className="min-w-0 space-y-1">
                                         <p className="text-xs text-muted-foreground">
-                                            {printing.mainReference}
+                                            {label('slots', slot)} ·{' '}
+                                            {t(
+                                                'catalog.public-cards.orientation',
+                                                {
+                                                    degrees: orientation,
+                                                },
+                                            )}
                                         </p>
-                                    )}
-                                    <CardTextFallback text={printing.title} />
-                                </div>
-                            </Link>
-                        </li>
-                    ))}
+                                        <p
+                                            className="text-sm font-medium"
+                                            lang={
+                                                printing.title.language ??
+                                                undefined
+                                            }
+                                        >
+                                            {printing.title.value ??
+                                                printing.key}
+                                        </p>
+                                        {printing.mainReference && (
+                                            <p className="text-xs text-muted-foreground">
+                                                {printing.mainReference}
+                                            </p>
+                                        )}
+                                        <CardTextFallback
+                                            text={printing.title}
+                                        />
+                                    </div>
+                                </Link>
+                            </li>
+                        ),
+                    )}
                 </ul>
             </div>
             {assembly.result.length > 0 && (

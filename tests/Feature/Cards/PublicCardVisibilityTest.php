@@ -160,6 +160,52 @@ class PublicCardVisibilityTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->has('card.mechanicalFamily', 0));
     }
 
+    public function test_assembly_member_links_to_its_back_placement_and_uses_its_state_image(): void
+    {
+        config(['game-images.disk' => 'public']);
+        Storage::fake('public');
+        $top = $this->publicFixture();
+        $part = $top->placements()->sole()->part;
+        $bottom = $this->printing($part->card, $top->catalogEntries()->sole()->edition, 'assembly-bottom');
+        $topPlacement = $top->placements()->sole();
+        $topPlacement->update(['fragment_key' => 'top']);
+        $front = $bottom->sides()->sole();
+        $back = $bottom->sides()->create(['side' => 'back']);
+        $standard = $back->states()->create(['key' => 'standard', 'is_default' => true]);
+        $artwork = $back->states()->create(['key' => '01']);
+        $bottomPlacement = $artwork->placements()->create(['key' => '01', 'card_part_id' => $part->id, 'fragment_key' => 'bottom']);
+        foreach ([
+            ['state_id' => $front->states()->sole()->id, 'alt_text' => ['en' => 'FRONT-ART']],
+            ['state_id' => $standard->id, 'alt_text' => ['en' => 'BACK-DEFAULT-ART']],
+            ['state_id' => $artwork->id, 'alt_text' => ['en' => 'EXACT-PLACEMENT-ART']],
+        ] as $media) {
+            $this->saveCatalog($bottom->images()->make(), [
+                ...$media, 'kind' => 'provided', 'image' => UploadedFile::fake()->image('piece.png', 32, 16),
+            ]);
+        }
+        $this->publish($bottom);
+        $assembly = $top->game->cardAssemblies()->create([
+            'type' => 'functional', 'profile' => 'legend', 'result_card_id' => $part->card_id,
+            'key' => 'legend', 'name' => 'Assembled legend', 'sources' => $this->source('assembly-source'),
+        ]);
+        $assembly->members()->create(['slot' => 'top', 'printing_id' => $top->id, 'placement_id' => $topPlacement->id]);
+        $assembly->members()->create(['slot' => 'bottom', 'printing_id' => $bottom->id, 'placement_id' => $bottomPlacement->id, 'sort_order' => 1]);
+        $assembly->update(['is_visible' => true]);
+
+        $url = '/en/pokemon/cards/printings/assembly-bottom?part=01&side=back&state=01';
+        $this->get('/en/pokemon/cards/printings/standard?assembly=legend')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('card.assemblies.0.members.0.placement.image', null)
+            ->where('card.assemblies.0.members.1.printing.image.alt', 'FRONT-ART')
+            ->where('card.assemblies.0.members.1.placement.url', $url)
+            ->where('card.assemblies.0.members.1.placement.image.alt', 'EXACT-PLACEMENT-ART'));
+        $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('card.selected.sideKey', 'back')
+            ->where('card.selected.stateKey', '01')
+            ->where('card.selected.placementKey', '01'));
+        $this->get('/fr/pokemon/cartes/versions/standard?assembly=legend')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('card.assemblies.0.members.1.placement.url', '/fr/pokemon/cartes/versions/assembly-bottom?part=01&side=back&state=01'));
+    }
+
     public function test_assembly_result_and_media_require_every_member_to_be_public(): void
     {
         config(['game-images.disk' => 'public']);

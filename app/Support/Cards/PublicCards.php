@@ -210,6 +210,7 @@ final class PublicCards
         $public = self::assembliesFor($printing);
         $assemblies = (clone $public)->orderBy('key')->with([
             'members' => fn ($query) => $query->orderBy('sort_order')->orderBy('slot'),
+            'members.placement',
             'members.printing' => function ($relation): void {
                 /** @var Builder<CardPrinting> $query */
                 $query = $relation->getQuery();
@@ -241,7 +242,8 @@ final class PublicCards
                 return false;
             }
             $loadedMembers = $assembly->members->sortBy('id');
-            if ($loadedMembers->contains(fn (CardAssemblyMember $member): bool => ! $member->getRelation('printing') instanceof CardPrinting)) {
+            if ($loadedMembers->contains(fn (CardAssemblyMember $member): bool => ! $member->getRelation('printing') instanceof CardPrinting
+                || ($member->placement_id !== null && $member->placement === null))) {
                 return false;
             }
 

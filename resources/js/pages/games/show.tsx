@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { ChevronDown, Layers2, Search, X } from 'lucide-react';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { CatalogFilters } from '@/components/catalog/catalog-filters';
+import { CatalogPagination } from '@/components/catalog/catalog-pagination';
 import { ExpansionCard } from '@/components/catalog/expansion-card';
 import { GameCatalogHeading } from '@/components/catalog/game-catalog-heading';
 import { EmptyState } from '@/components/empty-state';
@@ -212,39 +213,13 @@ export default function GameShow({
                         )}
                     </EmptyState>
                 )}
-                {pagination.last_page > 1 && (
-                    <nav
-                        aria-label={t('catalog.show.expansion-pages')}
-                        className="flex flex-wrap items-center justify-center gap-4 border-t border-border pt-7"
-                    >
-                        {pagination.prev_page_url ? (
-                            <Button asChild variant="secondary">
-                                <Link href={pagination.prev_page_url}>
-                                    {t('catalog.show.previous')}
-                                </Link>
-                            </Button>
-                        ) : (
-                            <Button variant="secondary" disabled>
-                                {t('catalog.show.previous')}
-                            </Button>
-                        )}
-                        <span className="text-xs text-muted-foreground">
-                            {t('catalog.show.page')} {pagination.current_page} /{' '}
-                            {pagination.last_page}
-                        </span>
-                        {pagination.next_page_url ? (
-                            <Button asChild variant="secondary">
-                                <Link href={pagination.next_page_url}>
-                                    {t('catalog.show.next')}
-                                </Link>
-                            </Button>
-                        ) : (
-                            <Button variant="secondary" disabled>
-                                {t('catalog.show.next')}
-                            </Button>
-                        )}
-                    </nav>
-                )}
+                <CatalogPagination
+                    label={t('catalog.show.expansion-pages')}
+                    currentPage={pagination.current_page}
+                    lastPage={pagination.last_page}
+                    previous={pagination.prev_page_url}
+                    next={pagination.next_page_url}
+                />
             </div>
         </>
     );

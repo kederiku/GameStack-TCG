@@ -139,7 +139,12 @@ export type CardAssemblyView = {
     kind: 'functional' | 'panorama';
     result: CardReferenceView[];
     images: PublicCardImage[];
-    members: { slot: string; orientation: number; printing: CardSummary }[];
+    members: {
+        slot: string;
+        orientation: number;
+        printing: CardSummary;
+        placement: { url: string; image: PublicCardImage | null } | null;
+    }[];
 };
 
 export type CardEditionLink = {

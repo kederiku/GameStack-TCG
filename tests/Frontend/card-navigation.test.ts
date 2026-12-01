@@ -125,24 +125,31 @@ void test('an assembly link matches the server query order so Inertia keeps its 
     );
 });
 
-void test('changing interface language keeps the exact selected printing and view anchor', () => {
-    const view = cardViewQuery({
-        sideKey: 'back',
-        stateKey: '01',
-        placementKey: '01',
-        assemblyKey: 'panorama',
-    });
-    let visit: string | undefined;
-    switchLocale(
-        {
-            en: '/en/tcg/cards/versions/sample?' + new URLSearchParams(view),
-        },
-        'en',
-        '#assembly-panorama',
-        (url) => (visit = url),
-    );
-    assert.equal(
-        visit,
-        '/en/tcg/cards/versions/sample?side=back&state=01&part=01&assembly=panorama#assembly-panorama',
-    );
+void test('the locale POST follows only the selected assembly anchor', () => {
+    const route = 'games.cards.show';
+    const target =
+        '/en/tcg/cards/printings/sample?assembly=panorama&part=01&side=back&state=01';
+    const endpoint = '/fr/preferences/langue';
+    for (const [hash, preserveScroll] of [
+        ['#assembly-panorama', false],
+        ['#assembly-stale', true],
+        ['', true],
+    ] as const) {
+        const posts: unknown[] = [];
+        switchLocale(
+            { alternates: { en: target }, locale: 'en', route, endpoint, hash },
+            (...request) => posts.push(request),
+        );
+        assert.deepEqual(posts, [
+            [
+                endpoint,
+                { locale: 'en', route, target: target + hash },
+                {
+                    preserveScroll,
+                    preserveState: true,
+                    headers: { 'X-Locale-Switch': 'true' },
+                },
+            ],
+        ]);
+    }
 });
