@@ -105,6 +105,27 @@ return [
                     ],
                     'sources' => ['name' => 'mythos-shinobi-en', 'display_name.en' => 'mythos-shinobi-en', 'display_name.fr' => 'mythos-shinobi-fr'],
                 ],
+                [
+                    'attributes' => [
+                        'key' => 'konoha-shido-promos',
+                        'name' => 'Konoha Shidō Promos',
+                        'type' => 'promo',
+                        'sort_order' => 2,
+                        'is_visible' => true,
+                        'display_name' => ['en' => 'Konoha Shidō Promos', 'fr' => 'Promos Konoha Shidō'],
+                    ],
+                    'series' => null,
+                    'editions' => [
+                        [
+                            'attributes' => ['status' => 'released', 'is_visible' => true],
+                            'language' => 'es',
+                            'asset' => null,
+                            'releases' => [],
+                            'sources' => ['language' => 'mythos-konoha-promos-es', 'status' => 'mythos-konoha-promos-es'],
+                        ],
+                    ],
+                    'sources' => ['name' => 'mythos-konoha-promos-es', 'display_name.en' => 'mythos-konoha-promos-es', 'display_name.fr' => 'mythos-konoha-promos-es', 'distribution' => 'mythos-konoha-interocio'],
+                ],
             ],
         ],
     ],

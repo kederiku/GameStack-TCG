@@ -65,7 +65,7 @@ class TcgCatalogSeederTest extends TestCase
 
         $pokemon = Game::query()->where('slug', 'pokemon')->sole();
         foreach ([
-            ['international', 'base-set', ['en', 'fr']],
+            ['international', 'base-set', ['en', 'fr', 'nl']],
             ['international', 'base-set-2', ['en']],
             ['international', 'arceus', ['en']],
             ['international', 'legendary-treasures', ['en']],
@@ -145,27 +145,52 @@ class TcgCatalogSeederTest extends TestCase
                 ->where('expansion.selectedEdition.name', 'スカーレットex'));
     }
 
+    public function test_real_seed_parent_releases_keep_the_precision_of_their_sources(): void
+    {
+        $this->seed(TcgCatalogSeeder::class);
+
+        foreach ([
+            ['pokemon', 'international', 'base-set', 'nl', null, '2000-02'],
+            ['pokemon', 'international', 'ancient-origins', 'ru', null, '2016'],
+            ['pokemon', 'simplified-chinese', 'collection-151-journey', 'zh-Hans', '2025-01-17', null],
+            ['one-piece', 'chinese', 'romance-dawn', 'zh-Hans', null, '2022-11'],
+        ] as [$game, $catalog, $key, $language, $date, $period]) {
+            $edition = Game::where('slug', $game)->sole()->catalogs()->where('key', $catalog)->sole()
+                ->expansions()->where('key', $key)->sole()->editions()
+                ->whereHas('language', fn ($query) => $query->where('code', $language))->sole();
+            $release = $edition->releases()->sole();
+            $this->assertSame($date, $release->released_on?->toDateString());
+            $this->assertSame($period, $release->reference_announced_period);
+        }
+
+        $polishEdition = Game::where('slug', 'pokemon')->sole()->catalogs()->where('key', 'international')->sole()
+            ->expansions()->where('key', 'mysterious-treasures')->sole()->editions()
+            ->whereHas('language', fn ($query) => $query->where('code', 'pl'))->sole();
+        $this->assertSame('Tajemne Skarby', $polishEdition->name);
+        $this->assertCount(0, $polishEdition->releases);
+    }
+
     public function test_the_seed_covers_selected_sets_and_their_french_print_runs(): void
     {
         $this->seed(TcgCatalogSeeder::class);
 
         $this->assertDatabaseCount('games', 12);
-        $this->assertDatabaseCount('catalogs', 21);
+        $this->assertDatabaseCount('catalogs', 24);
         $this->assertDatabaseCount('series', 65);
         $this->assertSame(
             [
                 'altered' => [5, 5, 5],
                 'cyberpunk' => [1, 1, 1],
                 'final-fantasy-tcg' => [10, 10, 9],
-                'flesh-and-blood' => [10, 10, 4],
+                'flesh-and-blood' => [11, 11, 4],
                 'lorcana' => [10, 10, 10],
-                'magic' => [10, 10, 10],
-                'naruto-mythos' => [2, 2, 2],
-                'one-piece' => [20, 10, 4],
+                'magic' => [11, 11, 10],
+                'naruto-mythos' => [3, 3, 2],
+                'one-piece' => [22, 10, 4],
                 'pokemon' => [826, 493, 139],
                 'riftbound' => [6, 6, 6],
                 'star-wars-unlimited' => [10, 10, 10],
-                'yu-gi-oh' => [20, 10, 10],
+                'yu-gi-oh' => [21, 10, 10],
             ],
             DB::table('expansions')
                 ->join('catalogs', 'catalogs.id', '=', 'expansions.catalog_id')
@@ -188,7 +213,7 @@ class TcgCatalogSeederTest extends TestCase
         $this->assertDatabaseCount('languages', 16);
         foreach ([
             ['magic', 'international', 'foundations', ['de', 'en', 'es', 'fr', 'it', 'ja']],
-            ['magic', 'international', 'khans-of-tarkir', ['en', 'fr']],
+            ['magic', 'international', 'khans-of-tarkir', ['en', 'fr', 'ko', 'pt', 'ru', 'zh-Hans', 'zh-Hant']],
             ['one-piece', 'international', 'romance-dawn', ['en']],
             ['one-piece', 'international', 'emperors-in-the-new-world', ['en', 'fr']],
             ['one-piece', 'japanese', 'emperors-in-the-new-world', ['ja']],

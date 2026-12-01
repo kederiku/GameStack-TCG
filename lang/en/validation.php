@@ -308,6 +308,7 @@ return [
             'chakra' => 'Chakra',
             'affiliations' => 'Affiliations',
             'factions' => 'Factions',
+            'sell_tag' => 'Sell Tag',
             'ram' => 'RAM',
             'attack' => 'Attack',
             'combat_stats' => 'Combat stats',

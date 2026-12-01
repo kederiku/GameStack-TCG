@@ -92,6 +92,7 @@ return [
     'cyberpunk' => [
         'fields' => [
             'category' => 'text', 'factions' => 'terms', 'tags' => 'terms', 'cost' => 'cost',
+            'colors' => 'terms', 'sell_tag' => 'boolean',
             'ram' => 'integer', 'attack' => 'symbol', 'power' => 'symbol', 'defense' => 'symbol',
             'hp' => 'integer', 'combat_stats' => 'measures',
         ],

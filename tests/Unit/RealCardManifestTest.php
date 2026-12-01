@@ -13,6 +13,143 @@ class RealCardManifestTest extends TestCase
 {
     private const PRINTING = 'batches.0.printings.synthetic-card-ja';
 
+    public function test_real_manifest_has_fifty_physical_printings_for_each_catalogue_game(): void
+    {
+        $this->assertFileExists(database_path('seeders/data/cards-real.php'));
+        $manifest = RealCardManifest::load();
+        $counts = array_fill_keys([
+            'altered', 'cyberpunk', 'final-fantasy-tcg', 'flesh-and-blood', 'lorcana', 'magic',
+            'naruto-mythos', 'one-piece', 'pokemon', 'riftbound', 'star-wars-unlimited', 'yu-gi-oh',
+        ], 50);
+
+        RealCardManifest::validate($manifest, $counts);
+
+        $printings = collect($manifest['batches'])->flatMap(fn ($batch) => array_keys($batch['printings']));
+        $this->assertCount(600, $printings);
+        $this->assertCount(600, $printings->unique());
+        $this->assertFalse($printings->contains(fn (string $key) => str_starts_with($key, 'demo-')));
+        $this->assertCount(602, $manifest['media']);
+        $assets = collect($manifest['batches'])->flatMap(fn ($batch) => collect($batch['printings'])->flatMap(fn ($printing) => array_values($printing['images'])));
+        $this->assertEqualsCanonicalizing(array_keys($manifest['media']), $assets->all());
+        $includedLanguages = collect($manifest['coverage'])->flatMap(fn ($coverage) => array_keys(array_filter($coverage, fn ($entry) => $entry['status'] === 'included')));
+        $this->assertEqualsCanonicalizing([
+            'de', 'en', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'ru', 'th', 'zh-Hans', 'zh-Hant',
+        ], $includedLanguages->unique()->values()->all());
+    }
+
+    #[DataProvider('verifiedPrintings')]
+    public function test_source_verified_identity_and_printed_name(string $key, string $language, string $number, string $name, ?string $denominator, ?string $artist): void
+    {
+        $printing = $this->realPrinting($key);
+        $snapshot = $printing['observation']['snapshot'] ?? reset($printing['faces']['front'])['snapshot'];
+
+        $this->assertSame($number, $printing['number']);
+        $this->assertSame($denominator, $printing['denominator'] ?? null);
+        $this->assertSame($artist, $printing['artist'] ?? null);
+        $this->assertSame([['language_code' => $language, 'text' => $name]], $snapshot['fields']['name']['value']);
+    }
+
+    public static function verifiedPrintings(): iterable
+    {
+        yield 'Altered' => ['altered-alt-core-b-ax-04-c-fr', 'fr', 'BTG-010-C-FR', 'Élémentaire de Kélon', null, 'Zero Wen'];
+        yield 'Cyberpunk' => ['cyberpunk-a0c8883d-7b8b-4b1f-bb6b-8f4c762f3fdd', 'fr', '034', 'Au Bord du Gouffre', null, 'Roberto Ricci'];
+        yield 'Final Fantasy' => ['final-fantasy-tcg-opus-i-fr-9c1a83da', 'fr', '1-095R', 'Enna Kros', null, 'Tetsuya Nomura / Yasuhisa Izumisawa'];
+        yield 'Flesh and Blood' => ['flesh-and-blood-bright-lights-en-evo013-rf', 'en', 'EVO013', 'Adaptive Plating', null, 'Carlos Cruchaga'];
+        yield 'Lorcana' => ['lorcana-first-chapter-fr-208', 'fr', '208', 'Mickey Mouse', '204', 'Cam Kendell'];
+        yield 'Magic' => ['magic-international-innistrad-en-11bf83bb-c95b-4b4f-9a56-ce7a1816307a', 'en', '51a', 'Delver of Secrets', '264', 'Nils Hamm'];
+        yield 'Naruto' => ['naruto-mythos-international-konoha-shido-promos-es-nm-s1e0-m133v1', 'es', '133/130 V', 'Naruto Uzumaki', null, null];
+        yield 'ONE PIECE' => ['one-piece-japanese-emperors-in-the-new-world-ja-op09-001', 'ja', 'OP09-001', 'シャンクス', null, null];
+        yield 'Pokémon' => ['pokemon-international-obsidian-flames-fr-tcgdex-sv03-080', 'fr', '080', 'Mélo', '197', 'kurumitsu'];
+        yield 'Riftbound' => ['riftbound-019cfc3b-03d1-7eb9-b5d5-588deb7bd4a7', 'en', '007a', 'Fury Rune', '298', 'Fairfoul'];
+        yield 'Star Wars' => ['star-wars-unlimited-spark-of-rebellion-en-sor-317', 'en', '317', 'Luke Skywalker', null, 'Eric Hibbeler'];
+        yield 'Yu-Gi-Oh!' => ['yu-gi-oh-tcg-darkwing-blast-en-450252', 'en', 'DABL-EN097', 'Amazoness Augusta', null, null];
+    }
+
+    public function test_zero_retreat_and_costless_attack_remain_recorded(): void
+    {
+        $snapshot = $this->realPrinting('pokemon-international-obsidian-flames-fr-tcgdex-sv03-080')['observation']['snapshot'];
+
+        $this->assertSame(['status' => 'known', 'value' => 0], $snapshot['fields']['retreat']);
+        $this->assertSame(['status' => 'absent'], $snapshot['blocks']['value'][0]['cost']);
+    }
+
+    public function test_altered_common_and_rare_are_distinct_rules_in_the_same_family(): void
+    {
+        $commonKey = 'altered-alt-core-b-ax-04-c-fr';
+        $batch = $this->realBatch($commonKey);
+        $common = $batch['printings'][$commonKey];
+        $rare = $batch['printings']['altered-alt-core-b-ax-04-r1-fr'];
+        $commonText = $common['observation']['snapshot']['blocks']['value'][0]['text']['value'][0]['text'];
+        $rareText = $rare['observation']['snapshot']['blocks']['value'][0]['text']['value'][0]['text'];
+
+        $this->assertNotSame($common['card'], $rare['card']);
+        $this->assertContains([$common['card'], $rare['card']], $batch['families']);
+        $this->assertSame('{H} Mettez une carte de votre main en Réserve.', $commonText);
+        $this->assertSame('{H} Vous pouvez mettre une carte de votre main en Réserve.', $rareText);
+    }
+
+    public function test_flesh_and_blood_foil_treatments_share_rules_and_keep_distinct_physical_identities(): void
+    {
+        $rainbow = $this->realPrinting('flesh-and-blood-bright-lights-fr-fr-evo013-rf');
+        $cold = $this->realPrinting('flesh-and-blood-bright-lights-fr-fr-evo013-cf');
+
+        $this->assertSame($rainbow['card'], $cold['card']);
+        $this->assertSame('EVO013', $rainbow['number']);
+        $this->assertSame('EVO013', $cold['number']);
+        $this->assertSame('rainbow-foil', $rainbow['source_identity']['finish']);
+        $this->assertSame('cold-foil', $cold['source_identity']['finish']);
+        $this->assertNotSame($rainbow['images']['front'], $cold['images']['front']);
+    }
+
+    public function test_innistrad_delver_has_two_faces_in_one_printing(): void
+    {
+        $printing = $this->realPrinting('magic-international-innistrad-en-11bf83bb-c95b-4b4f-9a56-ce7a1816307a');
+        $back = reset($printing['faces']['back'])['snapshot'];
+
+        $this->assertSame(['front', 'back'], array_keys($printing['images']));
+        $this->assertNotSame($printing['images']['front'], $printing['images']['back']);
+        $this->assertSame([['language_code' => 'en', 'text' => 'Insectile Aberration']], $back['fields']['name']['value']);
+    }
+
+    public function test_lorcana_enchanted_printings_have_the_documented_foil(): void
+    {
+        foreach (['lorcana-first-chapter-fr-208', 'lorcana-first-chapter-fr-214'] as $key) {
+            $printing = $this->realPrinting($key);
+
+            $this->assertSame('Enchantée', $printing['rarity']);
+            $this->assertSame('foil', $printing['source_identity']['finish']);
+        }
+    }
+
+    public function test_disintegrate_preserves_printed_text_and_the_published_erratum(): void
+    {
+        $key = 'riftbound-019cfc3b-03d6-770c-81ea-66665e61cb0d';
+        $batch = $this->realBatch($key);
+        $printing = $batch['printings'][$key];
+        $definition = $batch['definitions'][$printing['card']];
+        $printed = $printing['observation']['snapshot']['blocks']['value'][1]['text']['value'][0]['text'];
+
+        $this->assertSame('Deal 3 to a unit at a battlefield. If this kills it, draw 1.', $printed);
+        $this->assertContains('Deal 3 to a unit at a battlefield. If this kills it, do this: draw 1.', array_column($definition['abilities'], 'reference_text'));
+        $this->assertContains('https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-card-errata/', array_column($definition['sources'], 'url'));
+    }
+
+    public function test_cyberpunk_printed_color_and_sell_tag_survive_independently_of_faction(): void
+    {
+        $key = 'cyberpunk-1c3de235-c8a3-4d05-8f8a-7e9c12b799b2';
+        $batch = $this->realBatch($key);
+        $printing = $batch['printings'][$key];
+        $reference = $batch['definitions'][$printing['card']]['fields'];
+        $printed = $printing['observation']['snapshot']['fields'];
+
+        $this->assertSame(['Red'], $reference['colors']);
+        $this->assertSame(['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Red']]], $printed['colors']);
+        $this->assertTrue($reference['sell_tag']);
+        $this->assertSame(['status' => 'known', 'value' => true], $printed['sell_tag']);
+        $this->assertSame(['status' => 'known', 'value' => false], $this->realPrinting('cyberpunk-756f3e53-9ff3-4c01-9f33-bb27a1cd5957')['observation']['snapshot']['fields']['sell_tag']);
+        $this->assertArrayNotHasKey('factions', $reference);
+    }
+
     public function test_rejects_duplicate_physical_identity_even_when_keys_differ(): void
     {
         $manifest = $this->manifest();
@@ -263,6 +400,18 @@ class RealCardManifestTest extends TestCase
 
         $this->expectException(ValidationException::class);
         CardSeedData::sources([[...$source, 'scope' => ['language_id' => 99]]], $languageIds, 'fr');
+    }
+
+    private function realBatch(string $key): array
+    {
+        $this->assertFileExists(database_path('seeders/data/cards-real.php'));
+
+        return collect(RealCardManifest::load()['batches'])->sole(fn ($batch) => isset($batch['printings'][$key]));
+    }
+
+    private function realPrinting(string $key): array
+    {
+        return $this->realBatch($key)['printings'][$key];
     }
 
     private function manifest(): array

@@ -811,5 +811,45 @@ return [
                 ],
             ],
         ],
+        [
+            'attributes' => [
+                'key' => 'ocg-korean',
+                'name' => 'OCG coréen',
+                'sort_order' => 2,
+                'is_visible' => true,
+                'display_name' => ['fr' => 'OCG coréen', 'en' => 'Korean OCG'],
+            ],
+            'default_language' => 'ko',
+            'series' => [],
+            'expansions' => [
+                [
+                    'attributes' => [
+                        'key' => 'darkwing-blast',
+                        'name' => '다크윙 블래스트',
+                        'type' => 'main',
+                        'sort_order' => 0,
+                        'is_visible' => true,
+                        'display_name' => ['ko' => '다크윙 블래스트', 'en' => 'Darkwing Blast'],
+                    ],
+                    'series' => null,
+                    'editions' => [
+                        [
+                            'attributes' => ['name' => '다크윙 블래스트', 'status' => 'released', 'is_visible' => true],
+                            'language' => 'ko',
+                            'asset' => null,
+                            'releases' => [
+                                [
+                                    'attributes' => ['channel' => 'general', 'released_on' => '2022-10-18', 'status' => 'released'],
+                                    'market' => 'south-korea',
+                                    'sources' => ['market' => 'yugioh-dabl-ko-product', 'channel' => 'yugioh-dabl-ko-product', 'released_on' => 'yugioh-dabl-ko-product', 'status' => 'yugioh-dabl-ko-product'],
+                                ],
+                            ],
+                            'sources' => ['name' => 'yugioh-dabl-ko-print', 'language' => 'yugioh-dabl-ko-print', 'status' => 'yugioh-dabl-ko-print'],
+                        ],
+                    ],
+                    'sources' => ['name' => 'yugioh-dabl-ko-print', 'display_name.ko' => 'yugioh-dabl-ko-print', 'display_name.en' => 'Y3'],
+                ],
+            ],
+        ],
     ],
 ];

@@ -30,6 +30,9 @@ class CardProfilesTest extends TestCase
                 ['language_id' => $second->id, 'text' => 'カード'],
             ];
         }
+        if ($field === 'colors') {
+            $value = [['language_id' => $placement->printing->languages()->sole()->language_id, 'text' => $value]];
+        }
         $observation = ['status' => 'known', 'value' => $value];
         $saved = $this->saveCatalog($placement, ['printed_snapshot' => $this->snapshot([$field => $observation])]);
 
@@ -54,6 +57,8 @@ class CardProfilesTest extends TestCase
         yield 'riftbound' => ['riftbound', 'might', 2];
         yield 'naruto-mythos' => ['naruto-mythos', 'chakra', 1];
         yield 'cyberpunk' => ['cyberpunk', 'combat_stats', [['type' => 'Body', 'value' => '2']]];
+        yield 'cyberpunk colors' => ['cyberpunk', 'colors', 'Red'];
+        yield 'cyberpunk sell tag' => ['cyberpunk', 'sell_tag', false];
     }
 
     public function test_symbolic_and_unknown_values_remain_distinct(): void

@@ -7,8 +7,10 @@ use App\Models\CardPrinting;
 use App\Models\Game;
 use Database\Seeders\CardRealSeeder;
 use Database\Seeders\Cards\CardSeedWriter;
+use Database\Seeders\Cards\RealCardManifest;
 use Database\Seeders\Cards\RealCardMedia;
 use Database\Seeders\ContentLanguagesSeeder;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
@@ -128,11 +130,36 @@ class CardRealSeederTest extends TestCase
         Http::assertNothingSent();
     }
 
-    private function bindSeeder(array $manifest, int $count = 1): CardRealSeeder
+    public function test_default_catalogue_supports_the_complete_offline_real_seed(): void
+    {
+        Http::fake([]);
+        $this->assertFileExists(database_path('seeders/data/cards-real.php'));
+        $manifest = RealCardManifest::load();
+        $this->seed(DatabaseSeeder::class);
+
+        $body = $this->png();
+        $fixture = ['bytes' => strlen($body), 'sha256' => hash('sha256', $body), 'width' => 30, 'height' => 42, 'mime' => 'image/png'];
+        $manifest['media'] = array_map(fn (array $asset): array => [...$asset, ...$fixture], $manifest['media']);
+        mkdir($this->cache);
+        file_put_contents($this->path($fixture), $body);
+        $seeder = $this->bindSeeder($manifest, null);
+
+        $this->artisan('cards:seed-real')->assertSuccessful();
+
+        $this->assertDatabaseCount('card_printings', 600);
+        $this->assertDatabaseCount('card_images', 602);
+        foreach ($seeder->report() as $languages) {
+            $this->assertSame(50, array_sum(array_column($languages, 'created')));
+        }
+        $this->assertCount(12, $seeder->report());
+        Http::assertNothingSent();
+    }
+
+    private function bindSeeder(array $manifest, ?int $count = 1): CardRealSeeder
     {
         $seeder = new class(app(CardSeedWriter::class), new RealCardMedia($this->cache), $manifest, $count) extends CardRealSeeder
         {
-            public function __construct(CardSeedWriter $writer, RealCardMedia $media, private readonly array $fixture, private readonly int $count)
+            public function __construct(CardSeedWriter $writer, RealCardMedia $media, private readonly array $fixture, private readonly ?int $count)
             {
                 parent::__construct($writer, $media);
             }
@@ -144,7 +171,7 @@ class CardRealSeederTest extends TestCase
 
             protected function expectedPerGame(): array
             {
-                return ['lorcana' => $this->count];
+                return $this->count === null ? parent::expectedPerGame() : ['lorcana' => $this->count];
             }
         };
         $this->app->instance(CardRealSeeder::class, $seeder);

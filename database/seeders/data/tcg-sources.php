@@ -458,7 +458,41 @@ $sources = [
     'swu-icons-2027-edition-fr' => ['https://starwarsunlimited.com/fr/products/icons-2027-edition-fr', 'FFG répertorie les titres et emballages français de Icons - Édition 2027, et annonce la sortie commerciale le 2026-11-20.'],
 ];
 
-$consultations = ['pokemon-logo-fr' => '2026-11-15'];
+$realCardSources = [
+    'altered-btg-pod-languages' => ['https://www.altered.gg/en-us/news/legacy-POD-is-available/', 'Archive de l’éditeur pour le service d’impression physique, dont les éditions DE, ES et IT des cartes de Beyond the Gates.'],
+    'fab-mst-ja-product' => ['https://legacy.fabtcg.com/en/products/booster-set/part-the-mistveil-jp/', 'Legend Story Studios présente le booster japonais 霧隠の秘境 (Part the Mistveil), code MST et lancement le 31 mai 2024 au Japon.'],
+    'fab-mst-ja-print' => ['https://api.cardvault.fabtcg.com/carddb/api/v1/product-cards/part-the-mistveil-ja/', 'Card Vault de Legend Story Studios associe les impressions japonaises MST à ce produit.'],
+    'lorcana-into-the-inklands-it' => ['https://www.disneylorcana.com/it-IT/product/into-the-inklands', 'Produit physique de Ravensburger en italien. Lancement spécialisé le 23 février 2024 et en distribution générale le 8 mars 2024.'],
+    'magic-isd-en-print' => ['https://api.scryfall.com/cards/11bf83bb-c95b-4b4f-9a56-ce7a1816307a', 'Catalogue communautaire Scryfall : impression anglaise biface de Innistrad, code ISD, avec sortie de l’extension datée du 30 septembre 2011.'],
+    'magic-ktk-ko-print' => ['https://api.scryfall.com/cards/112e03d4-ed93-458b-8794-ce9cd7f7b74d', 'Catalogue communautaire Scryfall : impression ko de Khans of Tarkir, code KTK, avec sortie de l’extension datée du 26 septembre 2014.'],
+    'magic-ktk-pt-print' => ['https://api.scryfall.com/cards/07716bea-8896-40c3-8da5-3f249f251a36', 'Catalogue communautaire Scryfall : impression pt de Khans of Tarkir, code KTK, avec sortie de l’extension datée du 26 septembre 2014.'],
+    'magic-ktk-ru-print' => ['https://api.scryfall.com/cards/9c3911e3-c9f7-4c07-9662-629d39a2bbbb', 'Catalogue communautaire Scryfall : impression ru de Khans of Tarkir, code KTK, avec sortie de l’extension datée du 26 septembre 2014.'],
+    'magic-ktk-zh-hans-print' => ['https://api.scryfall.com/cards/8de1c511-069b-479a-b03a-fd97998892f2', 'Catalogue communautaire Scryfall : impression zh-Hans de Khans of Tarkir, code KTK, avec sortie de l’extension datée du 26 septembre 2014.'],
+    'magic-ktk-zh-hant-print' => ['https://api.scryfall.com/cards/f563a566-1d18-4370-bd80-7459a2049a94', 'Catalogue communautaire Scryfall : impression zh-Hant de Khans of Tarkir, code KTK, avec sortie de l’extension datée du 26 septembre 2014.'],
+    'mythos-konoha-promos-es' => ['https://services.agenziamarketingcarpi.it/proxy/naruto/proxy.php?lang=es', 'Galerie Cicaboom : promotions espagnoles NM-S1E0-M133V1 (Interocio 2026 à Madrid) et NM-S1E0-M133V2 (collaboration Planeta). La date de distribution Planeta reste inconnue.'],
+    'mythos-konoha-interocio' => ['https://www.narutotcgmythos.com/es/eventos', 'Agenda de Cicaboom : Interocio à Madrid du 13 au 15 mars 2026, où a été distribuée la promotion NM-S1E0-M133V1.'],
+    'one-piece-opk01-ko-product' => ['https://www.onepiece-cardgame.kr/products/view.do?brdno=481', 'Fiche du produit coréen physique ROMANCE DAWN OPK-01, sortie le 25 avril 2024 en Corée du Sud.'],
+    'one-piece-opc01-zh-hans-product' => ['https://www.onepiece-cardgame.cn/products/detail?id=17&type=1', 'Bandai : booster chinois simplifié 冒险的黎明 OPC-01, sortie en novembre 2022. Le 18 novembre est la date de l’avis d’errata.'],
+    'yugioh-dabl-ko-print' => ['https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=17797&ope=2&request_locale=ko', 'Neuron de Konami rattache l’impression coréenne DABL-KR042 au produit OCG 다크윙 블래스트.'],
+    'yugioh-dabl-ko-product' => ['https://uutoy.kr/product/detail.html?product_no=18950', 'Le détaillant coréen UU Toy répertorie le booster 다크윙 블래스트 et sa sortie le 18 octobre 2022.'],
+    'pokemon-obsidian-flames-de-product' => ['https://www.pokemon.com/de/news/ein-blick-auf-die-seltenen-illustrationskarten-aus-pokemon-sammelkartenspiel-karmesin-purpur-obsidianflammen', 'The Pokémon Company International documente le nom du produit DE et le lancement de l’extension le 11 août 2023.'],
+    'pokemon-obsidian-flames-de-print' => ['https://api.tcgdex.net/v2/de/cards/sv03-001', 'Catalogue communautaire TCGdex : impression DE 001/197 au code OBF et scan dans cette langue.'],
+    'pokemon-obsidian-flames-es-product' => ['https://press.pokemon.com/es-MX/MEDIA-ALERT-Pokemon-Trading-Card-Game-Scarlet-VioletObsidian-Flames-wi', 'The Pokémon Company International documente le nom du produit ES et le lancement de l’extension le 11 août 2023.'],
+    'pokemon-obsidian-flames-es-print' => ['https://api.tcgdex.net/v2/es/cards/sv03-001', 'Catalogue communautaire TCGdex : impression ES 001/197 au code OBF et scan dans cette langue.'],
+    'pokemon-obsidian-flames-it-product' => ['https://www.pokemon.com/it/novita-pokemon/un-primo-sguardo-a-charizard-ex-mawile-e-altre-carte-dellespansione-scarlatto-e-violetto-ossidiana-infuocata-del-gcc-pokemon', 'The Pokémon Company International documente le nom du produit IT et le lancement de l’extension le 11 août 2023.'],
+    'pokemon-obsidian-flames-it-print' => ['https://api.tcgdex.net/v2/it/cards/sv03-001', 'Catalogue communautaire TCGdex : impression IT 001/197 au code OBF et scan dans cette langue.'],
+    'pokemon-obsidian-flames-pt-product' => ['https://press.pokemon.com/pt-BR/Pokemon-TCG-Scarlet-VioletObsidian-Flames', 'The Pokémon Company International documente le nom du produit PT et le lancement de l’extension le 11 août 2023.'],
+    'pokemon-obsidian-flames-pt-print' => ['https://api.tcgdex.net/v2/pt-br/cards/sv03-001', 'Catalogue communautaire TCGdex : impression PT 001/197 au code OBF et scan dans cette langue.'],
+    'pokemon-journey-together-es-419' => ['https://press.pokemon.com/es-MX/MEDIA-ALERT-Pokemon-Trading-Card-Game-Now-Available-in-Latin-American-', 'The Pokémon Company International lance Aventures partagées en espagnol latino-américain le 28 mars 2025, première édition commerciale dans cette langue.'],
+    'pokemon-journey-together-es-419-print' => ['https://api.tcgdex.net/v2/es-mx/cards/sv09-001', 'Catalogue communautaire TCGdex : impression JTG 001/159 au code de langue imprimé LA.'],
+    'pokemon-base-set-nl-print' => ['https://pokemon.cardcorpus.com/v1/sets/dutch/base-set.json', 'Catalogue communautaire CardCorpus : Basis Set en néerlandais, édition Unlimited et date limitée à février 2000.'],
+    'pokemon-mysterious-treasures-pl-print' => ['https://pokemon.cardcorpus.com/v1/sets/polish/mysterious-treasures.json', 'Catalogue communautaire CardCorpus : Tajemne Skarby en polonais et carte 114/123. L’année 2010 entre en conflit avec d’autres chronologies de distribution et reste hors du calendrier.'],
+    'pokemon-ancient-origins-ru-print' => ['https://pokemon.cardcorpus.com/v1/sets/russian/ancient-origins.json', 'Catalogue communautaire CardCorpus : Древние Истоки, impression russe 72/98 avec date limitée à l’année 2016.'],
+    'pokemon-collect-151-journey-release' => ['https://www.pokemon.cn/tcg/product/15573.html', 'The Pokémon Company publie le lancement de 收集啦151 旅 en Chine continentale le 17 janvier 2025.'],
+];
+
+$consultations = ['pokemon-logo-fr' => '2026-11-15', ...array_fill_keys(array_keys($realCardSources), '2026-12-01')];
+$sources = [...$sources, ...$realCardSources];
 foreach ($sources as $id => [$url, $note]) {
     $sources[$id] = ['url' => $url, 'consulted_on' => $consultations[$id] ?? $consultedOn, 'note' => $note];
 }
