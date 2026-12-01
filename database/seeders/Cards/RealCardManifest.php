@@ -7,6 +7,7 @@ use App\Models\CardPrinting;
 use App\Support\Cards\CardAssemblyProfiles;
 use App\Support\Cards\CardProfile;
 use App\Support\Cards\CardProfileRegistry;
+use App\Support\Cards\CardProfileRules;
 use App\Support\Cards\CardStructuredData;
 use App\Support\Catalog\CatalogRules;
 use Closure;
@@ -320,6 +321,8 @@ final class RealCardManifest
                 $partData = $definition['parts'][$part] ?? (! isset($definition['parts']) && $part === 'main' ? $definition : null);
                 if ($partData === null) {
                     $errors[$observationPath] = 'Cette face désigne une partie de carte absente du lot.';
+                } elseif (isset($definition['subtitle'])) {
+                    $partData['subtitle'] ??= $definition['subtitle'];
                 }
                 self::validateAt($observationPath, $observation, [
                     'fragment' => ['sometimes', 'required', ...self::KEY],
@@ -350,17 +353,23 @@ final class RealCardManifest
             'snapshot.version' => ['required', 'integer:strict', 'in:1'],
             'snapshot.fields' => ['required', 'array:'.implode(',', array_keys($fieldKinds))],
             'snapshot.fields.name.status' => ['required', 'in:known'],
-            ...self::observationRules('snapshot.blocks', $snapshot['blocks'] ?? null, [
+            ...CardProfileRules::observationRules('snapshot.blocks', $snapshot['blocks'] ?? null, [
                 'snapshot.blocks.value' => ['array', 'list', 'min:1', 'max:100'],
                 'snapshot.blocks.value.*' => ['required', 'array:kind,title,text,cost,value'],
                 'snapshot.blocks.value.*.kind' => ['required', 'string', Rule::in($profile->blocks)],
-            ]),
+            ], allowUnknown: false),
         ];
         foreach ($fieldKinds as $field => $kind) {
-            if (array_key_exists($field, $fields) || isset($part['fields'][$field]) || $field === 'name') {
+            $required = match ($field) {
+                'name' => true,
+                'subtitle' => isset($part['subtitle']),
+                'flavor_text' => isset($part['reference_flavor_text']),
+                default => isset($part['fields'][$field]),
+            };
+            if ($required || array_key_exists($field, $fields)) {
                 $fieldPath = "snapshot.fields.$field";
-                $rules += self::observationRules(
-                    $fieldPath, $fields[$field] ?? null, self::printedValueRules("$fieldPath.value", $kind, $language),
+                $rules += CardProfileRules::observationRules(
+                    $fieldPath, $fields[$field] ?? null, self::printedValueRules("$fieldPath.value", $kind, $language), allowUnknown: false,
                 );
             }
         }
@@ -368,35 +377,13 @@ final class RealCardManifest
             $block = self::arrayData($block);
             foreach (['title' => 'text', 'text' => 'long-text', 'cost' => 'cost', 'value' => 'symbol'] as $name => $kind) {
                 $blockPath = "snapshot.blocks.value.$index.$name";
-                $rules += self::observationRules(
-                    $blockPath, $block[$name] ?? null, self::printedValueRules("$blockPath.value", $kind, $language),
+                $rules += CardProfileRules::observationRules(
+                    $blockPath, $block[$name] ?? null, self::printedValueRules("$blockPath.value", $kind, $language), allowUnknown: false,
                 );
             }
         }
 
         self::validateAt($path, ['snapshot' => $snapshot], $rules);
-    }
-
-    /**
-     * @param  array<string, list<In|string|Closure>>  $valueRules
-     * @return array<string, list<In|string|Closure>>
-     */
-    private static function observationRules(string $path, mixed $observation, array $valueRules): array
-    {
-        $known = is_array($observation) && ($observation['status'] ?? null) === 'known';
-        $rules = [
-            $path => ['required', $known ? 'array:status,value' : 'array:status'],
-            "$path.status" => ['required', 'string', 'in:known,absent'],
-        ];
-        if ($known) {
-            $key = "$path.value";
-            $value = $observation['value'] ?? null;
-            $presence = $value === null || (is_string($value) && trim($value) === '') ? 'required' : 'present';
-            $valueRules[$key] = [$presence, ...array_filter($valueRules[$key], static fn ($rule): bool => $rule !== 'nullable')];
-            $rules += $valueRules;
-        }
-
-        return $rules;
     }
 
     /** @return array<string, list<In|string|Closure>> */
@@ -463,6 +450,7 @@ final class RealCardManifest
     {
         if (isset($batch['families'])) {
             self::validateAt($root, ['families' => $batch['families']], [
+                'families' => ['array', 'list'],
                 'families.*' => ['required', 'array', 'list', 'size:2'],
                 'families.*.*' => ['required', ...self::KEY],
             ]);
@@ -600,7 +588,15 @@ final class RealCardManifest
      */
     private static function validateAt(string $path, array $data, array $rules, bool $closed = true): void
     {
-        $messages = Validator::make($data, $rules)->errors()->messages();
+        $validator = Validator::make($data, $rules);
+        $messages = $validator->errors()->messages();
+        // Laravel skips array rules on blank strings, including for fields marked present.
+        foreach (array_keys($validator->getRules()) as $field) {
+            $value = $validator->getValue($field);
+            if (! isset($messages[$field]) && is_string($value) && trim($value) === '' && $validator->hasRule($field, 'Array')) {
+                $messages[$field] = [__('validation.array', ['attribute' => $field])];
+            }
+        }
         if ($closed) {
             foreach (array_diff_key($data, $rules) as $field => $value) {
                 $messages[$field] = ['Ce champ ne fait pas partie du contrat du lot.'];

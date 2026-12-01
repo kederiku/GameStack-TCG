@@ -6,6 +6,7 @@ use App\Models\CardAbility;
 use App\Models\CardPart;
 use App\Models\CardPrinting;
 use App\Models\CardPrintingPart;
+use Closure;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\In;
@@ -86,7 +87,7 @@ final class CardProfileRules
             $root => ['required', 'array:version,fields,blocks'],
             "$root.version" => ['required', 'integer:strict', 'in:1'],
             "$root.fields" => ['present', 'array:'.implode(',', array_keys($fieldKinds))],
-            ...$this->observationRules("$root.blocks", $blocks, [
+            ...self::observationRules("$root.blocks", $blocks, [
                 "$root.blocks.value" => ['array', 'list', 'max:100'],
                 "$root.blocks.value.*" => ['required', 'array:kind,title,text,cost,value'],
                 "$root.blocks.value.*.kind" => ['required', 'string', Rule::in($profile->blocks)],
@@ -103,7 +104,7 @@ final class CardProfileRules
                 'text', 'terms', 'long-text' => $this->textRules("$path.value", $kind, $languages, $unknownLanguage),
                 default => CardStructuredData::fieldRules("$path.value", $kind),
             };
-            $rules += $this->observationRules($path, $fields[$field], $valueRules);
+            $rules += self::observationRules($path, $fields[$field], $valueRules);
         }
 
         $blockList = is_array($blocks) && ($blocks['status'] ?? null) === 'known' ? ($blocks['value'] ?? null) : null;
@@ -118,7 +119,7 @@ final class CardProfileRules
                     $valueRules = in_array($kind, ['text', 'long-text'], true)
                         ? $this->textRules("$key.value", $kind, $languages, $unknownLanguage)
                         : CardStructuredData::fieldRules("$key.value", $kind);
-                    $rules += $this->observationRules($key, $block[$field] ?? null, $valueRules);
+                    $rules += self::observationRules($key, $block[$field] ?? null, $valueRules);
                 }
             }
         }
@@ -138,15 +139,15 @@ final class CardProfileRules
     }
 
     /**
-     * @param  array<string, list<In|string>>  $valueRules
-     * @return array<string, list<In|string>>
+     * @param  array<string, list<In|string|Closure>>  $valueRules
+     * @return array<string, list<In|string|Closure>>
      */
-    private function observationRules(string $path, mixed $observation, array $valueRules): array
+    public static function observationRules(string $path, mixed $observation, array $valueRules, bool $allowUnknown = true): array
     {
         $known = is_array($observation) && ($observation['status'] ?? null) === 'known';
         $rules = [
             $path => ['required', $known ? 'array:status,value' : 'array:status'],
-            "$path.status" => ['required', 'string', 'in:known,absent,unknown'],
+            "$path.status" => ['required', 'string', $allowUnknown ? 'in:known,absent,unknown' : 'in:known,absent'],
         ];
         if (! $known) {
             return $rules;

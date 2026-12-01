@@ -5,6 +5,8 @@ namespace Tests\Unit;
 use Database\Seeders\Cards\CardSeedData;
 use Database\Seeders\Cards\RealCardManifest;
 use Illuminate\Validation\ValidationException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class RealCardManifestTest extends TestCase
@@ -173,6 +175,68 @@ class RealCardManifestTest extends TestCase
     {
         $this->assertInvalid('batches.0.parent.0', $this->manifest(), ['pokemon' => 1]);
         $this->assertInvalid('coverage.lorcana', $this->manifest(), ['lorcana' => 2]);
+    }
+
+    public function test_validates_a_mechanical_family_between_definitions_in_the_batch(): void
+    {
+        $manifest = $this->manifest();
+        $batch = &$manifest['batches'][0];
+        $batch['definitions']['synthetic-variant'] = [
+            ...$batch['definitions']['synthetic-card'],
+            'name' => 'Synthetic mechanical variant',
+        ];
+        $batch['families'] = [['synthetic-card', 'synthetic-variant']];
+
+        RealCardManifest::validate($manifest, ['lorcana' => 1]);
+
+        $batch['families'][0][1] = 'missing-definition';
+        $this->assertInvalid('batches.0.families.0', $manifest);
+    }
+
+    #[DataProvider('blankContainers')]
+    public function test_rejects_blank_strings_instead_of_array_containers(string $path, string $value): void
+    {
+        $manifest = $this->manifest();
+        data_set($manifest, $path, $value);
+        $this->assertInvalid($path, $manifest);
+    }
+
+    public static function blankContainers(): iterable
+    {
+        yield 'printing images' => [self::PRINTING.'.images', ''];
+        yield 'definition abilities' => ['batches.0.definitions.synthetic-card.abilities', " \t"];
+        yield 'nested source scope' => [self::PRINTING.'.sources.0.scope', ' '];
+    }
+
+    #[TestWith([false])]
+    #[TestWith([true])]
+    public function test_requires_explicit_observations_for_documented_subtitle_and_flavor_text(bool $multipart): void
+    {
+        $manifest = $this->manifest();
+        $definition = &$manifest['batches'][0]['definitions']['synthetic-card'];
+        $definition['subtitle'] = 'Reference subtitle';
+        if ($multipart) {
+            $definition['parts']['main'] = [
+                'fields' => $definition['fields'],
+                'reference_flavor_text' => 'Current reference flavor',
+            ];
+            unset($definition['fields']);
+        } else {
+            $definition['reference_flavor_text'] = 'Current reference flavor';
+        }
+        $fields = &$manifest['batches'][0]['printings']['synthetic-card-ja']['observation']['snapshot']['fields'];
+        unset($fields['flavor_text']);
+
+        $path = self::PRINTING.'.observation.snapshot.fields';
+        $this->assertInvalid("$path.subtitle", $manifest);
+        $this->assertInvalid("$path.flavor_text", $manifest);
+
+        $fields['subtitle'] = ['status' => 'absent'];
+        $fields['flavor_text'] = [
+            'status' => 'known',
+            'value' => [['language_code' => 'ja', 'text' => '以前のフレーバー']],
+        ];
+        RealCardManifest::validate($manifest, ['lorcana' => 1]);
     }
 
     public function test_rejects_malformed_snapshot_containers_with_their_paths(): void
