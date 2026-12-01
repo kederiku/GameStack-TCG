@@ -161,6 +161,60 @@ return [
                     'sources' => ['name' => 'pokemon-paldea-evolved-fr', 'series' => 'pokemon-na-boosters', 'display_name.fr' => 'pokemon-paldea-evolved-fr', 'display_name.en' => 'pokemon-paldea-evolved-en'],
                 ],
                 [
+                    'attributes' => ['key' => 'base-set'],
+                    'editions' => [
+                        [
+                            'attributes' => ['name' => 'Basis Set', 'status' => 'released', 'is_visible' => true],
+                            'language' => 'nl',
+                            'asset' => null,
+                            'releases' => [],
+                            'sources' => ['name' => 'pokemon-base-set-nl-print', 'language' => 'pokemon-base-set-nl-print', 'status' => 'pokemon-base-set-nl-print'],
+                        ],
+                    ],
+                ],
+                [
+                    'attributes' => ['key' => 'mysterious-treasures'],
+                    'editions' => [
+                        [
+                            'attributes' => ['name' => 'Tajemne Skarby', 'status' => 'released', 'is_visible' => true],
+                            'language' => 'pl',
+                            'asset' => null,
+                            'releases' => [],
+                            'sources' => ['name' => 'pokemon-mysterious-treasures-pl-print', 'language' => 'pokemon-mysterious-treasures-pl-print', 'status' => 'pokemon-mysterious-treasures-pl-print'],
+                        ],
+                    ],
+                ],
+                [
+                    'attributes' => ['key' => 'ancient-origins'],
+                    'editions' => [
+                        [
+                            'attributes' => ['name' => 'Древние Истоки', 'status' => 'released', 'is_visible' => true],
+                            'language' => 'ru',
+                            'asset' => null,
+                            'releases' => [],
+                            'sources' => ['name' => 'pokemon-ancient-origins-ru-print', 'language' => 'pokemon-ancient-origins-ru-print', 'status' => 'pokemon-ancient-origins-ru-print'],
+                        ],
+                    ],
+                ],
+                [
+                    'attributes' => ['key' => 'journey-together'],
+                    'editions' => [
+                        [
+                            'attributes' => ['name' => 'Escarlata y Púrpura-Aventuras Compartidas', 'status' => 'released', 'is_visible' => true, 'official_code' => 'JTG'],
+                            'language' => 'es-419',
+                            'asset' => null,
+                            'releases' => [
+                                [
+                                    'attributes' => ['channel' => 'general', 'released_on' => '2025-03-28', 'status' => 'released'],
+                                    'market' => 'latin-america',
+                                    'sources' => ['market' => 'pokemon-journey-together-es-419', 'channel' => 'pokemon-journey-together-es-419', 'released_on' => 'pokemon-journey-together-es-419', 'status' => 'pokemon-journey-together-es-419'],
+                                ],
+                            ],
+                            'sources' => ['name' => 'pokemon-journey-together-es-419', 'language' => 'pokemon-journey-together-es-419-print', 'status' => 'pokemon-journey-together-es-419', 'official_code' => 'pokemon-journey-together-es-419-print'],
+                        ],
+                    ],
+                ],
+                [
                     'attributes' => [
                         'key' => 'obsidian-flames',
                         'name' => 'Écarlate et Violet – Flammes Obsidiennes',
@@ -190,6 +244,40 @@ return [
                                 ],
                             ],
                             'sources' => ['name' => 'pokemon-obsidian-flames-en', 'language' => 'pokemon-obsidian-flames-en', 'status' => 'pokemon-obsidian-flames-en'],
+                        ],
+                        [
+                            'attributes' => ['name' => 'Karmesin & Purpur – Obsidianflammen', 'status' => 'released', 'is_visible' => true, 'official_code' => 'OBF'],
+                            'language' => 'de',
+                            'asset' => null,
+                            'releases' => [],
+                            'sources' => ['name' => 'pokemon-obsidian-flames-de-product', 'language' => 'pokemon-obsidian-flames-de-print', 'status' => 'pokemon-obsidian-flames-de-product', 'official_code' => 'pokemon-obsidian-flames-de-print'],
+                        ],
+                        [
+                            'attributes' => ['name' => 'Escarlata y Púrpura—Llamas Obsidianas', 'status' => 'released', 'is_visible' => true, 'official_code' => 'OBF'],
+                            'language' => 'es',
+                            'asset' => null,
+                            'releases' => [],
+                            'sources' => ['name' => 'pokemon-obsidian-flames-es-product', 'language' => 'pokemon-obsidian-flames-es-print', 'status' => 'pokemon-obsidian-flames-es-product', 'official_code' => 'pokemon-obsidian-flames-es-print'],
+                        ],
+                        [
+                            'attributes' => ['name' => 'Scarlatto e Violetto - Ossidiana Infuocata', 'status' => 'released', 'is_visible' => true, 'official_code' => 'OBF'],
+                            'language' => 'it',
+                            'asset' => null,
+                            'releases' => [],
+                            'sources' => ['name' => 'pokemon-obsidian-flames-it-product', 'language' => 'pokemon-obsidian-flames-it-print', 'status' => 'pokemon-obsidian-flames-it-product', 'official_code' => 'pokemon-obsidian-flames-it-print'],
+                        ],
+                        [
+                            'attributes' => ['name' => 'Escarlate e Violeta — Obsidiana em Chamas', 'status' => 'released', 'is_visible' => true, 'official_code' => 'OBF'],
+                            'language' => 'pt',
+                            'asset' => null,
+                            'releases' => [
+                                [
+                                    'attributes' => ['channel' => 'general', 'released_on' => '2023-08-11', 'status' => 'released'],
+                                    'market' => 'brazil',
+                                    'sources' => ['market' => 'pokemon-obsidian-flames-pt-product', 'channel' => 'pokemon-obsidian-flames-pt-product', 'released_on' => 'pokemon-obsidian-flames-pt-product', 'status' => 'pokemon-obsidian-flames-pt-product'],
+                                ],
+                            ],
+                            'sources' => ['name' => 'pokemon-obsidian-flames-pt-product', 'language' => 'pokemon-obsidian-flames-pt-print', 'status' => 'pokemon-obsidian-flames-pt-product', 'official_code' => 'pokemon-obsidian-flames-pt-print'],
                         ],
                     ],
                     'sources' => ['name' => 'pokemon-obsidian-flames-fr', 'series' => 'pokemon-na-boosters', 'display_name.fr' => 'pokemon-obsidian-flames-fr', 'display_name.en' => 'pokemon-obsidian-flames-en'],

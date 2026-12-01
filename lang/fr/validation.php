@@ -164,6 +164,7 @@ return [
             'chakra' => 'Chakra',
             'affiliations' => 'Affiliations',
             'factions' => 'Factions',
+            'sell_tag' => 'Tag de vente',
             'ram' => 'RAM',
             'attack' => 'Attaque',
             'combat_stats' => 'Statistiques de combat',

@@ -609,5 +609,85 @@ return [
                 ],
             ],
         ],
+        [
+            'attributes' => [
+                'key' => 'korean',
+                'name' => 'Coréen',
+                'sort_order' => 2,
+                'is_visible' => true,
+                'display_name' => ['fr' => 'Coréen', 'en' => 'Korean'],
+            ],
+            'default_language' => 'ko',
+            'series' => [],
+            'expansions' => [
+                [
+                    'attributes' => [
+                        'key' => 'romance-dawn',
+                        'name' => 'ROMANCE DAWN',
+                        'type' => 'main',
+                        'sort_order' => 0,
+                        'is_visible' => true,
+                        'display_name' => ['en' => 'ROMANCE DAWN'],
+                    ],
+                    'series' => null,
+                    'editions' => [
+                        [
+                            'attributes' => ['name' => 'ROMANCE DAWN', 'status' => 'released', 'is_visible' => true, 'official_code' => 'OPK-01'],
+                            'language' => 'ko',
+                            'asset' => null,
+                            'releases' => [
+                                [
+                                    'attributes' => ['channel' => 'general', 'released_on' => '2024-04-25', 'status' => 'released'],
+                                    'market' => 'south-korea',
+                                    'sources' => ['market' => 'one-piece-opk01-ko-product', 'channel' => 'one-piece-opk01-ko-product', 'released_on' => 'one-piece-opk01-ko-product', 'status' => 'one-piece-opk01-ko-product'],
+                                ],
+                            ],
+                            'sources' => ['name' => 'one-piece-opk01-ko-product', 'language' => 'one-piece-opk01-ko-product', 'status' => 'one-piece-opk01-ko-product', 'official_code' => 'one-piece-opk01-ko-product'],
+                        ],
+                    ],
+                    'sources' => ['name' => 'one-piece-opk01-ko-product', 'display_name.en' => 'one-piece-opk01-ko-product'],
+                ],
+            ],
+        ],
+        [
+            'attributes' => [
+                'key' => 'chinese',
+                'name' => 'Chinois simplifié',
+                'sort_order' => 3,
+                'is_visible' => true,
+                'display_name' => ['fr' => 'Chinois simplifié', 'en' => 'Simplified Chinese'],
+            ],
+            'default_language' => 'zh-Hans',
+            'series' => [],
+            'expansions' => [
+                [
+                    'attributes' => [
+                        'key' => 'romance-dawn',
+                        'name' => '冒险的黎明',
+                        'type' => 'main',
+                        'sort_order' => 0,
+                        'is_visible' => true,
+                        'display_name' => ['en' => 'ROMANCE DAWN', 'zh-Hans' => '冒险的黎明'],
+                    ],
+                    'series' => null,
+                    'editions' => [
+                        [
+                            'attributes' => ['name' => '冒险的黎明', 'status' => 'released', 'is_visible' => true, 'official_code' => 'OPC-01'],
+                            'language' => 'zh-Hans',
+                            'asset' => null,
+                            'releases' => [
+                                [
+                                    'attributes' => ['channel' => 'general', 'released_on' => null, 'reference_announced_period' => '2022-11', 'status' => 'released'],
+                                    'market' => 'mainland-china',
+                                    'sources' => ['market' => 'one-piece-opc01-zh-hans-product', 'channel' => 'one-piece-opc01-zh-hans-product', 'released_on' => 'one-piece-opc01-zh-hans-product', 'status' => 'one-piece-opc01-zh-hans-product'],
+                                ],
+                            ],
+                            'sources' => ['name' => 'one-piece-opc01-zh-hans-product', 'language' => 'one-piece-opc01-zh-hans-product', 'status' => 'one-piece-opc01-zh-hans-product', 'official_code' => 'one-piece-opc01-zh-hans-product'],
+                        ],
+                    ],
+                    'sources' => ['name' => 'one-piece-opc01-zh-hans-product', 'display_name.en' => 'one-piece-opk01-ko-product', 'display_name.zh-Hans' => 'one-piece-opc01-zh-hans-product'],
+                ],
+            ],
+        ],
     ],
 ];

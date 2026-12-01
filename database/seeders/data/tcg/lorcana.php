@@ -220,6 +220,24 @@ return [
                             'releases' => [],
                             'sources' => ['name' => 'lorcana-into-the-inklands-de', 'language' => 'lorcana-into-the-inklands-de', 'status' => 'lorcana-into-the-inklands-de'],
                         ],
+                        [
+                            'attributes' => ['name' => 'Nelle Terre d’Inchiostro', 'status' => 'released', 'is_visible' => true],
+                            'language' => 'it',
+                            'asset' => null,
+                            'releases' => [
+                                [
+                                    'attributes' => ['channel' => 'specialist', 'released_on' => '2024-02-23', 'status' => 'released'],
+                                    'market' => 'italy',
+                                    'sources' => ['market' => 'lorcana-into-the-inklands-it', 'channel' => 'lorcana-into-the-inklands-it', 'released_on' => 'lorcana-into-the-inklands-it', 'status' => 'lorcana-into-the-inklands-it'],
+                                ],
+                                [
+                                    'attributes' => ['channel' => 'general', 'released_on' => '2024-03-08', 'status' => 'released'],
+                                    'market' => 'italy',
+                                    'sources' => ['market' => 'lorcana-into-the-inklands-it', 'channel' => 'lorcana-into-the-inklands-it', 'released_on' => 'lorcana-into-the-inklands-it', 'status' => 'lorcana-into-the-inklands-it'],
+                                ],
+                            ],
+                            'sources' => ['name' => 'lorcana-into-the-inklands-it', 'language' => 'lorcana-into-the-inklands-it', 'status' => 'lorcana-into-the-inklands-it'],
+                        ],
                     ],
                     'sources' => ['name' => 'lorcana-into-the-inklands-fr', 'display_name.fr' => 'lorcana-into-the-inklands-fr', 'display_name.en' => 'lorcana-into-the-inklands-en'],
                 ],

@@ -423,6 +423,46 @@ limites des observations sont décrites dans le
 Voir aussi les
 [vérifications du catalogue de cartes](docs/superpowers/card-catalogue-verification.md).
 
+## Cartes et impressions réelles
+
+Le lot réel contient 600 impressions physiques, soit 50 par jeu. Les variantes
+d’illustration, de finition et de langue comptent parmi les 50. Une carte
+recto-verso compte pour une impression. Les 23 exemples de démonstration
+peuvent coexister avec ce lot et sont comptés séparément.
+
+Sur une installation neuve, lancer `make init` puis `make seed` pour charger
+les jeux et éditions de référence. Sur une installation existante, démarrer les
+services avec `make up` et appliquer les migrations avec `make migrate`. Si le
+chargement signale des éditions manquantes, ajouter les parents indiqués à
+partir du catalogue de référence. Réserver `make seed` aux installations
+neuves ou à une remise en cohérence voulue du référentiel, car cette commande
+peut écraser des dates, traductions ou visibilités retouchées.
+
+```sh
+make prepare-cards-real
+make seed-cards-real
+```
+
+`make prepare-cards-real` télécharge les fichiers manquants et vérifie leur
+empreinte SHA‑256, leur taille, leur format et leurs dimensions. Les fichiers
+restent dans `storage/app/private/cards-real/`. Conserver ce cache pour
+recharger le lot hors ligne, par exemple dans une autre installation locale.
+Une fois le cache préparé, `make seed-cards-real` lit les images locales et
+range les visuels des impressions dans le stockage d’images configuré.
+Les commandes sont réservées à l’environnement local et à la base de tests
+dédiée.
+
+Le rapport du chargement donne par jeu et par langue les impressions résolues,
+créées, réutilisées et dont une retouche a été préservée. La dernière colonne
+compte des impressions parmi celles réutilisées. Chaque nouveau passage
+préserve les fiches masquées et les médias remplacés depuis Filament, et recrée
+les éléments gérés supprimés physiquement.
+
+Les [manifestes et leur guide](database/seeders/data/cards-real/README.md)
+détaillent la couverture, les langues attestées sans tirage vérifié et la
+provenance des textes et visuels. Voir les
+[vérifications du lot réel](docs/superpowers/real-card-seeder-verification.md).
+
 ## Dashboard et composants partagés
 
 `/dashboard` propose **Mon espace** aux comptes connectés et vérifiés : accueil
@@ -473,6 +513,8 @@ Voir aussi [les vérifications de l’harmonisation](docs/superpowers/design-har
 | `make migrate`               | Exécuter les migrations                          |
 | `make seed`                  | Charger ou rétablir le catalogue de référence    |
 | `make seed-cards-demo`       | Ajouter les cartes de démonstration en local     |
+| `make prepare-cards-real`    | Préparer le cache local des images du lot réel   |
+| `make seed-cards-real`       | Charger le lot réel depuis le cache vérifié      |
 | `make test`                  | Suite de tests sur PostgreSQL dédié              |
 | `make check`                 | PHP/Pint, PHPStan, tests, frontend et TypeScript |
 | `make format`                | Formater le code PHP et frontend                 |

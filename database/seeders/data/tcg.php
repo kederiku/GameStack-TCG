@@ -151,6 +151,15 @@ return [
         'indonesia' => [
             'attributes' => ['key' => 'indonesia', 'name' => 'Indonésie', 'display_name' => ['fr' => 'Indonésie', 'en' => 'Indonesia']],
         ],
+        'brazil' => [
+            'attributes' => ['key' => 'brazil', 'name' => 'Brésil', 'display_name' => ['fr' => 'Brésil', 'en' => 'Brazil']],
+        ],
+        'italy' => [
+            'attributes' => ['key' => 'italy', 'name' => 'Italie', 'display_name' => ['fr' => 'Italie', 'en' => 'Italy']],
+        ],
+        'latin-america' => [
+            'attributes' => ['key' => 'latin-america', 'name' => 'Amérique latine', 'display_name' => ['fr' => 'Amérique latine', 'en' => 'Latin America']],
+        ],
     ],
     'games' => [
         'tcg/pokemon.php',

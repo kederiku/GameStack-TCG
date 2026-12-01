@@ -413,6 +413,33 @@ return [
                     ],
                     'sources' => ['name' => 'fab-hvy-product', 'display_name.en' => 'fab-hvy-product', 'display_name.fr' => 'fab-hvy-fr-product'],
                 ],
+                [
+                    'attributes' => [
+                        'key' => 'part-the-mistveil',
+                        'name' => 'Part the Mistveil',
+                        'type' => 'main',
+                        'sort_order' => 10,
+                        'is_visible' => true,
+                        'display_name' => ['en' => 'Part the Mistveil', 'ja' => '霧隠の秘境'],
+                    ],
+                    'series' => null,
+                    'editions' => [
+                        [
+                            'attributes' => ['name' => '霧隠の秘境', 'status' => 'released', 'is_visible' => true, 'official_code' => 'MST'],
+                            'language' => 'ja',
+                            'asset' => null,
+                            'releases' => [
+                                [
+                                    'attributes' => ['channel' => 'general', 'released_on' => '2024-05-31', 'status' => 'released'],
+                                    'market' => 'japan',
+                                    'sources' => ['market' => 'fab-mst-ja-product', 'channel' => 'fab-mst-ja-product', 'released_on' => 'fab-mst-ja-product', 'status' => 'fab-mst-ja-product'],
+                                ],
+                            ],
+                            'sources' => ['name' => 'fab-mst-ja-product', 'language' => 'fab-mst-ja-print', 'status' => 'fab-mst-ja-product', 'official_code' => 'fab-mst-ja-print'],
+                        ],
+                    ],
+                    'sources' => ['name' => 'fab-mst-ja-product', 'display_name.en' => 'fab-mst-ja-product', 'display_name.ja' => 'fab-mst-ja-product'],
+                ],
             ],
         ],
     ],
