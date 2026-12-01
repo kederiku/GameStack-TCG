@@ -115,15 +115,9 @@ export default function CardShow({
             )}
             <article
                 aria-labelledby="card-title"
-                className="grid items-start gap-7 pt-5 pb-10 font-sans [overflow-wrap:anywhere] md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] md:grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]"
+                className="grid items-start gap-6 pt-5 pb-10 font-sans [overflow-wrap:anywhere] md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-7 md:gap-y-5 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]"
             >
                 <header className="min-w-0 space-y-3 md:col-start-2 md:row-start-1">
-                    <p
-                        className="text-xs text-muted-foreground"
-                        lang={currentGame.nameLanguage ?? undefined}
-                    >
-                        {currentGame.name}
-                    </p>
                     <div>
                         <h1
                             id="card-title"
@@ -231,16 +225,16 @@ export default function CardShow({
                     />
                 </div>
                 <div className="min-w-0 space-y-6 md:col-start-2 md:row-start-2">
-                    <CardVariants
-                        variants={card.variants}
-                        mechanicalFamily={card.mechanicalFamily}
-                    />
                     {placement && (
                         <CardRules
                             reference={placement.reference}
                             printedSnapshot={placement.printedSnapshot}
                         />
                     )}
+                    <CardVariants
+                        variants={card.variants}
+                        mechanicalFamily={card.mechanicalFamily}
+                    />
                     {card.assemblies.length > 0 && (
                         <section className="space-y-3">
                             <h2 className="font-display text-2xl font-bold">

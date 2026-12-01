@@ -50,14 +50,14 @@ export function CardImages({ images }: { images: PublicCardImage[] }) {
                                   })
                                 : zoomLabel
                         }
-                        className="flex h-auto w-full flex-col gap-3 rounded-2xl bg-card p-4 whitespace-normal hover:bg-card sm:p-5"
+                        className="group flex h-auto w-full cursor-zoom-in flex-col gap-3 rounded-2xl bg-card p-4 whitespace-normal hover:border-primary/60 hover:bg-card sm:p-5"
                     >
                         <img
                             src={image.url}
                             alt={image.alt}
                             className="max-h-[28rem] w-full object-contain"
                         />
-                        <span className="flex items-center gap-2 text-xs text-brand-highlight">
+                        <span className="flex items-center gap-2 text-xs text-brand-highlight underline-offset-4 group-hover:underline group-focus-visible:underline">
                             <ZoomIn className="size-4" aria-hidden="true" />
                             {zoomLabel}
                         </span>

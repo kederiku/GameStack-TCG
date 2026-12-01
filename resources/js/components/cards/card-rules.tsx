@@ -129,7 +129,7 @@ function CardTranscription({ snapshot }: { snapshot: PrintedSnapshot }) {
                             <dt className="text-xs text-muted-foreground">
                                 {label('fields', key)}
                             </dt>
-                            <dd className="mt-1 text-sm whitespace-pre-wrap">
+                            <dd className="mt-1 max-w-prose text-sm whitespace-pre-wrap tabular-nums">
                                 <ObservedValue
                                     observation={observation}
                                     render={(value) => (
@@ -186,7 +186,7 @@ function CardTranscription({ snapshot }: { snapshot: PrintedSnapshot }) {
                                                     <dt className="text-xs text-muted-foreground">
                                                         {field}
                                                     </dt>
-                                                    <dd className="mt-1 whitespace-pre-wrap">
+                                                    <dd className="mt-1 max-w-prose leading-6 whitespace-pre-wrap tabular-nums">
                                                         <ObservedValue<PrintedFieldValue>
                                                             observation={
                                                                 observation
@@ -233,7 +233,7 @@ export function CardRules({
                     <h2 className="mb-2 font-display text-xl font-bold">
                         {t('catalog.public-cards.description')}
                     </h2>
-                    <p className="text-sm leading-7 whitespace-pre-wrap text-muted-foreground">
+                    <p className="max-w-prose text-sm leading-6 whitespace-pre-wrap text-muted-foreground">
                         <CardText text={reference.description} />
                     </p>
                 </section>
@@ -246,12 +246,9 @@ export function CardRules({
                         {t('catalog.public-cards.rules')}
                     </h2>
                     {reference.fields.length > 0 && (
-                        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        <dl className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3">
                             {reference.fields.map((field) => (
-                                <div
-                                    key={field.key}
-                                    className="min-w-0 rounded-lg border border-border bg-background/40 p-3"
-                                >
+                                <div key={field.key} className="min-w-0">
                                     <dt className="text-xs text-muted-foreground">
                                         {field.key === 'lore'
                                             ? label('fields', field.key)
@@ -259,7 +256,7 @@ export function CardRules({
                                     </dt>
                                     <dd
                                         lang={field.language ?? undefined}
-                                        className="mt-1 text-sm font-semibold [overflow-wrap:anywhere]"
+                                        className="mt-1 text-sm font-semibold tabular-nums"
                                     >
                                         {field.cost !== null ? (
                                             <CardCost components={field.cost} />
@@ -304,7 +301,7 @@ export function CardRules({
                                         <CardCost components={ability.cost} />
                                     )}
                                     {ability.text.value !== null && (
-                                        <p className="text-sm leading-6 whitespace-pre-wrap">
+                                        <p className="max-w-prose text-sm leading-6 whitespace-pre-wrap">
                                             <CardText text={ability.text} />
                                         </p>
                                     )}
@@ -330,7 +327,7 @@ export function CardRules({
                     <h2 className="mb-2 font-display text-xl font-bold">
                         {t('catalog.public-cards.flavor')}
                     </h2>
-                    <blockquote className="border-l-2 border-border pl-4 text-sm leading-7 whitespace-pre-wrap text-muted-foreground italic">
+                    <blockquote className="max-w-prose border-l-2 border-border pl-4 text-sm leading-6 whitespace-pre-wrap text-muted-foreground italic">
                         <CardText text={reference.flavorText} />
                     </blockquote>
                 </section>

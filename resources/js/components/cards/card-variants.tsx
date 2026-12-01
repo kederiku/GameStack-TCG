@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { ArrowRight } from 'lucide-react';
 import {
     CardTextFallback,
     CardTraitBadges,
@@ -12,14 +13,20 @@ function PrintingLink({ printing }: { printing: CardSummary }) {
     return (
         <Link
             href={printing.url}
-            className="block h-full min-w-0 space-y-2 rounded-xl border border-border bg-card p-4 [overflow-wrap:anywhere] hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+            className="group block h-full min-w-0 space-y-2 rounded-xl border border-border bg-card p-4 [overflow-wrap:anywhere] hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
         >
-            <p className="font-medium">
-                <span lang={printing.title.language ?? undefined}>
-                    {printing.title.value ?? printing.key}
-                </span>
-                <CardTextFallback text={printing.title} />
-            </p>
+            <div className="flex items-start gap-3">
+                <p className="min-w-0 flex-1 font-medium">
+                    <span lang={printing.title.language ?? undefined}>
+                        {printing.title.value ?? printing.key}
+                    </span>
+                    <CardTextFallback text={printing.title} />
+                </p>
+                <ArrowRight
+                    className="mt-1 size-4 shrink-0 text-muted-foreground group-hover:text-brand-highlight group-focus-visible:text-brand-highlight"
+                    aria-hidden="true"
+                />
+            </div>
             {(printing.mainReference || printing.languages.length > 0) && (
                 <p className="text-xs text-muted-foreground">
                     {[
@@ -65,13 +72,13 @@ export function CardVariants({
     return (
         <>
             {byEdition.size > 0 && (
-                <section className="space-y-3">
+                <section className="space-y-4">
                     <h2 className="font-display text-2xl font-bold">
                         {t('catalog.public-cards.variants')}
                     </h2>
                     {Array.from(byEdition, ([url, { edition, printings }]) => (
                         <div key={url} className="space-y-2">
-                            <h3 className="text-sm [overflow-wrap:anywhere] text-muted-foreground">
+                            <h3 className="text-sm font-medium [overflow-wrap:anywhere] text-muted-foreground">
                                 {edition.expansionTitle.value &&
                                     edition.expansionTitle.value !==
                                         edition.name && (
