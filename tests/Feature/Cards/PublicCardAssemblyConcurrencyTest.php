@@ -19,6 +19,81 @@ class PublicCardAssemblyConcurrencyTest extends TestCase
 {
     use BuildsCards, UsesIsolatedSchema;
 
+    public function test_card_responses_keep_one_catalogue_revision_across_commits(): void
+    {
+        $this->createIsolatedSchema();
+        $this->artisan('migrate', ['--seed' => true, '--seeder' => ContentLanguagesSeeder::class])->assertSuccessful();
+        config(['game-images.disk' => 'public']);
+        Storage::fake('public');
+        $game = Game::factory()->create(['slug' => 'pokemon']);
+        $card = $this->cardDefinition(game: $game);
+        $card->update(['is_visible' => true]);
+        $edition = $this->edition($this->expansion($this->catalog($game)));
+        $printing = $this->printing($card, $edition);
+        $entry = $printing->catalogEntries()->sole();
+        $entry->update(['is_visible' => true]);
+        $printing->update(['is_visible' => true]);
+        $distribution = $entry->distributions()->create(['product' => 'Revision 0']);
+        $image = $this->saveCatalog($printing->images()->make(), [
+            'image' => UploadedFile::fake()->image('catalogue.png', 24, 16), 'alt_text' => ['en' => 'Revision 0'],
+        ]);
+        config(['database.connections.catalogue_revision' => config('database.connections.pgsql')]);
+        $editor = DB::connection('catalogue_revision');
+        $this->beforeApplicationDestroyed(fn () => DB::purge('catalogue_revision'));
+        $this->assertSame('gamestackr_testing', $editor->scalar('SELECT current_database()'));
+        $this->assertSame($this->isolatedSchema, $editor->scalar('SELECT current_schema()'));
+        $edit = null;
+        DB::listen(static function (QueryExecuted $query) use (&$edit): void {
+            if ($edit !== null && $query->connectionName === 'pgsql' && str_starts_with($query->sql, 'select * from "card_printings"')) {
+                $write = $edit;
+                $edit = null;
+                $write();
+            }
+        });
+
+        $detail = '/en/pokemon/cards/printings/standard';
+        $list = '/en/pokemon/international/base-set';
+        foreach ([[$detail, null], [$list, null], [$detail, 'REPEATABLE READ'], [$detail, 'READ COMMITTED']] as $revision => [$url, $isolation]) {
+            $edit = fn () => $editor->transaction(function () use ($editor, $image, $distribution, $revision): void {
+                $label = 'Revision '.($revision + 1);
+                $editor->table('card_images')->where('id', $image->id)->update(['alt_text' => json_encode(['en' => $label])]);
+                $editor->table('card_distributions')->where('id', $distribution->id)->update(['product' => $label]);
+            });
+            if ($isolation !== null) {
+                DB::beginTransaction();
+                DB::statement('SET TRANSACTION ISOLATION LEVEL '.$isolation);
+            }
+            try {
+                $response = $this->get($url);
+                $this->assertNull($edit, 'The editor committed during the public read.');
+                if ($isolation === 'READ COMMITTED') {
+                    $response->assertServiceUnavailable()->assertDontSee('Revision '.($revision + 1));
+                } elseif ($url === $list) {
+                    $response->assertOk()->assertInertia(fn (Assert $page) => $page->where('expansion.cards.data.0.image.alt', 'Revision '.$revision));
+                } else {
+                    $response->assertOk()->assertInertia(fn (Assert $page) => $page
+                        ->where('card.image.alt', 'Revision '.$revision)
+                        ->where('card.catalogEntries.0.distributions.0.product', 'Revision '.$revision));
+                }
+            } finally {
+                if ($isolation !== null) {
+                    DB::rollBack();
+                }
+            }
+        }
+        DB::transaction(fn () => $this->get($detail)->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('card.image.alt', 'Revision 4')->where('card.catalogEntries.0.distributions.0.product', 'Revision 4')));
+        // A surrounding READ COMMITTED transaction cannot prove the edit was irrelevant.
+        DB::transaction(function () use ($detail, $editor, &$edit): void {
+            $edit = fn () => $editor->scalar('SELECT pg_current_xact_id()');
+            $this->get($detail)->assertServiceUnavailable();
+            $this->assertNull($edit);
+        });
+        $entry->update(['is_visible' => false]);
+        $this->get($detail)->assertNotFound();
+        $this->get($list)->assertOk()->assertInertia(fn (Assert $page) => $page->has('expansion.cards.data', 0));
+    }
+
     public static function editPoints(): array
     {
         return [
@@ -84,8 +159,9 @@ class PublicCardAssemblyConcurrencyTest extends TestCase
         $response = $this->get($url)->assertOk();
         $this->assertTrue($edited);
         $response->assertDontSee('PRIVATE MEMBER NAME')->assertDontSee('PRIVATE MEMBER IMAGE')
-            ->assertInertia(fn (Assert $page) => $page->has('card.assemblies', 0)->where('card.selected.assemblyKey', null)
-                ->where('localizedUrls.fr', '/fr/pokemon/cartes/versions/left-piece'));
+            ->assertInertia(fn (Assert $page) => $page->has('card.assemblies', 1)->where('card.selected.assemblyKey', 'panorama')
+                ->where('card.assemblies.0.members.1.printing.title.value', 'Right-piece')
+                ->where('card.assemblies.0.members.1.printing.image.alt', 'Public image'));
         $this->get($url)->assertOk()->assertDontSee('PRIVATE MEMBER NAME')->assertDontSee('PRIVATE MEMBER IMAGE')
             ->assertInertia(fn (Assert $page) => $page->has('card.assemblies', 0)->where('card.selected.assemblyKey', null)
                 ->where('localizedUrls.fr', '/fr/pokemon/cartes/versions/left-piece'));

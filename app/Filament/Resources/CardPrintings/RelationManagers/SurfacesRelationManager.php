@@ -60,7 +60,7 @@ class SurfacesRelationManager extends PrintingChildrenManager
                 CardPrintingFields::rows('placements')->maxItems(40)->schema([
                     Hidden::make('id'),
                     CardPrintingFields::text('key')->required()->default('main')->disabled(fn (Get $get): bool => filled($get('id')))->dehydrated(),
-                    Select::make('card_part_id')->label(__('printing.part'))->required()->searchable()->options(fn (): array => CardPrintingFields::parts($printing->game_id))
+                    CardPrintingFields::part($printing->game_id)
                         ->disabled(fn (Get $get): bool => filled($get('id')))->dehydrated(),
                     CardPrintingFields::text('fragment_key'),
                     CatalogFields::enum('role', __('printing.role'), CardPrintingFields::labels(CardPrintingPart::ROLES))->default('rules'),

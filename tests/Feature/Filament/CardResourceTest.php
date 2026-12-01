@@ -19,6 +19,7 @@ use Filament\Forms\Components\Repeater;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\DB;
+use Inertia\Testing\AssertableInertia as Assert;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\BuildsCards;
@@ -48,12 +49,24 @@ class CardResourceTest extends TestCase
             // Lore is a numerical Lorcana field. Attacks use the Pokémon profile.
             Livewire::test(CreateCard::class)->fillForm([
                 'game_id' => $game->id, 'name' => 'Carte d’essai', 'reference_language_id' => $language->id,
+                'external_references' => [['kind' => 'publisher', 'identifier' => '00042']],
                 'parts' => [[
                     'key' => 'main', 'role' => 'main', 'characteristics' => ['lore' => '0', 'inkable' => 0],
                     'translation' => ['locale' => 'fr', 'flavor_text' => 'Texte narratif'],
                 ]],
             ])->call('create')->assertHasNoFormErrors();
             $lorcana = Card::query()->sole()->parts()->sole();
+            $this->assertSame([['kind' => 'publisher', 'identifier' => '00042']], $lorcana->card->external_references);
+            $edition = $this->edition($this->expansion($this->catalog($game)));
+            $printing = $this->printing($lorcana->card, $edition);
+            $printing->catalogEntries()->sole()->update(['is_visible' => true]);
+            $printing->update(['is_visible' => true]);
+            $editor = Livewire::test(EditCard::class, ['record' => $lorcana->card_id]);
+            $editor->fillForm(['is_visible' => true, 'external_references' => [['kind' => 'publisher', 'identifier' => '00043', 'url' => 'https://example.test/card']]])->call('save')->assertHasNoFormErrors();
+            $url = '/en/'.$game->slug.'/cards/printings/'.$printing->key;
+            $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page->where('card.surfaces.0.states.0.placements.0.reference.externalReferences.0.identifier', '00043'));
+            $editor->fillForm(['external_references' => []])->call('save')->assertHasNoFormErrors();
+            $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page->has('card.surfaces.0.states.0.placements.0.reference.externalReferences', 0));
             $this->assertSame(0, $lorcana->characteristics['lore']);
             $this->assertFalse($lorcana->characteristics['inkable']);
             $this->assertArrayNotHasKey('strength', $lorcana->characteristics);

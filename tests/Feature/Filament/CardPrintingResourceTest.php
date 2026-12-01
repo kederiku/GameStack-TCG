@@ -2,15 +2,18 @@
 
 namespace Tests\Feature\Filament;
 
+use App\Filament\Resources\CardPrintings\CardPrintingResource;
 use App\Filament\Resources\CardPrintings\Pages\CreateCardPrinting;
 use App\Filament\Resources\CardPrintings\Pages\EditCardPrinting;
 use App\Filament\Resources\CardPrintings\RelationManagers\CatalogEntriesRelationManager;
 use App\Filament\Resources\CardPrintings\RelationManagers\ImagesRelationManager;
+use App\Filament\Resources\CardPrintings\RelationManagers\PrintingRelationsRelationManager;
 use App\Filament\Resources\CardPrintings\RelationManagers\ReferencesRelationManager;
 use App\Filament\Resources\CardPrintings\RelationManagers\SurfacesRelationManager;
 use App\Filament\Resources\CardPrintings\RelationManagers\TraitsRelationManager;
 use App\Filament\Resources\ExpansionEditions\Pages\EditExpansionEdition;
 use App\Filament\Resources\ExpansionEditions\RelationManagers\CardsRelationManager;
+use App\Filament\Support\Cards\CardPrintingFields;
 use App\Models\CardPrinting;
 use App\Models\CardTraitTerm;
 use App\Models\CardVariantGroup;
@@ -18,6 +21,7 @@ use App\Models\User;
 use App\Services\CatalogImages;
 use App\Support\Localization\AdminPanels;
 use Filament\Actions\CreateAction;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
@@ -27,6 +31,7 @@ use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 use Livewire\Exceptions\MaxNestingDepthExceededException;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
@@ -83,6 +88,76 @@ class CardPrintingResourceTest extends TestCase
         $this->actingAs($actor);
         Livewire::test(CardsRelationManager::class, $context)->assertForbidden();
         $this->get(AdminPanels::url('card-printings.edit', ['record' => $printing->id], 'en'))->assertForbidden();
+    }
+
+    public function test_admin_manages_sourced_printing_relations_from_either_endpoint(): void
+    {
+        $card = $this->cardDefinition();
+        $card->update(['is_visible' => true]);
+        $edition = $this->edition($this->expansion($this->catalog($card->game)));
+        $first = $this->printing($card, $edition, 'original');
+        $second = $this->printing($card, $edition, 'corrected');
+        foreach ([$first, $second] as $printing) {
+            $printing->catalogEntries()->sole()->update(['is_visible' => true]);
+            $printing->update(['is_visible' => true]);
+        }
+        $manager = PrintingRelationsRelationManager::class;
+        $this->assertContains($manager, CardPrintingResource::getRelations());
+        $context = ['ownerRecord' => $first, 'pageClass' => EditCardPrinting::class];
+        $sources = [['kind' => 'publisher', 'url' => 'https://example.test/errata', 'organization' => 'Publisher', 'accessed_on' => '2026-12-01']];
+        Livewire::test($manager, $context)->callTableAction(CreateAction::class, data: [
+            'target_printing_id' => $second->id, 'type' => 'correction', 'sources' => $sources, 'notes' => 'First printing',
+        ])->assertHasNoActionErrors();
+        $relation = $first->relations()->sole();
+        $incoming = Livewire::test($manager, [...$context, 'ownerRecord' => $second])->assertCanSeeTableRecords([$relation]);
+        $incoming->callTableAction(EditAction::class, $relation, data: ['notes' => 'Corrected text'])->assertHasNoActionErrors();
+        $url = '/en/'.$card->game->slug.'/cards/printings/'.$first->key;
+        $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('card.printingRelations.0.printing.key', $second->key)->where('card.printingRelations.0.notes', 'Corrected text')
+            ->where('card.printingRelations.0.sources.0.url', $sources[0]['url']));
+        $incoming->callTableAction(DeleteAction::class, $relation)->assertHasNoActionErrors();
+        $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page->has('card.printingRelations', 0));
+        $this->actingAs(User::factory()->create());
+        Livewire::test($manager, $context)->assertForbidden();
+    }
+
+    public function test_printing_and_part_choices_are_scoped_searchable_bounded_and_resolve_selected_ids(): void
+    {
+        $card = $this->cardDefinition();
+        $edition = $this->edition($this->expansion($this->catalog($card->game)));
+        $first = $this->printing($card, $edition, 'standard');
+        $second = $this->printing($card, $edition, 'parallel');
+        $term = $card->game->cardTraitTerms()->create(['dimension' => 'finish', 'key' => 'foil', 'name' => 'Foil']);
+        $second->traits()->create(['term_id' => $term->id]);
+        foreach ([$first, $second] as $printing) {
+            $printing->references()->create(['type' => 'collector-number', 'value' => '007', 'denominator' => '100', 'is_primary' => true]);
+        }
+        $group = $first->variantGroup;
+        foreach (range(1, 50) as $index) {
+            $group->printings()->create(['key' => 'other-'.$index, 'name' => 'Example printing']);
+        }
+        $query = CardPrinting::query()->where('game_id', $card->game_id);
+        $select = CardPrintingFields::printing('printing_id', $query);
+        $labels = $select->getSearchResults('007/100');
+        $this->assertStringContainsString('standard', $labels[$first->id]);
+        $this->assertStringContainsString('parallel', $labels[$second->id]);
+        $this->assertStringContainsString('007/100', $labels[$second->id]);
+        $this->assertStringContainsString('Foil', $labels[$second->id]);
+        $this->assertSame([$second->id => $labels[$second->id]], $select->getSearchResults('foil'));
+        $this->assertSame([$second->id => $labels[$second->id]], $select->getSearchResults('parallel'));
+        $this->assertCount(50, $select->getSearchResults('Example printing'));
+        $otherEdition = $this->edition($this->expansion($edition->expansion->catalog, key: 'other'));
+        $panel = Livewire::test(CardsRelationManager::class, ['ownerRecord' => $otherEdition, 'pageClass' => EditExpansionEdition::class])
+            ->mountTableAction('attach-printing')->set('mountedActions.0.data.printing_id', $second->id);
+        $selected = $panel->instance()->getSchema('mountedActionSchema0')->getComponent('printing_id');
+        $this->assertSame($labels[$second->id], $selected->getOptionLabel());
+        $foreign = $this->cardDefinition();
+        $otherPrinting = $this->printing($foreign, $this->edition($this->expansion($this->catalog($foreign->game))), 'outside-game');
+        $this->assertSame([], $selected->getSearchResults('outside-game'));
+        $panel->set('mountedActions.0.data.printing_id', $otherPrinting->id)->call('callMountedAction')->assertHasActionErrors(['printing_id']);
+        $part = $second->placements()->sole()->part;
+        $parts = CardPrintingFields::part($card->game_id);
+        $this->assertArrayHasKey($part->id, $parts->getSearchResults($card->key));
     }
 
     public function test_inline_vocabulary_and_surface_media_use_the_catalogue_pipeline(): void

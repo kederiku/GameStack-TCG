@@ -13,6 +13,7 @@ use Illuminate\Database\Connection;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Tests\Concerns\BuildsCards;
 use Tests\Concerns\UsesIsolatedSchema;
 use Tests\TestCase;
@@ -32,6 +33,29 @@ class CardLockOrderTest extends TestCase
         $this->beforeApplicationDestroyed(fn () => DB::purge('card_lock_order'));
 
         return $writer;
+    }
+
+    public function test_source_market_assignment_serializes_with_deletion(): void
+    {
+        $this->createIsolatedSchema();
+        $this->artisan('migrate')->assertSuccessful();
+        $card = $this->cardDefinition();
+        $market = $this->market();
+        $this->secondConnection();
+        $source = [['url' => 'https://example.test/market', 'kind' => 'publisher', 'organization' => 'Publisher',
+            'accessed_on' => '2026-12-01', 'scope' => ['market_id' => $market->id]]];
+        DB::transaction(function () use ($card, $market, $source): void {
+            $card->update(['sources' => $source]);
+            try {
+                $market->on('card_lock_order')->findOrFail($market->id)->delete();
+                $this->fail('A pending assignment must hold the source market.');
+            } catch (QueryException $error) {
+                $this->assertSame('55P03', $error->getCode());
+                $this->assertStringContainsString('markets', $error->getSql());
+            }
+        });
+        $this->expectException(ValidationException::class);
+        $market->on('card_lock_order')->findOrFail($market->id)->delete();
     }
 
     public function test_simple_card_locks_the_scalar_translation_locale_before_the_game(): void

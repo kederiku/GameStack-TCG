@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use App\Actions\Catalog\SaveCatalogRecord;
+use App\Support\Cards\CardSourceRules;
 use App\Support\Catalog\CatalogRules;
 use App\Support\Localization\ContentLanguageUsage;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\QueryException;
+use Illuminate\Validation\ValidationException;
 
 /**
  * @property int $id
@@ -75,6 +77,10 @@ abstract class CatalogRecord extends Model
 
                 if ($this instanceof Language) {
                     ContentLanguageUsage::assertDeletable($this);
+                }
+
+                if ($this instanceof Market && CardSourceRules::usesScope($this->getConnection(), 'market_id', $this->id)) {
+                    throw ValidationException::withMessages(['record' => __('validation.catalog.market_in_use')]);
                 }
 
                 return parent::delete();

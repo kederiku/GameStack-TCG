@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\Cards\CardStructuredData;
+use App\Support\Cards\CardVisibility;
 use App\Support\Localization\HasContentTranslations;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -46,7 +47,7 @@ class CardAssembly extends CardRecord
 
     public function isEffectivelyVisible(): bool
     {
-        return $this->is_visible && $this->game()->where('is_visible', true)->exists();
+        return $this->exists && CardVisibility::constrainAssembly($this->newQuery())->whereKey($this->id)->exists();
     }
 
     /** @return BelongsTo<Card, $this> */

@@ -8,6 +8,7 @@ use App\Filament\Resources\CardPrintings\Pages\EditCardPrinting;
 use App\Filament\Resources\CardPrintings\Pages\ListCardPrintings;
 use App\Filament\Resources\CardPrintings\RelationManagers\CatalogEntriesRelationManager;
 use App\Filament\Resources\CardPrintings\RelationManagers\ImagesRelationManager;
+use App\Filament\Resources\CardPrintings\RelationManagers\PrintingRelationsRelationManager;
 use App\Filament\Resources\CardPrintings\RelationManagers\ReferencesRelationManager;
 use App\Filament\Resources\CardPrintings\RelationManagers\SurfacesRelationManager;
 use App\Filament\Resources\CardPrintings\RelationManagers\TraitsRelationManager;
@@ -51,7 +52,7 @@ class CardPrintingResource extends Resource
     /** @return list<class-string<RelationManager>> */
     public static function getRelations(): array
     {
-        return [SurfacesRelationManager::class, ReferencesRelationManager::class, TraitsRelationManager::class, ImagesRelationManager::class, CatalogEntriesRelationManager::class];
+        return [SurfacesRelationManager::class, ReferencesRelationManager::class, TraitsRelationManager::class, ImagesRelationManager::class, CatalogEntriesRelationManager::class, PrintingRelationsRelationManager::class];
     }
 
     /** @return array<string, PageRegistration> */

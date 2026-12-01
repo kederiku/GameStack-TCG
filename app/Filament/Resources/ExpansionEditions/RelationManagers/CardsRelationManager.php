@@ -12,7 +12,6 @@ use App\Models\CardCatalogEntry;
 use App\Models\CardPrinting;
 use App\Models\ExpansionEdition;
 use Filament\Actions\Action;
-use Filament\Forms\Components\Select;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -37,9 +36,8 @@ class CardsRelationManager extends CatalogRelationManager
         ])->headerActions([
             SimpleCardAction::make($edition),
             Action::make('attach-printing')->label(__('printing.attach'))->schema([
-                Select::make('printing_id')->label(__('printing.printing'))->required()->searchable()
-                    ->options(fn (): array => CardPrintingFields::names(CardPrinting::query()->where('game_id', $edition->game_id)
-                        ->whereDoesntHave('catalogEntries', fn ($q) => $q->where('edition_id', $edition->id)))),
+                CardPrintingFields::printing('printing_id', CardPrinting::query()->where('game_id', $edition->game_id)
+                    ->whereDoesntHave('catalogEntries', fn ($q) => $q->where('edition_id', $edition->id))),
             ])->action(function (Action $action, array $data) use ($edition): void {
                 Gate::authorize('update', $edition);
                 CatalogActions::save($edition->cardCatalogEntries()->make(), ['printing_id' => $data['printing_id'], 'is_visible' => true], $this->actionStatePath($action));

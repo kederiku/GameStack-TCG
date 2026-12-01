@@ -478,12 +478,16 @@ final class PublicCardPresentation
                 continue;
             }
             $scope = $source['scope'] ?? null;
+            // Older data may contain an unknown market. Do not publish that evidence worldwide.
+            if (isset($scope['market_id']) && ! isset($scopes['markets'][$scope['market_id']])) {
+                continue;
+            }
             $value = [
                 'url' => $url, 'organization' => $source['organization'], 'kind' => $source['kind'], 'accessedOn' => $source['accessed_on'],
                 'scope' => $scope === null ? null : [
                     'field' => $scope['field'] ?? null,
                     'language' => isset($scope['language_id']) ? ($scopes['languages'][$scope['language_id']] ?? null) : null,
-                    'market' => isset($scope['market_id']) ? ($scopes['markets'][$scope['market_id']] ?? null) : null,
+                    'market' => isset($scope['market_id']) ? $scopes['markets'][$scope['market_id']] : null,
                     'period' => $scope['period'] ?? null,
                 ],
             ];

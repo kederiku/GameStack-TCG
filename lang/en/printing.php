@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'reference_kind' => 'Identifier system (key)',
+    'reference_identifier' => 'External identifier',
+    'source_printing' => 'Source printing',
+    'target_printing' => 'Target printing',
     'images' => 'Images',
     'no_images' => 'No images',
     'no_images_help' => 'Add an image to get started.',

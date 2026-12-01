@@ -8,6 +8,7 @@ use App\Http\Controllers\PublicCardController;
 use App\Http\Controllers\PublicGameController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
+use App\Http\Middleware\ReadPublicCardSnapshot;
 use App\Support\GameSlug;
 use Illuminate\Auth\Middleware\RequirePassword;
 
@@ -29,10 +30,10 @@ final class RouteDefinitions
             self::definition('appearance.edit', 'account.appearance', ['GET'], [ProfileController::class, 'appearance'], ['auth', 'verified']),
             self::definition('locale.update', 'locale', ['POST'], LocalePreferenceController::class),
             ...array_values(AuthRouteDefinitions::all()),
-            self::definition('games.cards.show', 'games.card', ['GET'], [PublicCardController::class, 'show'], [], [
+            self::definition('games.cards.show', 'games.card', ['GET'], [PublicCardController::class, 'show'], [ReadPublicCardSnapshot::class], [
                 'game' => GameSlug::routePattern(), 'printingKey' => GameSlug::routePattern(),
             ]),
-            self::definition('games.expansions.show', 'games.expansion', ['GET'], [PublicGameController::class, 'expansion'], [], [
+            self::definition('games.expansions.show', 'games.expansion', ['GET'], [PublicGameController::class, 'expansion'], [ReadPublicCardSnapshot::class], [
                 'game' => GameSlug::routePattern(), 'catalogKey' => GameSlug::routePattern(), 'expansionKey' => GameSlug::routePattern(),
             ]),
             self::definition('games.show', 'games.show', ['GET'], [PublicGameController::class, 'show'], [], ['game' => GameSlug::routePattern()]),

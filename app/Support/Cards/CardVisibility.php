@@ -21,8 +21,10 @@ final class CardVisibility
     }
 
     /**
-     * @param  Builder<CardPrinting>  $query
-     * @return Builder<CardPrinting>
+     * @template T of CardPrinting
+     *
+     * @param  Builder<T>  $query
+     * @return Builder<T>
      */
     public static function constrainPrinting(Builder $query, ?int $editionId = null): Builder
     {
@@ -47,7 +49,18 @@ final class CardVisibility
     /** @return Builder<CardAssembly> */
     public static function assemblies(Game $game): Builder
     {
-        return CardAssembly::query()->where('game_id', $game->id)->where('card_assemblies.is_visible', true)
+        return self::constrainAssembly(CardAssembly::query())->where('game_id', $game->id);
+    }
+
+    /**
+     * @template T of CardAssembly
+     *
+     * @param  Builder<T>  $query
+     * @return Builder<T>
+     */
+    public static function constrainAssembly(Builder $query): Builder
+    {
+        return $query->where('card_assemblies.is_visible', true)
             ->whereHas('game', self::constrainGame(...))
             ->where(fn (Builder $assembly) => $assembly->whereNull('result_card_id')
                 ->orWhereHas('resultCard', fn (Builder $card) => $card->where('cards.is_visible', true)))

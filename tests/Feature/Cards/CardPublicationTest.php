@@ -180,6 +180,19 @@ class CardPublicationTest extends TestCase
         $this->invalid('sources.0.scope.language_id', fn () => $printing->update(['sources' => $sources]));
     }
 
+    public function test_a_source_market_must_exist_and_remains_until_its_last_use_is_removed(): void
+    {
+        $printing = $this->fixture();
+        $market = $this->market();
+        $sources = $this->source();
+        $sources[0]['scope'] = ['market_id' => $market->id];
+        $printing->update(['sources' => $sources]);
+        $this->invalid('record', fn () => $market->delete());
+        $printing->update(['sources' => []]);
+        $market->delete();
+        $this->invalid('sources.0.scope.market_id', fn () => $printing->update(['sources' => $sources]));
+    }
+
     public function test_exceptional_claims_require_sources(): void
     {
         $printing = $this->fixture();

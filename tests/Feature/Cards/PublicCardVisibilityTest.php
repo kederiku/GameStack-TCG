@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Cards;
 
+use App\Actions\Cards\CopyPrintedSnapshot;
 use App\Models\CardPrinting;
 use App\Models\Game;
 use App\Support\Cards\PublicCards;
@@ -41,6 +42,20 @@ class PublicCardVisibilityTest extends TestCase
         return [['url' => 'https://example.test/'.$path, 'organization' => 'Archive', 'kind' => 'observation', 'accessed_on' => '2026-11-30']];
     }
 
+    public function test_equal_ability_orders_match_the_copied_transcription(): void
+    {
+        $printing = $this->publicFixture();
+        $placement = $printing->placements()->sole();
+        foreach (['z', 'a'] as $key) {
+            $placement->part->abilities()->create(['key' => $key, 'name' => $key, 'kind' => 'ability', 'sort_order' => 0]);
+        }
+        $copy = app(CopyPrintedSnapshot::class)->handle($placement, $placement->lock_version);
+        $this->assertSame(['z', 'a'], collect($copy->printed_snapshot['blocks']['value'])->pluck('title.value.0.text')->all());
+        $this->get('/en/pokemon/cards/printings/standard')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('card.surfaces.0.states.0.placements.0.reference.abilities.0.key', 'z')
+            ->where('card.surfaces.0.states.0.placements.0.reference.abilities.1.key', 'a'));
+    }
+
     public function test_hidden_entry_metadata_never_leaks_through_visible_printing(): void
     {
         $printing = $this->publicFixture();
@@ -68,6 +83,15 @@ class PublicCardVisibilityTest extends TestCase
         $this->assertSame(0, app(PublicCards::class)->forEdition($hiddenEdition, [])->total());
     }
 
+    public function test_a_legacy_source_with_an_unknown_market_is_withheld(): void
+    {
+        $printing = $this->publicFixture();
+        $sources = $this->source('former-market');
+        $sources[0]['scope'] = ['market_id' => 99999];
+        $printing->newQuery()->whereKey($printing->id)->update(['sources' => json_encode($sources)]);
+        $this->get('/en/pokemon/cards/printings/standard')->assertOk()->assertDontSee('former-market');
+    }
+
     public function test_each_hidden_ancestor_removes_the_printing_when_it_has_no_other_public_path(): void
     {
         $printing = $this->publicFixture();
@@ -77,6 +101,7 @@ class PublicCardVisibilityTest extends TestCase
         $url = '/fr/pokemon/cartes/versions/standard';
         foreach ([$printing->game, $expansion->catalog, $expansion->series, $expansion, $edition, $entry, $printing, $printing->placements()->sole()->part->card] as $ancestor) {
             $ancestor->update(['is_visible' => false]);
+            $this->assertFalse($printing->fresh()->isEffectivelyVisible());
             $this->get($url)->assertNotFound();
             $this->assertSame(0, app(PublicCards::class)->forEdition($edition, [])->total());
             $ancestor->update(['is_visible' => true]);
@@ -248,6 +273,7 @@ class PublicCardVisibilityTest extends TestCase
 
         foreach ([$assembly, $bottom->catalogEntries()->sole()] as $ancestor) {
             $ancestor->update(['is_visible' => false]);
+            $this->assertFalse($assembly->fresh()->isEffectivelyVisible());
             $this->get($url)->assertOk()->assertDontSee('ASSEMBLY-MEDIA')->assertDontSee('Assembled legend')
                 ->assertDontSee('Assembly second rules')->assertDontSee('assembly-source')->assertDontSee('assembly-bottom')
                 ->assertInertia(fn (Assert $page) => $page->where('card.selected.assemblyKey', null)->has('card.assemblies', 0)

@@ -2,7 +2,7 @@
 
 Branche `codex/card-catalogue-and-variants`, intégration du 1er décembre 2026.
 La base Git vérifiée est `c9fab5a6b2a67ff73dee39deb5c9336700037eb5`.
-La PR reste ouverte pour les essais utilisateur. Sa description porte le SHA
+La livraison prévoit une PR ouverte pour les essais utilisateur, avec le SHA
 relu, la conclusion de la revue indépendante et le lien vers la CI sur ce SHA.
 
 Le [plan](plans/2026-11-30-card-catalogue-and-variants.md) et la
@@ -44,19 +44,58 @@ consigne les résultats de la CI distante et l’état de la revue indépendante
 
 | Commande            | Résultat local                                                                                                                         |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `make check`        | Code 0. Localisation, Pint, PHPStan, 592 tests PHP et 70 281 assertions en 294,24 s, 30 tests frontend, formatage, lint et TypeScript. |
-| `make assets`       | Build réussi en 4,90 s.                                                                                                                |
+| `make check`        | Code 0. Localisation, Pint, PHPStan, 599 tests PHP et 70 494 assertions en 284,56 s, 30 tests frontend, formatage, lint et TypeScript. |
+| `make assets`       | Build réussi en 4,15 s.                                                                                                                |
 | `make up`           | Tous les services sont sains. Les volumes existants sont conservés.                                                                    |
 | `make test-storage` | Garage réel après `make up`, 3 tests et 51 assertions réussis.                                                                         |
 
 Un essai précédent a atteint le délai Composer de 300 s pendant la suite PHP.
-La relance a terminé avec ce même délai.
+La vague finale a terminé avec ce même délai.
 
 Les scénarios ajoutés à l’intégration vérifient l’annulation du graphe simple
 quand le numéro imprimé échoue après création, une clé libre dans les trois
 espaces du même jeu, les libellés de positions et les états vides FR/EN, le
 rendu visible des langues de repli et la préservation d’une saisie plus récente
 qu’une réponse de filtre.
+
+## Corrections de la revue finale
+
+La fiche et la liste d’édition utilisent chacune une transaction PostgreSQL
+en lecture seule au niveau `REPEATABLE READ`. Les sélections, leurs chargements
+par lots et la réponse Inertia voient le catalogue au même instant. Une édition
+validée en cours de lecture apparaît à la requête suivante. Une fiche ouverte
+juste avant un masquage peut donc encore présenter la révision publique précédente.
+Le stockage conserve le fonctionnement des URL Garage déjà connues.
+
+Si un appelant ouvre lui-même une transaction, PostgreSQL peut déjà avoir
+fixé son isolation. Le middleware compare alors les snapshots au début et à
+la fin de la lecture. Il rend une réponse 503 si leur ensemble de transactions
+visibles change. Une écriture sans rapport avec le catalogue peut provoquer ce
+refus conservateur dans une transaction englobante en `READ COMMITTED`. Les
+deux routes HTTP ordinaires ouvrent leur propre transaction.
+
+Les tests Filament exercent les liens sourcés entre impressions depuis leurs
+deux extrémités, les identifiants externes et leur rendu public. Les choix
+d’impression affichent leur clé, leur numéro et leurs traits. La recherche
+d’impressions et de parties retourne au plus 50 résultats par terme et résout
+aussi l’option sélectionnée. Les tests de visibilité vérifient les parents
+masqués. À ordre égal, les capacités suivent leur ordre d’insertion dans les
+règles et la transcription copiée.
+
+Une portée de source référence un marché existant. L’écriture conserve un
+verrou partagé sur sa ligne jusqu’au commit. Une tentative de suppression
+doit attendre puis vérifier chaque table porteuse de sources. Les anciennes
+preuves dont la portée de marché est introuvable sont écartées à la lecture
+publique. Les exemples d’Urza ajoutent, après le bloc statique, les cinq
+capacités de loyauté dans l’ordre du texte éditeur. Un nouveau passage du seed
+recrée un bloc réservé absent et préserve le texte modifié d’un bloc existant.
+[Notes de publication de Wizards of the Coast](https://magic.wizards.com/en/news/feature/the-brothers-war-release-notes)
+
+Les exemples contiennent des résumés et des transcriptions partielles. Les
+essais locaux ne mesurent pas la capacité en production. La collection
+personnelle, les prix, le moteur de règles et l’ajout de jeux relèvent de
+travaux ultérieurs. Les observations navigateur ci-dessous précisent la
+couverture des thèmes et des données de démonstration.
 
 ## Navigation vérifiée
 

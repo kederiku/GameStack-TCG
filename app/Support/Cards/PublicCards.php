@@ -135,7 +135,7 @@ final class PublicCards
             'references.placement.state',
             'sides.states.placements' => fn ($query) => $query->orderBy('sort_order')->orderBy('key'),
             'sides.states.placements.part.card.referenceLanguage',
-            'sides.states.placements.part.abilities' => fn ($query) => $query->orderBy('sort_order')->orderBy('key'),
+            'sides.states.placements.part.abilities' => fn ($query) => $query->orderBy('sort_order')->orderBy('id'),
         ])->firstOrFail();
     }
 
@@ -218,7 +218,7 @@ final class PublicCards
             },
             'resultCard' => fn ($query) => $query->where('cards.is_visible', true),
             'resultCard.parts' => fn ($query) => $query->orderBy('sort_order')->orderBy('key'),
-            'resultCard.parts.abilities' => fn ($query) => $query->orderBy('sort_order')->orderBy('key'),
+            'resultCard.parts.abilities' => fn ($query) => $query->orderBy('sort_order')->orderBy('id'),
             'resultCard.referenceLanguage',
             'images' => fn ($query) => $query->orderBy('sort_order')->orderBy('id'),
         ])->get();

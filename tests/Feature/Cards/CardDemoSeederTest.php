@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Concerns\BuildsCatalog;
 use Tests\Concerns\UsesIsolatedSchema;
 use Tests\TestCase;
@@ -100,6 +101,19 @@ class CardDemoSeederTest extends TestCase
                 $this->assertSame('demonstration', $member->printing->images()->where('state_id', $member->placement->state_id)->sole()->kind);
             }
         }
+        foreach ($meld->members()->with('printing.game')->get() as $member) {
+            $this->get('/en/'.$member->printing->game->slug.'/cards/printings/'.$member->printing->key.'?assembly='.$meld->key)
+                ->assertOk()->assertInertia(fn (Assert $page) => $page
+                ->where('card.assemblies.0.result.0.abilities', function ($abilities): bool {
+                    $this->assertSame(['static', ...array_fill(0, 5, 'loyalty')], $abilities->pluck('kind')->all());
+                    $this->assertSame([null, '+2', '+1', '0', '−3', '−10'], $abilities->pluck('value')->all());
+                    foreach (['two loyalty', 'gain 2 life', 'discard', 'Soldier', 'Exile', 'indestructible'] as $i => $phrase) {
+                        $this->assertStringContainsString($phrase, $abilities[$i]['text']['value']);
+                    }
+
+                    return true;
+                }));
+        }
         $nami = CardPrinting::query()->where('key', 'like', 'demo-nami-%')->with('references')->get();
         $this->assertCount(2, $nami);
         $this->assertSame(['OP01-016', 'OP01-016'], $nami->map(fn (CardPrinting $printing) => $printing->references->sole()->value)->all());
@@ -126,6 +140,11 @@ class CardDemoSeederTest extends TestCase
             'kind' => 'provided',
             'role' => 'replacement',
         ]);
+        $result = CardAssembly::where('profile', 'custom')->sole()->resultCard->parts()->sole();
+        $edited = $result->abilities()->where('key', 'demo-loyalty')->sole();
+        $edited->update(['reference_text' => 'Manual static ability summary.']);
+        $removed = $result->abilities()->where('key', 'demo-loyalty-draw')->sole();
+        $removed->delete();
         $manualPath = $image->image;
         $initialIds = CardPrinting::orderBy('id')->pluck('id')->all();
         $initialCount = count($initialIds);
@@ -134,6 +153,8 @@ class CardDemoSeederTest extends TestCase
 
         $this->artisan('cards:seed-demo')->assertSuccessful();
 
+        $this->assertSame('Manual static ability summary.', $edited->fresh()->reference_text);
+        $this->assertNotSame($removed->id, $result->abilities()->where('key', 'demo-loyalty-draw')->sole()->id);
         $this->assertSame($initialIds, CardPrinting::orderBy('id')->pluck('id')->all());
         $this->assertSame($initialCount, CardPrinting::count());
         $this->assertSame('Retouche manuelle', $printing->fresh()->name);

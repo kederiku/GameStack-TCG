@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'reference_kind' => 'Système d’identification (clé)',
+    'reference_identifier' => 'Identifiant externe',
+    'source_printing' => 'Impression source',
+    'target_printing' => 'Impression cible',
     'images' => 'Visuels',
     'no_images' => 'Aucun visuel',
     'no_images_help' => 'Ajoutez un visuel pour commencer.',

@@ -36,8 +36,7 @@ class MembersRelationManager extends CatalogRelationManager
         return $schema->components([
             Select::make('slot')->label(__('printing.slot'))->required()->disabledOn('edit')->dehydrated()->options(array_combine($slots, array_map(
                 $this->slotLabel(...), $slots))),
-            Select::make('printing_id')->label(__('printing.printing'))->searchable()->required()->live()
-                ->options(fn (): array => CardPrintingFields::names(CardPrinting::query()->where('game_id', $owner->game_id))),
+            CardPrintingFields::printing('printing_id', CardPrinting::query()->where('game_id', $owner->game_id))->live(),
             Select::make('placement_id')->label(__('printing.placement'))->required($owner->type === 'functional')->searchable()
                 ->options(fn (Get $get): array => CardPrintingFields::placements($get('printing_id'), resultId: $owner->result_card_id)),
             CardPrintingFields::orientation(), CatalogFields::order(),

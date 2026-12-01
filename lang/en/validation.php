@@ -361,7 +361,7 @@ return [
         'series_has_expansions' => 'This series is linked to expansions. Detach them before deleting it.',
         'expansion_has_children' => 'This expansion contains editions or relationships.',
         'language_in_use' => 'This language is used by catalog records.',
-        'market_in_use' => 'This market is used by releases.',
+        'market_in_use' => 'This market is used by catalog records.',
         'record_in_use' => 'This record is referenced and cannot be deleted.',
         'unknown_type' => 'Unknown catalog record type.',
         'immutable_identity' => 'This field is part of the record’s identity and can no longer be changed.',

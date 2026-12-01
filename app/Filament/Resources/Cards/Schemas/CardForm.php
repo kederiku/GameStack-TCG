@@ -46,6 +46,14 @@ final class CardForm
             CatalogFields::key(),
             CatalogFields::order(),
             DatePicker::make('verified_on')->label(__('catalog.cards.verified_on')),
+            Repeater::make('external_references')->label(__('catalog.public-cards.external-references'))->defaultItems(0)->maxItems(100)
+                ->schema([
+                    TextInput::make('kind')->label(__('printing.reference_kind'))->required()->maxLength(255),
+                    TextInput::make('identifier')->label(__('printing.reference_identifier'))->required()->maxLength(255),
+                    TextInput::make('url')->label(__('admin.labels.source-url'))->url()->rules(['nullable', 'url:http,https'])->maxLength(2048)
+                        ->saved(fn (?string $state): bool => filled($state)),
+                ])->columnSpanFull()->columns(2)->collapsible()
+                ->mutateDehydratedStateUsing(fn (Repeater $component, ?array $state): array => $component->dehydrateItems($state)),
             ...CardSourceFields::schema(),
         ]);
     }

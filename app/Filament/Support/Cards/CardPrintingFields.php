@@ -5,8 +5,12 @@ namespace App\Filament\Support\Cards;
 use App\Filament\Support\Catalog\CatalogFields;
 use App\Filament\Support\Catalog\CatalogLabels;
 use App\Models\CardPart;
+use App\Models\CardPrinting;
 use App\Models\CardPrintingPart;
 use App\Models\CardPrintingSide;
+use App\Models\CardPrintingTrait;
+use App\Support\Catalog\CatalogRules;
+use Closure;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -42,11 +46,70 @@ final class CardPrintingFields
         return $query->orderBy('name')->get()->mapWithKeys(static fn (Model $row): array => [$row->getKey() => CatalogLabels::name($row)])->all();
     }
 
-    /** @return array<int,string> */
-    public static function parts(int $gameId): array
+    /** @param Builder<CardPrinting> $query */
+    public static function printing(string $field, Builder $query): Select
     {
-        return CardPart::query()->where('game_id', $gameId)->with('card')->orderBy('name')->get()
-            ->mapWithKeys(fn (CardPart $part): array => [$part->id => $part->card->name.' — '.$part->name.' ('.$part->key.')'])->all();
+        $query->with([
+            'references' => fn ($references) => $references->orderByDesc('is_primary')->orderBy('sort_order')->orderBy('id'),
+            'traits.term',
+        ]);
+
+        return self::searchSelect($field, $query, function (Builder $choices, string $search): void {
+            $pattern = CatalogRules::containsPattern($search);
+            CatalogLabels::searchName($choices, $search);
+            $choices->orWhere('key', 'ilike', $pattern)
+                ->orWhereHas('references', fn (Builder $references) => $references->where('value', 'ilike', $pattern)
+                    ->orWhere('namespace', 'ilike', $pattern)->orWhereRaw("value || '/' || denominator ilike ?", [$pattern]))
+                ->orWhereHas('traits.term', function (Builder $terms) use ($pattern, $search): void {
+                    CatalogLabels::searchName($terms, $search);
+                    $terms->orWhere('key', 'ilike', $pattern);
+                });
+        }, self::printingLabel(...))->label(__('printing.printing'));
+    }
+
+    public static function printingLabel(CardPrinting $printing): string
+    {
+        $reference = $printing->references->first();
+        $number = $reference === null ? null : $reference->value.($reference->denominator === null ? '' : '/'.$reference->denominator);
+        $traits = $printing->traits->map(fn (CardPrintingTrait $trait): string => CatalogLabels::name($trait->term))->unique()->sort()->all();
+
+        return implode(' · ', array_filter([CatalogLabels::name($printing).' ('.$printing->key.')', $number, ...$traits], fn (?string $value): bool => $value !== null));
+    }
+
+    public static function part(int $gameId): Select
+    {
+        $query = CardPart::query()->where('game_id', $gameId)->with('card');
+
+        return self::searchSelect('card_part_id', $query, function (Builder $choices, string $search): void {
+            $pattern = CatalogRules::containsPattern($search);
+            CatalogLabels::searchName($choices, $search);
+            $choices->orWhere('key', 'ilike', $pattern)->orWhereHas('card', function (Builder $cards) use ($pattern, $search): void {
+                CatalogLabels::searchName($cards, $search);
+                $cards->orWhere('key', 'ilike', $pattern);
+            });
+        }, fn (CardPart $part): string => CatalogLabels::name($part->card).' ('.$part->card->key.') — '.CatalogLabels::name($part).' ('.$part->key.')')
+            ->label(__('printing.part'));
+    }
+
+    /**
+     * @template T of Model
+     *
+     * @param  Builder<T>  $query
+     * @param  Closure(Builder<T>, string): void  $filter
+     * @param  Closure(T): string  $label
+     */
+    private static function searchSelect(string $field, Builder $query, Closure $filter, Closure $label): Select
+    {
+        return Select::make($field)->searchable()->required()
+            ->getSearchResultsUsing(fn (string $search): array => (clone $query)
+                ->where(fn (Builder $choices) => $filter($choices, $search))->orderBy('name')->orderBy('key')
+                ->limit(50)->get()->mapWithKeys(fn (Model $row): array => [$row->getKey() => $label($row)])->all())
+            ->getOptionLabelUsing(function (mixed $value) use ($query, $label): ?string {
+                $id = CatalogFields::positiveId($value);
+                $row = $id === null ? null : (clone $query)->find($id);
+
+                return $row === null ? null : $label($row);
+            });
     }
 
     /** @return array<int,string> */

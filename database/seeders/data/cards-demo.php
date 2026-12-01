@@ -65,7 +65,14 @@ $data = [
                 'name' => 'Urza, Planeswalker', 'sources' => [$bro, $meld],
                 'parts' => [
                     'combined' => ['fields' => ['colors' => ['White', 'Blue'], 'types' => ['Planeswalker'], 'supertypes' => ['Legendary'], 'subtypes' => ['Urza'], 'loyalty' => '7'],
-                        'abilities' => ['loyalty' => $ability('static', 'Loyalty abilities', 'Urza can activate two loyalty abilities each turn.')]],
+                        'abilities' => [
+                            'loyalty' => $ability('static', 'Loyalty abilities', 'Urza can activate two loyalty abilities each turn.'),
+                            'loyalty-discount' => $ability('loyalty', 'Spell discount', 'This turn, pay two less generic mana for each artifact, instant or sorcery spell you cast. You also gain 2 life.') + ['value' => '+2'],
+                            'loyalty-draw' => $ability('loyalty', 'Draw and discard', 'Draw two cards from your library, then discard one card.') + ['value' => '+1'],
+                            'loyalty-soldiers' => $ability('loyalty', 'Create Soldiers', 'Make a pair of colorless 1/1 Soldier tokens, each an artifact creature.') + ['value' => '0'],
+                            'loyalty-exile' => $ability('loyalty', 'Exile a permanent', 'Exile the targeted permanent, which must be a nonland.') + ['value' => '−3'],
+                            'loyalty-destruction' => $ability('loyalty', 'Protect and destroy', 'Your artifacts and planeswalkers become indestructible for the rest of the turn. Then destroy every nonland permanent.') + ['value' => '−10'],
+                        ]],
                 ],
             ],
         ],

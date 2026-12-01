@@ -22,6 +22,7 @@ use App\Models\Game;
 use App\Models\Language;
 use App\Models\Market;
 use App\Models\Series;
+use App\Support\Cards\CardSourceRules;
 use App\Support\Catalog\CatalogRules;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Facades\DB;
@@ -102,10 +103,8 @@ final class ContentLanguageUsage
                 self::reject();
             }
         }
-        foreach (['cards', 'card_relations', 'card_printings', 'card_printing_relations', 'card_distributions', 'card_assemblies', 'card_images'] as $table) {
-            if ($language->getConnection()->table($table)->whereJsonContains('sources', [['scope' => ['language_id' => $language->id]]])->exists()) {
-                self::reject();
-            }
+        if (CardSourceRules::usesScope($language->getConnection(), 'language_id', $language->id)) {
+            self::reject();
         }
         foreach ([
             Game::class, Catalog::class, Series::class, Expansion::class, Market::class, ExpansionRelease::class,

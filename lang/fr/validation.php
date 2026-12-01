@@ -217,7 +217,7 @@ return [
         'series_has_expansions' => 'Cette série est rattachée à des extensions. Détachez-les avant la suppression.',
         'expansion_has_children' => 'Cette extension contient des éditions ou des rapprochements.',
         'language_in_use' => 'Cette langue est utilisée par des fiches du catalogue.',
-        'market_in_use' => 'Ce marché est utilisé par des sorties.',
+        'market_in_use' => 'Ce marché est utilisé par des fiches du catalogue.',
         'record_in_use' => 'Cette fiche est référencée et ne peut pas être supprimée.',
         'unknown_type' => 'Type de fiche du catalogue inconnu.',
         'immutable_identity' => 'Ce champ fait partie de l’identité de la fiche et ne peut plus être modifié.',
