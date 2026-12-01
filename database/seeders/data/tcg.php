@@ -160,12 +160,6 @@ return [
         'latin-america' => [
             'attributes' => ['key' => 'latin-america', 'name' => 'Amérique latine', 'display_name' => ['fr' => 'Amérique latine', 'en' => 'Latin America']],
         ],
-        'netherlands' => [
-            'attributes' => ['key' => 'netherlands', 'name' => 'Pays-Bas', 'display_name' => ['fr' => 'Pays-Bas', 'en' => 'Netherlands']],
-        ],
-        'russia' => [
-            'attributes' => ['key' => 'russia', 'name' => 'Russie', 'display_name' => ['fr' => 'Russie', 'en' => 'Russia']],
-        ],
     ],
     'games' => [
         'tcg/pokemon.php',

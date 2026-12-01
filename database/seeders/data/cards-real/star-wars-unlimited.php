@@ -45,7 +45,6 @@ $sharedDefinitions = [
                 'kind' => 'ability',
                 'reference_text' => 'When Played: You may attack with a unit. If it\'s a Rebel unit, it gets +2/+0 for this attack.',
             ],
-            'text-2' => ['kind' => 'ability', 'reference_text' => 'Units must be ready in order to attack.'],
         ],
         'reference_language' => 'en',
         'sources' => [
@@ -74,10 +73,6 @@ $sharedDefinitions = [
                 'kind' => 'ability',
                 'reference_text' => 'When Played: Search the top 5 cards of your deck for up to 2 Imperial cards, reveal them, and draw them. (Put the other cards on the bottom of your deck in a random order.)',
             ],
-            'text-2' => [
-                'kind' => 'ability',
-                'reference_text' => 'After searching, put any cards not chosen on the bottom of your deck in a random order.',
-            ],
         ],
         'reference_language' => 'en',
         'sources' => [
@@ -103,7 +98,6 @@ $sharedDefinitions = [
         ],
         'abilities' => [
             'text-1' => ['kind' => 'ability', 'reference_text' => 'When Played: Either ready a resource or exhaust a unit.'],
-            'text-2' => ['kind' => 'ability', 'reference_text' => 'You may choose whether to ready a resource or exhaust a unit.'],
         ],
         'reference_language' => 'en',
         'sources' => [
@@ -149,10 +143,6 @@ $sharedDefinitions = [
                 'kind' => 'ability',
                 'reference_text' => 'Play a non-[Heroism] unit from your hand for free. Deal damage to your base equal to its cost.',
             ],
-            'text-2' => [
-                'kind' => 'ability',
-                'reference_text' => "Abilities that refer to a card’s cost always refer to its printed cost, regardless of modifiers.\n“Play for free” ignores all resource costs, including the aspect penalty, but not other additional costs.",
-            ],
         ],
         'reference_language' => 'en',
         'sources' => [
@@ -197,10 +187,6 @@ $sharedDefinitions = [
             'text-1' => [
                 'kind' => 'ability',
                 'reference_text' => 'Look at the top card of your deck. You may play it. It costs [5 resources] less. If your base has 5 or less remaining HP, you may play it for free instead.',
-            ],
-            'text-2' => [
-                'kind' => 'ability',
-                'reference_text' => '“Play for free” ignores all resource costs, including the aspect penalty, but not other additional costs.',
             ],
         ],
         'reference_language' => 'en',
@@ -272,10 +258,6 @@ $sharedDefinitions = [
             'text-3' => ['kind' => 'ability', 'reference_text' => 'Heal 5 damage from a base.'],
             'text-4' => ['kind' => 'ability', 'reference_text' => 'Defeat a unit with 3 or less remaining HP.'],
             'text-5' => ['kind' => 'ability', 'reference_text' => 'Give a Shield token to a unit.'],
-            'text-6' => [
-                'kind' => 'ability',
-                'reference_text' => 'Always discard from the top of a deck unless an ability says otherwise.',
-            ],
         ],
         'reference_language' => 'en',
         'sources' => [
@@ -377,14 +359,7 @@ $sharedDefinitions = [
             'traits' => ['Imperial'],
         ],
         'abilities' => [
-            'text-1' => [
-                'kind' => 'ability',
-                'reference_text' => 'When Defeated: You may put this unit into play as a resource and ready it.',
-            ],
-            'text-2' => [
-                'kind' => 'ability',
-                'reference_text' => '(ERRATA) Templating update: “Put into play as a resource” becomes “resource”.',
-            ],
+            'text-1' => ['kind' => 'ability', 'reference_text' => 'When Defeated: You may resource this unit and ready it.'],
         ],
         'reference_language' => 'en',
         'sources' => [
@@ -393,6 +368,13 @@ $sharedDefinitions = [
                 'organization' => 'Fantasy Flight Games',
                 'kind' => 'publisher',
                 'accessed_on' => '2026-12-01',
+            ],
+            [
+                'url' => 'https://starwarsunlimited.com/cards?cid=8954587682',
+                'organization' => 'Fantasy Flight Games',
+                'kind' => 'publisher',
+                'accessed_on' => '2026-12-01',
+                'scope' => ['language_code' => 'en', 'field' => 'reference_rules', 'period' => '2026-07-20'],
             ],
         ],
     ],
@@ -412,10 +394,6 @@ $sharedDefinitions = [
             'text-1' => [
                 'kind' => 'ability',
                 'reference_text' => 'Action [exhaust]: Play an Imperial unit from your hand (paying its cost). It enters play ready. Each opponent may ready a unit.',
-            ],
-            'text-2' => [
-                'kind' => 'ability',
-                'reference_text' => "Abilities that let you play a card require you to pay that card’s cost unless specified otherwise.\nOpponents choose and ready their units before resolving any “When Played” abilities or other abilities that trigger when you play your unit.",
             ],
         ],
         'reference_language' => 'en',
@@ -647,16 +625,6 @@ return [
                                     'cost' => ['status' => 'absent'],
                                     'value' => ['status' => 'absent'],
                                 ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [['language_code' => 'en', 'text' => 'Units must be ready in order to attack.']],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
                             ],
                         ],
                     ],
@@ -737,21 +705,6 @@ return [
                                     'cost' => ['status' => 'absent'],
                                     'value' => ['status' => 'absent'],
                                 ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'en',
-                                                'text' => 'After searching, put any cards not chosen on the bottom of your deck in a random order.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
                             ],
                         ],
                     ],
@@ -823,21 +776,6 @@ return [
                                             [
                                                 'language_code' => 'en',
                                                 'text' => 'When Played: Either ready a resource or exhaust a unit.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'en',
-                                                'text' => 'You may choose whether to ready a resource or exhaust a unit.',
                                             ],
                                         ],
                                     ],
@@ -959,21 +897,6 @@ return [
                                     'cost' => ['status' => 'absent'],
                                     'value' => ['status' => 'absent'],
                                 ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'en',
-                                                'text' => "Abilities that refer to a card’s cost always refer to its printed cost, regardless of modifiers.\n“Play for free” ignores all resource costs, including the aspect penalty, but not other additional costs.",
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
                             ],
                         ],
                     ],
@@ -1083,21 +1006,6 @@ return [
                                             [
                                                 'language_code' => 'en',
                                                 'text' => 'Look at the top card of your deck. You may play it. It costs [5 resources] less. If your base has 5 or less remaining HP, you may play it for free instead.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'en',
-                                                'text' => '“Play for free” ignores all resource costs, including the aspect penalty, but not other additional costs.',
                                             ],
                                         ],
                                     ],
@@ -1331,21 +1239,6 @@ return [
                                     'text' => [
                                         'status' => 'known',
                                         'value' => [['language_code' => 'en', 'text' => 'Give a Shield token to a unit.']],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'en',
-                                                'text' => 'Always discard from the top of a deck unless an ability says otherwise.',
-                                            ],
-                                        ],
                                     ],
                                     'cost' => ['status' => 'absent'],
                                     'value' => ['status' => 'absent'],
@@ -1661,21 +1554,6 @@ return [
                                     'cost' => ['status' => 'absent'],
                                     'value' => ['status' => 'absent'],
                                 ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'en',
-                                                'text' => '(ERRATA) Templating update: “Put into play as a resource” becomes “resource”.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
                             ],
                         ],
                     ],
@@ -1747,21 +1625,6 @@ return [
                                             [
                                                 'language_code' => 'en',
                                                 'text' => 'Action [exhaust]: Play an Imperial unit from your hand (paying its cost). It enters play ready. Each opponent may ready a unit.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'en',
-                                                'text' => "Abilities that let you play a card require you to pay that card’s cost unless specified otherwise.\nOpponents choose and ready their units before resolving any “When Played” abilities or other abilities that trigger when you play your unit.",
                                             ],
                                         ],
                                     ],
@@ -2122,13 +1985,7 @@ return [
                     'cost' => [['kind' => 'resource', 'symbol' => 'Resource', 'quantity' => '3']],
                     'traits' => ['Supply'],
                 ],
-                'abilities' => [
-                    'text-1' => ['kind' => 'ability', 'reference_text' => 'Put this event into play as a resource.'],
-                    'text-2' => [
-                        'kind' => 'ability',
-                        'reference_text' => "A card put into play as a resource enters play exhausted.\n(ERRATA) Templating update: “Put into play as a resource” becomes “resource”.",
-                    ],
-                ],
+                'abilities' => ['text-1' => ['kind' => 'ability', 'reference_text' => 'Resource this event.']],
                 'reference_language' => 'en',
                 'sources' => [
                     [
@@ -2136,6 +1993,13 @@ return [
                         'organization' => 'Fantasy Flight Games',
                         'kind' => 'publisher',
                         'accessed_on' => '2026-12-01',
+                    ],
+                    [
+                        'url' => 'https://starwarsunlimited.com/cards?cid=2703877689',
+                        'organization' => 'Fantasy Flight Games',
+                        'kind' => 'publisher',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'reference_rules', 'period' => '2026-07-20'],
                     ],
                 ],
             ],
@@ -2455,21 +2319,6 @@ return [
                                     'cost' => ['status' => 'absent'],
                                     'value' => ['status' => 'absent'],
                                 ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'fr',
-                                                'text' => 'Les unités doivent être en position « redressée » pour attaquer.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
                             ],
                         ],
                     ],
@@ -2550,21 +2399,6 @@ return [
                                     'cost' => ['status' => 'absent'],
                                     'value' => ['status' => 'absent'],
                                 ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'fr',
-                                                'text' => 'Après avoir cherché parmi vos cartes, remettez les cartes non-choisies sous votre deck dans un ordre aléatoire.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
                             ],
                         ],
                     ],
@@ -2639,21 +2473,6 @@ return [
                                             [
                                                 'language_code' => 'fr',
                                                 'text' => 'Une fois jouée : soit vous redressez une ressource, soit vous inclinez une unité.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'fr',
-                                                'text' => 'Vous pouvez choisir entre : redresser une ressource ; incliner une unité.',
                                             ],
                                         ],
                                     ],
@@ -2775,21 +2594,6 @@ return [
                                     'cost' => ['status' => 'absent'],
                                     'value' => ['status' => 'absent'],
                                 ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'fr',
-                                                'text' => "Les capacités faisant référence au coût d’une carte, se réfèrent toujours à son coût imprimé, sans tenir compte d’éventuels modificateurs.\n« Jouer gratuitement une carte », vous permet de jouer la carte en ignorant tous ses coûts en ressource (ignorez aussi ses pénalité d’affinité), mais vous devrez tout de même payer les éventuels « coûts supplémentaires ».",
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
                             ],
                         ],
                     ],
@@ -2902,21 +2706,6 @@ return [
                                             [
                                                 'language_code' => 'fr',
                                                 'text' => 'Regardez la carte du dessus de votre deck. Vous pouvez la jouer. Elle coûte [5 ressources] de moins. Si les PV restants de votre base sont de 5 ou moins, vous pouvez la jouer gratuitement à la place.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'fr',
-                                                'text' => '« Jouer gratuitement une carte », vous permet de jouer la carte en ignorant tous ses coûts en ressource (ignorez aussi ses pénalité d’affinité), mais vous devrez tout de même payer les éventuels « coûts supplémentaires ».',
                                             ],
                                         ],
                                     ],
@@ -3162,21 +2951,6 @@ return [
                                     'text' => [
                                         'status' => 'known',
                                         'value' => [['language_code' => 'fr', 'text' => 'Donnez un jeton Bouclier à une unité.']],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'fr',
-                                                'text' => 'Défaussez toujours à partir du sommet du deck du joueur, sauf si une capacité indique le contraire.',
-                                            ],
-                                        ],
                                     ],
                                     'cost' => ['status' => 'absent'],
                                     'value' => ['status' => 'absent'],
@@ -3497,21 +3271,6 @@ return [
                                     'cost' => ['status' => 'absent'],
                                     'value' => ['status' => 'absent'],
                                 ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'fr',
-                                                'text' => '(ERRATA) Maj de Tournure : « mettre en jeu en tant que ressource » devient « mettre en ressource ».',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
                             ],
                         ],
                     ],
@@ -3566,21 +3325,6 @@ return [
                                         'status' => 'known',
                                         'value' => [
                                             ['language_code' => 'fr', 'text' => 'Mettez cet évènement en jeu en tant que ressource.'],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'fr',
-                                                'text' => "Une carte mise en jeu en tant que ressource, entre en jeu inclinée.\n(ERRATA) Maj de Tournure : « mettre en jeu en tant que ressource » devient « mettre en ressource ».",
-                                            ],
                                         ],
                                     ],
                                     'cost' => ['status' => 'absent'],
@@ -3657,21 +3401,6 @@ return [
                                             [
                                                 'language_code' => 'fr',
                                                 'text' => 'Action [Inclinez] : jouez une unité IMPÉRIAL de votre main (en payant son coût). Elle entre en jeu redressée. Chaque adversaire peut redresser une unité.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'fr',
-                                                'text' => 'Les capacités qui vous permettent de jouer une carte impliquent que vous payiez le coût de la carte, sauf indication contraire.',
                                             ],
                                         ],
                                     ],
@@ -3921,21 +3650,6 @@ return [
                                     'cost' => ['status' => 'absent'],
                                     'value' => ['status' => 'absent'],
                                 ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'de',
-                                                'text' => 'Lege nach dem Durchsuchen alle nicht gewählten Karten in zufälliger Reihenfolge unter dein Deck.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
                             ],
                         ],
                     ],
@@ -3992,21 +3706,6 @@ return [
                                             [
                                                 'language_code' => 'de',
                                                 'text' => 'Spiele eine Nicht-[Heldentum]-Einheit kostenlos von deiner Hand. Füge deiner Basis Schaden in Höhe der Kosten der gespielten Einheit zu.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'de',
-                                                'text' => "Fähigkeiten, die sich auf die Kosten einer Karte beziehen, beziehen sich immer auf die aufgedruckten Kosten der Karte. Modifikatoren werden dabei nicht berücksichtigt.\nBei „kostenlos“ gespielten Karten ignorierst du alle Ressourcen-Kosten, einschließlich der Aspekt-Strafe. Falls es zusätzliche Nicht-Ressourcen-Kosten gibt, musst du sie trotzdem zahlen.",
                                             ],
                                         ],
                                     ],
@@ -4131,18 +3830,6 @@ return [
                                                 'language_code' => 'it',
                                                 'text' => 'Quando Giocata: Puoi attaccare con una unità. Se è un\'unità RIBELLE, riceve +2/+0 per questo attacco.',
                                             ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            ['language_code' => 'it', 'text' => 'Per poter attaccare, le unità devono essere pronte.'],
                                         ],
                                     ],
                                     'cost' => ['status' => 'absent'],
@@ -4410,21 +4097,6 @@ return [
                                             [
                                                 'language_code' => 'es',
                                                 'text' => 'Mira la primera carta de tu mazo. Puedes jugarla. Cuesta [5 recursos] menos. Si a tu base le quedan 5 PG o menos, en vez de eso puedes jugar esa carta gratis.',
-                                            ],
-                                        ],
-                                    ],
-                                    'cost' => ['status' => 'absent'],
-                                    'value' => ['status' => 'absent'],
-                                ],
-                                [
-                                    'kind' => 'ability',
-                                    'title' => ['status' => 'absent'],
-                                    'text' => [
-                                        'status' => 'known',
-                                        'value' => [
-                                            [
-                                                'language_code' => 'es',
-                                                'text' => '«Jugar gratis» ignora todos los costes en recursos, incluida la penalización por aspecto, pero no otros costes adicionales.',
                                             ],
                                         ],
                                     ],

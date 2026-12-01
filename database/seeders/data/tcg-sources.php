@@ -485,9 +485,9 @@ $realCardSources = [
     'pokemon-obsidian-flames-pt-print' => ['https://api.tcgdex.net/v2/pt-br/cards/sv03-001', 'Catalogue communautaire TCGdex : impression PT 001/197 au code OBF et scan dans cette langue.'],
     'pokemon-journey-together-es-419' => ['https://press.pokemon.com/es-MX/MEDIA-ALERT-Pokemon-Trading-Card-Game-Now-Available-in-Latin-American-', 'The Pokémon Company International lance Aventures partagées en espagnol latino-américain le 28 mars 2025, première édition commerciale dans cette langue.'],
     'pokemon-journey-together-es-419-print' => ['https://api.tcgdex.net/v2/es-mx/cards/sv09-001', 'Catalogue communautaire TCGdex : impression JTG 001/159 au code de langue imprimé LA.'],
-    'pokemon-base-set-nl-print' => ['https://pokemon.cardcorpus.com/v1/sets/dutch/base-set.json', 'Catalogue communautaire CardCorpus : Basis Set en néerlandais, édition Unlimited et date limitée à février 2000.'],
+    'pokemon-base-set-nl-print' => ['https://pokemon.cardcorpus.com/v1/sets/dutch/base-set.json', 'Le catalogue communautaire CardCorpus documente l’édition néerlandaise Unlimited de Basis Set et indique février 2000 avec un territoire et un canal de sortie indéterminés.'],
     'pokemon-mysterious-treasures-pl-print' => ['https://pokemon.cardcorpus.com/v1/sets/polish/mysterious-treasures.json', 'Catalogue communautaire CardCorpus : Tajemne Skarby en polonais et carte 114/123. L’année 2010 entre en conflit avec d’autres chronologies de distribution et reste hors du calendrier.'],
-    'pokemon-ancient-origins-ru-print' => ['https://pokemon.cardcorpus.com/v1/sets/russian/ancient-origins.json', 'Catalogue communautaire CardCorpus : Древние Истоки, impression russe 72/98 avec date limitée à l’année 2016.'],
+    'pokemon-ancient-origins-ru-print' => ['https://pokemon.cardcorpus.com/v1/sets/russian/ancient-origins.json', 'Le catalogue communautaire CardCorpus documente l’impression russe 72/98 de Древние Истоки et indique 2016 avec un territoire et un canal de sortie indéterminés.'],
     'pokemon-collect-151-journey-release' => ['https://www.pokemon.cn/tcg/product/15573.html', 'The Pokémon Company publie le lancement de 收集啦151 旅 en Chine continentale le 17 janvier 2025.'],
 ];
 

@@ -715,6 +715,7 @@ return [
                     'identifier' => 'tcgdex:sv03-001',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -744,6 +745,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-001-front'],
@@ -800,6 +808,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-003' => [
                 'number' => '003',
@@ -813,6 +822,7 @@ return [
                     'identifier' => 'tcgdex:sv03-003',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -842,6 +852,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-003-front'],
@@ -915,6 +932,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-005' => [
                 'number' => '005',
@@ -928,6 +946,7 @@ return [
                     'identifier' => 'tcgdex:sv03-005',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -957,6 +976,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-005-front'],
@@ -1035,6 +1061,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-007' => [
                 'number' => '007',
@@ -1048,6 +1075,7 @@ return [
                     'identifier' => 'tcgdex:sv03-007',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -1077,6 +1105,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-007-front'],
@@ -1145,6 +1180,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-009' => [
                 'number' => '009',
@@ -1158,6 +1194,7 @@ return [
                     'identifier' => 'tcgdex:sv03-009',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -1187,6 +1224,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-009-front'],
@@ -1254,6 +1298,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-012' => [
                 'number' => '012',
@@ -1267,6 +1312,7 @@ return [
                     'identifier' => 'tcgdex:sv03-012',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -1296,6 +1342,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-012-front'],
@@ -1370,6 +1423,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-015' => [
                 'number' => '015',
@@ -1383,6 +1437,7 @@ return [
                     'identifier' => 'tcgdex:sv03-015',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'holo',
                 ],
                 'sources' => [
                     [
@@ -1412,6 +1467,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-015-front'],
@@ -1498,6 +1560,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'jr7oetx1mqug9', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-023' => [
                 'number' => '023',
@@ -1511,6 +1574,7 @@ return [
                     'identifier' => 'tcgdex:sv03-023',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -1540,6 +1604,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-023-front'],
@@ -1589,6 +1660,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-026' => [
                 'number' => '026',
@@ -1602,6 +1674,7 @@ return [
                     'identifier' => 'tcgdex:sv03-026',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -1631,6 +1704,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-026-front'],
@@ -1680,6 +1760,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-036' => [
                 'number' => '036',
@@ -1693,6 +1774,7 @@ return [
                     'identifier' => 'tcgdex:sv03-036',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -1722,6 +1804,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-036-front'],
@@ -1773,6 +1862,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-056' => [
                 'number' => '056',
@@ -1786,6 +1876,7 @@ return [
                     'identifier' => 'tcgdex:sv03-056',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -1815,6 +1906,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-056-front'],
@@ -1866,6 +1964,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-067' => [
                 'number' => '067',
@@ -1879,6 +1978,7 @@ return [
                     'identifier' => 'tcgdex:sv03-067',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -1908,6 +2008,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-067-front'],
@@ -1967,6 +2074,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-080' => [
                 'number' => '080',
@@ -1981,6 +2089,7 @@ return [
                     'identifier' => 'tcgdex:sv03-080',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -2010,6 +2119,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-080-front'],
@@ -2058,6 +2174,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-086' => [
                 'number' => '086',
@@ -2071,6 +2188,7 @@ return [
                     'identifier' => 'tcgdex:sv03-086',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -2100,6 +2218,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-086-front'],
@@ -2177,6 +2302,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-142' => [
                 'number' => '142',
@@ -2190,6 +2316,7 @@ return [
                     'identifier' => 'tcgdex:sv03-142',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -2219,6 +2346,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-142-front'],
@@ -2288,6 +2422,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-186' => [
                 'number' => '186',
@@ -2301,6 +2436,7 @@ return [
                     'identifier' => 'tcgdex:sv03-186',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -2330,6 +2466,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-186-front'],
@@ -2381,6 +2524,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-202' => [
                 'number' => '202',
@@ -2426,6 +2570,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-202-front'],
@@ -2474,6 +2625,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'jr7oetx1mqug9', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-fr-tcgdex-sv03-223' => [
                 'number' => '223',
@@ -2487,6 +2639,7 @@ return [
                     'identifier' => 'tcgdex:sv03-223',
                     'language_code' => 'fr',
                     'release' => 'obsidian-flames',
+                    'finish' => 'holo',
                 ],
                 'sources' => [
                     [
@@ -2516,6 +2669,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'fr', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/french/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'fr', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-fr-tcgdex-sv03-223-front'],
@@ -2617,6 +2777,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'jr7oetx1mqug9', 'namespace' => 'tcgdex']],
             ],
         ],
     ],
@@ -2654,6 +2815,7 @@ return [
                     'identifier' => 'tcgdex:sv03-001',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -2683,6 +2845,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-001-front'],
@@ -2736,6 +2905,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-003' => [
                 'number' => '003',
@@ -2749,6 +2919,7 @@ return [
                     'identifier' => 'tcgdex:sv03-003',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -2778,6 +2949,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-003-front'],
@@ -2848,6 +3026,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-005' => [
                 'number' => '005',
@@ -2861,6 +3040,7 @@ return [
                     'identifier' => 'tcgdex:sv03-005',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -2890,6 +3070,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-005-front'],
@@ -2962,6 +3149,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-007' => [
                 'number' => '007',
@@ -2975,6 +3163,7 @@ return [
                     'identifier' => 'tcgdex:sv03-007',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -3004,6 +3193,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-007-front'],
@@ -3072,6 +3268,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-009' => [
                 'number' => '009',
@@ -3085,6 +3282,7 @@ return [
                     'identifier' => 'tcgdex:sv03-009',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -3114,6 +3312,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-009-front'],
@@ -3181,6 +3386,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-012' => [
                 'number' => '012',
@@ -3194,6 +3400,7 @@ return [
                     'identifier' => 'tcgdex:sv03-012',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -3223,6 +3430,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-012-front'],
@@ -3294,6 +3508,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-015' => [
                 'number' => '015',
@@ -3307,6 +3522,7 @@ return [
                     'identifier' => 'tcgdex:sv03-015',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'holo',
                 ],
                 'sources' => [
                     [
@@ -3336,6 +3552,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-015-front'],
@@ -3416,6 +3639,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'jr7oetx1mqug9', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-023' => [
                 'number' => '023',
@@ -3429,6 +3653,7 @@ return [
                     'identifier' => 'tcgdex:sv03-023',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -3458,6 +3683,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-023-front'],
@@ -3507,6 +3739,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-026' => [
                 'number' => '026',
@@ -3520,6 +3753,7 @@ return [
                     'identifier' => 'tcgdex:sv03-026',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -3549,6 +3783,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-026-front'],
@@ -3595,6 +3836,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-036' => [
                 'number' => '036',
@@ -3608,6 +3850,7 @@ return [
                     'identifier' => 'tcgdex:sv03-036',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -3637,6 +3880,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-036-front'],
@@ -3688,6 +3938,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-056' => [
                 'number' => '056',
@@ -3701,6 +3952,7 @@ return [
                     'identifier' => 'tcgdex:sv03-056',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -3730,6 +3982,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-056-front'],
@@ -3778,6 +4037,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-067' => [
                 'number' => '067',
@@ -3791,6 +4051,7 @@ return [
                     'identifier' => 'tcgdex:sv03-067',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -3820,6 +4081,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-067-front'],
@@ -3876,6 +4144,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-080' => [
                 'number' => '080',
@@ -3890,6 +4159,7 @@ return [
                     'identifier' => 'tcgdex:sv03-080',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -3919,6 +4189,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-080-front'],
@@ -3964,6 +4241,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-086' => [
                 'number' => '086',
@@ -3977,6 +4255,7 @@ return [
                     'identifier' => 'tcgdex:sv03-086',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -4006,6 +4285,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-086-front'],
@@ -4083,6 +4369,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-142' => [
                 'number' => '142',
@@ -4096,6 +4383,7 @@ return [
                     'identifier' => 'tcgdex:sv03-142',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -4125,6 +4413,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-142-front'],
@@ -4194,6 +4489,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-186' => [
                 'number' => '186',
@@ -4207,6 +4503,7 @@ return [
                     'identifier' => 'tcgdex:sv03-186',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -4236,6 +4533,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-186-front'],
@@ -4284,6 +4588,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-202' => [
                 'number' => '202',
@@ -4330,6 +4635,13 @@ return [
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
                     ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
+                    ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-202-front'],
                 'observation' => [
@@ -4374,6 +4686,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'jr7oetx1mqug9', 'namespace' => 'tcgdex']],
             ],
             'pokemon-international-obsidian-flames-en-tcgdex-sv03-223' => [
                 'number' => '223',
@@ -4387,6 +4700,7 @@ return [
                     'identifier' => 'tcgdex:sv03-223',
                     'language_code' => 'en',
                     'release' => 'obsidian-flames',
+                    'finish' => 'holo',
                 ],
                 'sources' => [
                     [
@@ -4416,6 +4730,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'en', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/english/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'en', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-en-tcgdex-sv03-223-front'],
@@ -4517,6 +4838,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'jr7oetx1mqug9', 'namespace' => 'tcgdex']],
             ],
         ],
     ],
@@ -4538,6 +4860,7 @@ return [
                     'identifier' => 'tcgdex:sv03-001',
                     'language_code' => 'de',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -4553,6 +4876,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'de', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/german/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'de', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-de-tcgdex-sv03-001-front'],
@@ -4606,6 +4936,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
         ],
     ],
@@ -4627,6 +4958,7 @@ return [
                     'identifier' => 'tcgdex:sv03-001',
                     'language_code' => 'es',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -4642,6 +4974,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'es', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/spanish/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'es', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-es-tcgdex-sv03-001-front'],
@@ -4695,6 +5034,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
         ],
     ],
@@ -4716,6 +5056,7 @@ return [
                     'identifier' => 'tcgdex:sv03-001',
                     'language_code' => 'it',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -4731,6 +5072,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'it', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/italian/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'it', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-it-tcgdex-sv03-001-front'],
@@ -4787,6 +5135,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
         ],
     ],
@@ -4808,6 +5157,7 @@ return [
                     'identifier' => 'tcgdex:sv03-001',
                     'language_code' => 'pt',
                     'release' => 'obsidian-flames',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -4823,6 +5173,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'pt', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/portuguese/obsidian-flames.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'pt', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-obsidian-flames-pt-tcgdex-sv03-001-front'],
@@ -4879,6 +5236,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
         ],
     ],
@@ -4930,6 +5288,7 @@ return [
                     'identifier' => 'tcgdex:sv09-001',
                     'language_code' => 'es-419',
                     'release' => 'journey-together',
+                    'finish' => 'non_holo',
                 ],
                 'sources' => [
                     [
@@ -4945,6 +5304,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'es-419', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/latin-american-spanish/journey-together.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'es-419', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-international-journey-together-es-419-tcgdex-sv09-001-front'],
@@ -4988,6 +5354,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex']],
             ],
         ],
     ],
@@ -5069,6 +5436,7 @@ return [
                         ],
                     ],
                 ],
+                'references' => [['type' => 'source-variant', 'value' => '3739bbtj3i910y5ynn9xc6ryf', 'namespace' => 'tcgdex']],
             ],
         ],
     ],
@@ -5113,6 +5481,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'ko', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/korean/pokemon-card-151.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'ko', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-korean-151-ko-cardcorpus-korean-pokemon-card-151-001-plain-front'],
@@ -5202,6 +5577,13 @@ return [
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'zh-Hant', 'field' => 'printed_face'],
                     ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/zh-hant/pokemon-card-151.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'zh-Hant', 'field' => 'finish'],
+                    ],
                 ],
                 'images' => ['front' => 'pokemon-traditional-chinese-151-zh-hant-cardcorpus-zh-hant-pokemon-card-151-001-plain-front'],
                 'observation' => [
@@ -5289,6 +5671,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'zh-Hans', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/zh-hans/collect-151.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'zh-Hans', 'field' => 'finish'],
                     ],
                 ],
                 'images' => [
@@ -5404,6 +5793,13 @@ return [
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'th', 'field' => 'printed_face'],
                     ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/thai/pokemon-card-151.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'th', 'field' => 'finish'],
+                    ],
                 ],
                 'images' => ['front' => 'pokemon-thai-151-th-cardcorpus-thai-pokemon-card-151-153-plain-front'],
                 'observation' => [
@@ -5492,6 +5888,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'id', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/indonesian/pokemon-card-151.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'id', 'field' => 'finish'],
                     ],
                 ],
                 'images' => ['front' => 'pokemon-indonesian-151-id-cardcorpus-indonesian-pokemon-card-151-001-plain-front'],
@@ -5595,6 +5998,13 @@ return [
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'nl', 'field' => 'printed_face'],
                     ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/dutch/base-set.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'nl', 'field' => 'finish'],
+                    ],
                 ],
                 'images' => ['front' => 'pokemon-international-base-set-nl-cardcorpus-dutch-base-set-94-unlimited-non-holo-front'],
                 'observation' => [
@@ -5684,6 +6094,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'pl', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/polish/mysterious-treasures.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'pl', 'field' => 'finish'],
                     ],
                 ],
                 'images' => [
@@ -5780,6 +6197,13 @@ return [
                         'kind' => 'observation',
                         'accessed_on' => '2026-12-01',
                         'scope' => ['language_code' => 'ru', 'field' => 'printed_face'],
+                    ],
+                    [
+                        'url' => 'https://pokemon.cardcorpus.com/v1/sets/russian/ancient-origins.json',
+                        'organization' => 'CardCorpus',
+                        'kind' => 'observation',
+                        'accessed_on' => '2026-12-01',
+                        'scope' => ['language_code' => 'ru', 'field' => 'finish'],
                     ],
                 ],
                 'images' => [

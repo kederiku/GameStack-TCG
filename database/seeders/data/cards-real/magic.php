@@ -901,6 +901,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => 'c3685bbd-d6b1-4daa-809b-a5e579daa8b2',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -939,7 +940,10 @@ return [
                                 ],
                             ],
                             'toughness' => ['status' => 'known', 'value' => '2'],
-                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'chat et avatar']]],
+                            'subtypes' => [
+                                'status' => 'known',
+                                'value' => [['language_code' => 'fr', 'text' => 'chat'], ['language_code' => 'fr', 'text' => 'avatar']],
+                            ],
                             'supertypes' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'légendaire']]],
                             'power' => ['status' => 'known', 'value' => '2'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'W']]],
@@ -994,6 +998,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => '5fb65b2c-0131-425e-a43a-44343e0e27da',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -1086,6 +1091,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => '3f307c71-df5f-453b-9164-57c2b64467bb',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -1195,6 +1201,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => 'c8440ca1-667a-4e68-aecd-79436db4c8e9',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -1230,7 +1237,13 @@ return [
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'mur']]],
                             'power' => ['status' => 'known', 'value' => '0'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'W']]],
-                            'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Créature-artefact']]],
+                            'types' => [
+                                'status' => 'known',
+                                'value' => [
+                                    ['language_code' => 'fr', 'text' => 'Créature'],
+                                    ['language_code' => 'fr', 'text' => 'artefact'],
+                                ],
+                            ],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'W']]],
                         ],
                         'blocks' => [
@@ -1296,6 +1309,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => '443196db-4c2c-49f0-be96-df5ffc37c0d9',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -1374,6 +1388,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => '612aa8d4-8bed-4f5d-9c1c-8cc407b50cff',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -1459,6 +1474,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => 'd8dba0b7-cc09-4b36-a06a-cf31bef693d2',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -1495,7 +1511,13 @@ return [
                                 ],
                             ],
                             'toughness' => ['status' => 'known', 'value' => '6'],
-                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'géant et sorcier']]],
+                            'subtypes' => [
+                                'status' => 'known',
+                                'value' => [
+                                    ['language_code' => 'fr', 'text' => 'géant'],
+                                    ['language_code' => 'fr', 'text' => 'sorcier'],
+                                ],
+                            ],
                             'power' => ['status' => 'known', 'value' => '3'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'U']]],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Créature']]],
@@ -1552,6 +1574,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => 'a69aa9f4-b607-480b-a84c-a3f29b1e8cf3',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -1582,7 +1605,13 @@ return [
                                 ],
                             ],
                             'toughness' => ['status' => 'known', 'value' => '2'],
-                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'requin et pirate']]],
+                            'subtypes' => [
+                                'status' => 'known',
+                                'value' => [
+                                    ['language_code' => 'fr', 'text' => 'requin'],
+                                    ['language_code' => 'fr', 'text' => 'pirate'],
+                                ],
+                            ],
                             'power' => ['status' => 'known', 'value' => '3'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'U']]],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Créature']]],
@@ -1624,6 +1653,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => 'bdd28109-f034-4bd4-9244-69311b04a4d5',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -1665,7 +1695,10 @@ return [
                             'toughness' => ['status' => 'known', 'value' => '2'],
                             'subtypes' => [
                                 'status' => 'known',
-                                'value' => [['language_code' => 'fr', 'text' => 'démon et psychagogue']],
+                                'value' => [
+                                    ['language_code' => 'fr', 'text' => 'démon'],
+                                    ['language_code' => 'fr', 'text' => 'psychagogue'],
+                                ],
                             ],
                             'power' => ['status' => 'known', 'value' => '3'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'B']]],
@@ -1708,6 +1741,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => 'f0443b74-a85a-4ef6-9098-426c8e15cf9c',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -1798,6 +1832,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => '8de741a4-aa6e-4ce3-abf9-4e8b5a7b783f',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -1839,7 +1874,10 @@ return [
                             'toughness' => ['status' => 'known', 'value' => '5'],
                             'subtypes' => [
                                 'status' => 'known',
-                                'value' => [['language_code' => 'fr', 'text' => 'vampire et chevalier']],
+                                'value' => [
+                                    ['language_code' => 'fr', 'text' => 'vampire'],
+                                    ['language_code' => 'fr', 'text' => 'chevalier'],
+                                ],
                             ],
                             'power' => ['status' => 'known', 'value' => '5'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'B']]],
@@ -1892,6 +1930,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => '229ae5f9-7768-438c-a212-496ac4c9a1a5',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -1963,6 +2002,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => 'cbef1ef8-5b39-4d2c-8a7d-aa309f786ad6',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -2063,6 +2103,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => 'dc7acc4c-c7cc-4cd3-bcd9-fbba3c2c4f16',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -2155,6 +2196,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => '59e41920-6519-43de-8997-7047184c4f05',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -2224,6 +2266,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => '624699f7-fdad-4a73-9cf8-63b62e880a9d',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -2301,6 +2344,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => 'd0b8f42a-3415-4f28-b282-89be36917724',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -2377,6 +2421,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => 'e8fe1220-5413-4c41-92e3-9e32275c7bd5',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -2471,6 +2516,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => '325884d5-0e57-4cbf-aa39-2a7b7ec645ae',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -2552,6 +2598,7 @@ return [
                     'language_code' => 'fr',
                     'release' => '2024-11-15',
                     'illustration' => '66494038-9f9f-4c39-8e92-812a0d17cc66',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -2686,6 +2733,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => 'c3685bbd-d6b1-4daa-809b-a5e579daa8b2',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -2721,7 +2769,10 @@ return [
                                 ],
                             ],
                             'toughness' => ['status' => 'known', 'value' => '2'],
-                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Cat Avatar']]],
+                            'subtypes' => [
+                                'status' => 'known',
+                                'value' => [['language_code' => 'en', 'text' => 'Cat'], ['language_code' => 'en', 'text' => 'Avatar']],
+                            ],
                             'supertypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Legendary']]],
                             'power' => ['status' => 'known', 'value' => '2'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'W']]],
@@ -2774,6 +2825,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => '5fb65b2c-0131-425e-a43a-44343e0e27da',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -2866,6 +2918,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => '3f307c71-df5f-453b-9164-57c2b64467bb',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -2975,6 +3028,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => 'c8440ca1-667a-4e68-aecd-79436db4c8e9',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3008,7 +3062,13 @@ return [
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Wall']]],
                             'power' => ['status' => 'known', 'value' => '0'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'W']]],
-                            'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Artifact Creature']]],
+                            'types' => [
+                                'status' => 'known',
+                                'value' => [
+                                    ['language_code' => 'en', 'text' => 'Artifact'],
+                                    ['language_code' => 'en', 'text' => 'Creature'],
+                                ],
+                            ],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'W']]],
                         ],
                         'blocks' => [
@@ -3072,6 +3132,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => '612aa8d4-8bed-4f5d-9c1c-8cc407b50cff',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3157,6 +3218,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => 'd8dba0b7-cc09-4b36-a06a-cf31bef693d2',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3193,7 +3255,13 @@ return [
                                 ],
                             ],
                             'toughness' => ['status' => 'known', 'value' => '6'],
-                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Giant Wizard']]],
+                            'subtypes' => [
+                                'status' => 'known',
+                                'value' => [
+                                    ['language_code' => 'en', 'text' => 'Giant'],
+                                    ['language_code' => 'en', 'text' => 'Wizard'],
+                                ],
+                            ],
                             'power' => ['status' => 'known', 'value' => '3'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
@@ -3250,6 +3318,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => 'a69aa9f4-b607-480b-a84c-a3f29b1e8cf3',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3280,7 +3349,13 @@ return [
                                 ],
                             ],
                             'toughness' => ['status' => 'known', 'value' => '2'],
-                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Shark Pirate']]],
+                            'subtypes' => [
+                                'status' => 'known',
+                                'value' => [
+                                    ['language_code' => 'en', 'text' => 'Shark'],
+                                    ['language_code' => 'en', 'text' => 'Pirate'],
+                                ],
+                            ],
                             'power' => ['status' => 'known', 'value' => '3'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
@@ -3322,6 +3397,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => 'bdd28109-f034-4bd4-9244-69311b04a4d5',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3358,7 +3434,13 @@ return [
                                 ],
                             ],
                             'toughness' => ['status' => 'known', 'value' => '2'],
-                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Demon Warlock']]],
+                            'subtypes' => [
+                                'status' => 'known',
+                                'value' => [
+                                    ['language_code' => 'en', 'text' => 'Demon'],
+                                    ['language_code' => 'en', 'text' => 'Warlock'],
+                                ],
+                            ],
                             'power' => ['status' => 'known', 'value' => '3'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'B']]],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
@@ -3400,6 +3482,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => 'f0443b74-a85a-4ef6-9098-426c8e15cf9c',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3490,6 +3573,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => '8de741a4-aa6e-4ce3-abf9-4e8b5a7b783f',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3526,7 +3610,13 @@ return [
                                 ],
                             ],
                             'toughness' => ['status' => 'known', 'value' => '5'],
-                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Vampire Knight']]],
+                            'subtypes' => [
+                                'status' => 'known',
+                                'value' => [
+                                    ['language_code' => 'en', 'text' => 'Vampire'],
+                                    ['language_code' => 'en', 'text' => 'Knight'],
+                                ],
+                            ],
                             'power' => ['status' => 'known', 'value' => '5'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'B']]],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
@@ -3578,6 +3668,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => '229ae5f9-7768-438c-a212-496ac4c9a1a5',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3644,6 +3735,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => 'cbef1ef8-5b39-4d2c-8a7d-aa309f786ad6',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3744,6 +3836,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => 'dc7acc4c-c7cc-4cd3-bcd9-fbba3c2c4f16',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3836,6 +3929,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => '624699f7-fdad-4a73-9cf8-63b62e880a9d',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3911,6 +4005,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => 'd0b8f42a-3415-4f28-b282-89be36917724',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -3987,6 +4082,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => 'e8fe1220-5413-4c41-92e3-9e32275c7bd5',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -4073,6 +4169,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => '66494038-9f9f-4c39-8e92-812a0d17cc66',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -4150,6 +4247,7 @@ return [
                     'language_code' => 'en',
                     'release' => '2024-11-15',
                     'illustration' => '96ffb0f9-113f-4fff-a45f-69cbb8d60890',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -4182,7 +4280,10 @@ return [
                                 'value' => [['kind' => 'resource', 'symbol' => 'G', 'quantity' => '1']],
                             ],
                             'toughness' => ['status' => 'known', 'value' => '1'],
-                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Elf Druid']]],
+                            'subtypes' => [
+                                'status' => 'known',
+                                'value' => [['language_code' => 'en', 'text' => 'Elf'], ['language_code' => 'en', 'text' => 'Druid']],
+                            ],
                             'power' => ['status' => 'known', 'value' => '1'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'G']]],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
@@ -4242,7 +4343,10 @@ return [
                                 'value' => [['kind' => 'resource', 'symbol' => 'G', 'quantity' => '1']],
                             ],
                             'toughness' => ['status' => 'known', 'value' => '1'],
-                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Elf Druid']]],
+                            'subtypes' => [
+                                'status' => 'known',
+                                'value' => [['language_code' => 'en', 'text' => 'Elf'], ['language_code' => 'en', 'text' => 'Druid']],
+                            ],
                             'power' => ['status' => 'known', 'value' => '1'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'G']]],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
@@ -4340,6 +4444,7 @@ return [
                     'identifier' => '11bf83bb-c95b-4b4f-9a56-ce7a1816307a',
                     'language_code' => 'en',
                     'release' => '2011-09-30',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -4374,7 +4479,10 @@ return [
                                     'toughness' => ['status' => 'known', 'value' => '1'],
                                     'subtypes' => [
                                         'status' => 'known',
-                                        'value' => [['language_code' => 'en', 'text' => 'Human Wizard']],
+                                        'value' => [
+                                            ['language_code' => 'en', 'text' => 'Human'],
+                                            ['language_code' => 'en', 'text' => 'Wizard'],
+                                        ],
                                     ],
                                     'power' => ['status' => 'known', 'value' => '1'],
                                     'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
@@ -4428,7 +4536,10 @@ return [
                                     'toughness' => ['status' => 'known', 'value' => '2'],
                                     'subtypes' => [
                                         'status' => 'known',
-                                        'value' => [['language_code' => 'en', 'text' => 'Human Insect']],
+                                        'value' => [
+                                            ['language_code' => 'en', 'text' => 'Human'],
+                                            ['language_code' => 'en', 'text' => 'Insect'],
+                                        ],
                                     ],
                                     'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                                     'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
@@ -4471,6 +4582,7 @@ return [
                     'language_code' => 'de',
                     'release' => '2024-11-15',
                     'illustration' => '3f307c71-df5f-453b-9164-57c2b64467bb',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -4591,6 +4703,7 @@ return [
                     'language_code' => 'es',
                     'release' => '2024-11-15',
                     'illustration' => '612aa8d4-8bed-4f5d-9c1c-8cc407b50cff',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -4684,6 +4797,7 @@ return [
                     'language_code' => 'it',
                     'release' => '2024-11-15',
                     'illustration' => '229ae5f9-7768-438c-a212-496ac4c9a1a5',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -4764,6 +4878,7 @@ return [
                     'language_code' => 'ja',
                     'release' => '2024-11-15',
                     'illustration' => 'cbef1ef8-5b39-4d2c-8a7d-aa309f786ad6',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -4794,8 +4909,8 @@ return [
                             ],
                             'loyalty' => ['status' => 'known', 'value' => '6'],
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => 'チャンドラ']]],
-                            'supertypes' => ['status' => 'absent'],
-                            'types' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => '伝説のプレインズウォーカー']]],
+                            'supertypes' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => '伝説の']]],
+                            'types' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => 'プレインズウォーカー']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => 'R']]],
                         ],
                         'blocks' => [
@@ -4864,6 +4979,7 @@ return [
                     'language_code' => 'ja',
                     'release' => '2024-11-15',
                     'illustration' => '8de741a4-aa6e-4ce3-abf9-4e8b5a7b783f',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -4895,7 +5011,10 @@ return [
                                 ],
                             ],
                             'toughness' => ['status' => 'known', 'value' => '5'],
-                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => '吸血鬼・騎士']]],
+                            'subtypes' => [
+                                'status' => 'known',
+                                'value' => [['language_code' => 'ja', 'text' => '吸血鬼'], ['language_code' => 'ja', 'text' => '騎士']],
+                            ],
                             'power' => ['status' => 'known', 'value' => '5'],
                             'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => 'B']]],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => 'クリーチャー']]],
@@ -4953,6 +5072,7 @@ return [
                     'language_code' => 'ko',
                     'release' => '2014-09-26',
                     'illustration' => 'f0e9fd90-a137-4d57-b0c9-3cb3e51e1a18',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -5058,6 +5178,7 @@ return [
                     'language_code' => 'pt',
                     'release' => '2014-09-26',
                     'illustration' => 'ef59d0ae-0b5d-422b-ad71-8fd66ddadd47',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -5174,6 +5295,7 @@ return [
                     'language_code' => 'ru',
                     'release' => '2014-09-26',
                     'illustration' => 'f0e9fd90-a137-4d57-b0c9-3cb3e51e1a18',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -5279,6 +5401,7 @@ return [
                     'language_code' => 'zh-Hans',
                     'release' => '2014-09-26',
                     'illustration' => 'ef59d0ae-0b5d-422b-ad71-8fd66ddadd47',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [
@@ -5297,7 +5420,7 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'zh-Hans', 'text' => '谷渡憎恨兽']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'subtypes' => ['status' => 'absent'],
+                            'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'zh-Hans', 'text' => '惊惧兽']]],
                             'color_identity' => [
                                 'status' => 'known',
                                 'value' => [
@@ -5318,7 +5441,7 @@ return [
                             ],
                             'power' => ['status' => 'known', 'value' => '3'],
                             'toughness' => ['status' => 'known', 'value' => '4'],
-                            'types' => ['status' => 'known', 'value' => [['language_code' => 'zh-Hans', 'text' => '生物～惊惧兽']]],
+                            'types' => ['status' => 'known', 'value' => [['language_code' => 'zh-Hans', 'text' => '生物']]],
                             'colors' => [
                                 'status' => 'known',
                                 'value' => [
@@ -5392,6 +5515,7 @@ return [
                     'language_code' => 'zh-Hant',
                     'release' => '2014-09-26',
                     'illustration' => 'f0e9fd90-a137-4d57-b0c9-3cb3e51e1a18',
+                    'finish' => 'nonfoil',
                 ],
                 'sources' => [
                     [

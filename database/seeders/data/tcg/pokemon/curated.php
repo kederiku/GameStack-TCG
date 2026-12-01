@@ -167,13 +167,7 @@ return [
                             'attributes' => ['name' => 'Basis Set', 'status' => 'released', 'is_visible' => true],
                             'language' => 'nl',
                             'asset' => null,
-                            'releases' => [
-                                [
-                                    'attributes' => ['channel' => 'general', 'released_on' => null, 'reference_announced_period' => '2000-02', 'status' => 'released'],
-                                    'market' => 'netherlands',
-                                    'sources' => ['market' => 'pokemon-base-set-nl-print', 'channel' => 'pokemon-base-set-nl-print', 'released_on' => 'pokemon-base-set-nl-print', 'status' => 'pokemon-base-set-nl-print'],
-                                ],
-                            ],
+                            'releases' => [],
                             'sources' => ['name' => 'pokemon-base-set-nl-print', 'language' => 'pokemon-base-set-nl-print', 'status' => 'pokemon-base-set-nl-print'],
                         ],
                     ],
@@ -197,13 +191,7 @@ return [
                             'attributes' => ['name' => 'Древние Истоки', 'status' => 'released', 'is_visible' => true],
                             'language' => 'ru',
                             'asset' => null,
-                            'releases' => [
-                                [
-                                    'attributes' => ['channel' => 'general', 'released_on' => null, 'reference_announced_period' => '2016', 'status' => 'released'],
-                                    'market' => 'russia',
-                                    'sources' => ['market' => 'pokemon-ancient-origins-ru-print', 'channel' => 'pokemon-ancient-origins-ru-print', 'released_on' => 'pokemon-ancient-origins-ru-print', 'status' => 'pokemon-ancient-origins-ru-print'],
-                                ],
-                            ],
+                            'releases' => [],
                             'sources' => ['name' => 'pokemon-ancient-origins-ru-print', 'language' => 'pokemon-ancient-origins-ru-print', 'status' => 'pokemon-ancient-origins-ru-print'],
                         ],
                     ],

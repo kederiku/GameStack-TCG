@@ -150,6 +150,62 @@ class RealCardManifestTest extends TestCase
         $this->assertArrayNotHasKey('factions', $reference);
     }
 
+    public function test_galactic_ambition_only_records_the_ability_it_prints(): void
+    {
+        $key = 'star-wars-unlimited-spark-of-rebellion-en-40';
+        $batch = $this->realBatch($key);
+        $printing = $batch['printings'][$key];
+        $expected = 'Play a non-[Heroism] unit from your hand for free. Deal damage to your base equal to its cost.';
+        $blocks = $printing['observation']['snapshot']['blocks']['value'];
+
+        $this->assertSame([$expected], array_map(fn ($block) => $block['text']['value'][0]['text'], $blocks));
+        $this->assertSame([$expected], array_column($batch['definitions'][$printing['card']]['abilities'], 'reference_text'));
+    }
+
+    public function test_superlaser_technician_keeps_the_printed_wording_before_the_erratum(): void
+    {
+        $key = 'star-wars-unlimited-spark-of-rebellion-en-105';
+        $batch = $this->realBatch($key);
+        $printing = $batch['printings'][$key];
+        $definition = $batch['definitions'][$printing['card']];
+        $blocks = $printing['observation']['snapshot']['blocks']['value'];
+
+        $this->assertSame(['When Defeated: You may put this unit into play as a resource and ready it.'], array_map(fn ($block) => $block['text']['value'][0]['text'], $blocks));
+        $this->assertSame(['When Defeated: You may resource this unit and ready it.'], array_column($definition['abilities'], 'reference_text'));
+        $this->assertContains('https://starwarsunlimited.com/cards?cid=8954587682', array_column($definition['sources'], 'url'));
+    }
+
+    #[DataProvider('verifiedMagicTypeTerms')]
+    public function test_magic_preserves_each_printed_type_term(string $key, string $language, string $field, array $terms): void
+    {
+        $fields = $this->realPrinting($key)['observation']['snapshot']['fields'];
+        $expected = array_map(fn (string $term) => ['language_code' => $language, 'text' => $term], $terms);
+
+        $this->assertSame(['status' => 'known', 'value' => $expected], $fields[$field]);
+    }
+
+    public static function verifiedMagicTypeTerms(): iterable
+    {
+        $horror = 'magic-international-khans-of-tarkir-zh-hans-8de1c511-069b-479a-b03a-fd97998892f2';
+        $chandra = 'magic-international-foundations-ja-c912db6f-d4e4-4e34-92a8-881b3a0473aa';
+        yield 'Chinese creature' => [$horror, 'zh-Hans', 'types', ['生物']];
+        yield 'Chinese horror' => [$horror, 'zh-Hans', 'subtypes', ['惊惧兽']];
+        yield 'Japanese legendary' => [$chandra, 'ja', 'supertypes', ['伝説の']];
+        yield 'Japanese planeswalker' => [$chandra, 'ja', 'types', ['プレインズウォーカー']];
+        yield 'English cat and avatar' => ['magic-international-foundations-en-524a5d93-26ed-436d-a437-dc9460acce98', 'en', 'subtypes', ['Cat', 'Avatar']];
+        yield 'French cat and avatar' => ['magic-international-foundations-fr-e5f2053d-c8e1-4063-81d6-a6e2fa70752f', 'fr', 'subtypes', ['chat', 'avatar']];
+    }
+
+    public function test_real_printings_keep_the_selected_finish_when_the_supplier_offers_alternatives(): void
+    {
+        $arahbo = $this->realPrinting('magic-international-foundations-en-524a5d93-26ed-436d-a437-dc9460acce98');
+        $oddish = $this->realPrinting('pokemon-international-obsidian-flames-fr-tcgdex-sv03-001');
+
+        $this->assertSame('nonfoil', $arahbo['source_identity']['finish'] ?? null);
+        $this->assertSame('non_holo', $oddish['source_identity']['finish'] ?? null);
+        $this->assertContains(['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex'], $oddish['references'] ?? []);
+    }
+
     public function test_rejects_duplicate_physical_identity_even_when_keys_differ(): void
     {
         $manifest = $this->manifest();
