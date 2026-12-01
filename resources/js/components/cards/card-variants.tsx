@@ -1,0 +1,126 @@
+import { Link } from '@inertiajs/react';
+import {
+    CardTextFallback,
+    CardTraitBadges,
+} from '@/components/cards/card-tile';
+import { useLocale } from '@/hooks/use-locale';
+import type { CardDetail, CardEditionLink, CardSummary } from '@/types/cards';
+
+function PrintingLink({ printing }: { printing: CardSummary }) {
+    const { languageName } = useLocale();
+
+    return (
+        <Link
+            href={printing.url}
+            className="block h-full min-w-0 space-y-2 rounded-xl border border-border bg-card p-4 [overflow-wrap:anywhere] hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+        >
+            <p className="font-medium">
+                <span lang={printing.title.language ?? undefined}>
+                    {printing.title.value ?? printing.key}
+                </span>
+                <CardTextFallback text={printing.title} />
+            </p>
+            {(printing.mainReference || printing.languages.length > 0) && (
+                <p className="text-xs text-muted-foreground">
+                    {[
+                        printing.mainReference,
+                        ...printing.languages.map(({ code, name }) =>
+                            languageName(code, name),
+                        ),
+                    ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                </p>
+            )}
+            {printing.traits.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                    <CardTraitBadges traits={printing.traits} />
+                </div>
+            )}
+        </Link>
+    );
+}
+
+export function CardVariants({
+    variants,
+    mechanicalFamily,
+}: Pick<CardDetail, 'variants' | 'mechanicalFamily'>) {
+    const { t, languageName } = useLocale();
+    const byEdition = new Map<
+        string,
+        { edition: CardEditionLink; printings: CardSummary[] }
+    >();
+
+    for (const { printing, editions } of variants) {
+        for (const edition of editions) {
+            const group = byEdition.get(edition.url);
+            if (group) {
+                group.printings.push(printing);
+            } else {
+                byEdition.set(edition.url, { edition, printings: [printing] });
+            }
+        }
+    }
+
+    return (
+        <>
+            {byEdition.size > 0 && (
+                <section className="space-y-3">
+                    <h2 className="font-display text-2xl font-bold">
+                        {t('catalog.public-cards.variants')}
+                    </h2>
+                    {Array.from(byEdition, ([url, { edition, printings }]) => (
+                        <div key={url} className="space-y-2">
+                            <h3 className="text-sm [overflow-wrap:anywhere] text-muted-foreground">
+                                {edition.expansionTitle.value &&
+                                    edition.expansionTitle.value !==
+                                        edition.name && (
+                                        <>
+                                            <span
+                                                lang={
+                                                    edition.expansionTitle
+                                                        .language ?? undefined
+                                                }
+                                            >
+                                                {edition.expansionTitle.value}
+                                            </span>
+                                            {' · '}
+                                        </>
+                                    )}
+                                <span lang={edition.language.code}>
+                                    {edition.name}
+                                </span>
+                                {' · '}
+                                {languageName(
+                                    edition.language.code,
+                                    edition.language.name,
+                                )}
+                            </h3>
+                            <ul className="grid gap-3 sm:grid-cols-2">
+                                {printings.map((printing) => (
+                                    <li key={printing.key} className="min-w-0">
+                                        <PrintingLink printing={printing} />
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </section>
+            )}
+            {mechanicalFamily.length > 0 && (
+                <section className="space-y-3">
+                    <h2 className="font-display text-2xl font-bold">
+                        {t('catalog.public-cards.mechanical-family')}
+                    </h2>
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                        {mechanicalFamily.map((printing) => (
+                            <li key={printing.key} className="min-w-0">
+                                <PrintingLink printing={printing} />
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+        </>
+    );
+}

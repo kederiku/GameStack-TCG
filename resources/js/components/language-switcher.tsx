@@ -22,22 +22,21 @@ export function LanguageSwitcher() {
         <Select
             value={locale}
             onValueChange={(language) => {
-                switchLocale(
-                    localizedUrls,
-                    language,
-                    window.location.hash,
-                    (url) => {
-                        router.post(
-                            routes['locale.update'].url(),
-                            { locale: language, route: routeKey, target: url },
-                            {
-                                preserveScroll: true,
-                                preserveState: true,
-                                headers: { 'X-Locale-Switch': 'true' },
-                            },
-                        );
-                    },
-                );
+                const hash = window.location.hash;
+                switchLocale(localizedUrls, language, hash, (url) => {
+                    router.post(
+                        routes['locale.update'].url(),
+                        { locale: language, route: routeKey, target: url },
+                        {
+                            // Let Inertia scroll to the assembly on the translated page.
+                            preserveScroll:
+                                routeKey !== 'games.cards.show' ||
+                                !hash.startsWith('#assembly-'),
+                            preserveState: true,
+                            headers: { 'X-Locale-Switch': 'true' },
+                        },
+                    );
+                });
             }}
         >
             <SelectTrigger

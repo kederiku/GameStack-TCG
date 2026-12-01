@@ -1,12 +1,13 @@
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
 import { Head, Link, router } from '@inertiajs/react';
-import { ArrowLeft, Layers2 } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { CardFilters } from '@/components/cards/card-filters';
+import { CardGrid } from '@/components/cards/card-grid';
 import { EditionImage } from '@/components/catalog/edition-image';
 import { EditionReleases } from '@/components/catalog/edition-releases';
 import { ExpansionCard } from '@/components/catalog/expansion-card';
 import { useCatalogLabels } from '@/components/catalog/use-catalog-labels';
-import { EmptyState } from '@/components/empty-state';
 import { SegmentedPicker } from '@/components/segmented-picker';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -22,9 +23,10 @@ export default function ExpansionShow({
     expansion: ExpansionDetail;
 }) {
     const routes = useLocalizedRoutes();
-    const { t, languageName } = useLocale();
+    const { t, tChoice, languageName } = useLocale();
     const { types, statuses } = useCatalogLabels();
     const edition = expansion.selectedEdition;
+    const { cards } = expansion;
     const catalogUrl = `${currentGame.url}?catalog=${encodeURIComponent(expansion.catalog.key)}`;
     return (
         <>
@@ -229,19 +231,33 @@ export default function ExpansionShow({
                     </div>
                 </dl>
                 {edition && <EditionReleases releases={edition.releases} />}
-                <EmptyState
-                    icon={Layers2}
-                    titleAs="h2"
-                    className="mt-9"
-                    title={t('catalog.expansion.cards-are-coming-soon')}
-                    description={
-                        edition
-                            ? t('catalog.edition-coming', {
-                                  language: languageName(edition.language.code),
-                              })
-                            : t('catalog.expansion.cards-description')
-                    }
-                />
+                <section
+                    aria-labelledby="edition-cards"
+                    className="mt-9 space-y-5"
+                >
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h2
+                            id="edition-cards"
+                            className="font-display text-3xl font-bold"
+                        >
+                            {t('catalog.public-cards.title')}
+                        </h2>
+                        <p
+                            role="status"
+                            className="text-sm text-muted-foreground"
+                        >
+                            {tChoice('catalog.public-cards.count', cards.total)}
+                        </p>
+                    </div>
+                    {edition && (
+                        <CardFilters
+                            cards={cards}
+                            edition={edition.language.code}
+                            url={expansion.url}
+                        />
+                    )}
+                    <CardGrid cards={cards} />
+                </section>
                 {expansion.related.length > 0 && (
                     <section className="mt-10">
                         <h2 className="font-display text-3xl font-bold">

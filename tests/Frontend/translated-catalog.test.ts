@@ -41,6 +41,25 @@ void test('expansion renders text with independent language provenance and omits
                             editions: [],
                             related: [],
                             selectedEdition: null,
+                            cards: {
+                                data: [],
+                                total: 0,
+                                currentPage: 1,
+                                lastPage: 1,
+                                links: [],
+                                filters: {
+                                    q: '',
+                                    cardLanguage: null,
+                                    rarity: null,
+                                    finish: null,
+                                    cardSort: 'catalog',
+                                },
+                                facets: {
+                                    languages: [],
+                                    rarities: [],
+                                    finishes: [],
+                                },
+                            },
                         },
                         errors: {},
                     },
@@ -55,6 +74,8 @@ void test('expansion renders text with independent language provenance and omits
                 setup: ({ App, props }) => createElement(App, props),
             });
             assert.ok(response && typeof response === 'object');
+            assert.match(response.body, /0 versions? cataloguées?/);
+            assert.match(response.body, /Aucune version cataloguée/);
             assert.match(
                 response.body,
                 /<h1[^>]*lang=""[^>]*>Historical title<\/h1>/,
