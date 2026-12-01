@@ -117,6 +117,14 @@ class CardPrintingResourceTest extends TestCase
             ->where('card.printingRelations.0.sources.0.url', $sources[0]['url']));
         $incoming->callTableAction(DeleteAction::class, $relation)->assertHasNoActionErrors();
         $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page->has('card.printingRelations', 0));
+        foreach ([
+            'fr' => ['Aucun lien entre impressions', 'Reliez cette impression à une autre impression du même jeu.'],
+            'en' => ['No printing relationships', 'Link this printing to another printing from the same game.'],
+        ] as $locale => [$heading, $description]) {
+            app()->setLocale($locale);
+            Filament::setCurrentPanel(Filament::getPanel(AdminPanels::id($locale)));
+            Livewire::test($manager, $context)->assertSee($heading)->assertSee($description);
+        }
         $this->actingAs(User::factory()->create());
         Livewire::test($manager, $context)->assertForbidden();
     }

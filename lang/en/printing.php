@@ -3,6 +3,8 @@
 return [
     'reference_kind' => 'Identifier system (key)',
     'reference_identifier' => 'External identifier',
+    'no_relations' => 'No printing relationships',
+    'no_relations_help' => 'Link this printing to another printing from the same game.',
     'source_printing' => 'Source printing',
     'target_printing' => 'Target printing',
     'images' => 'Images',

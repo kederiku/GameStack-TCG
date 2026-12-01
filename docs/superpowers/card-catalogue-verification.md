@@ -49,6 +49,10 @@ consigne les résultats de la CI distante et l’état de la revue indépendante
 | `make up`           | Tous les services sont sains. Les volumes existants sont conservés.                                                                    |
 | `make test-storage` | Garage réel après `make up`, 3 tests et 51 assertions réussis.                                                                         |
 
+Le contrôle complet porte sur `ff31604`. Le complément de libellés issu du
+parcours Chrome a ensuite passé le test Filament ciblé (43 assertions),
+le contrôle des dictionnaires, Pint et le contrôle de format du rapport.
+
 Un essai précédent a atteint le délai Composer de 300 s pendant la suite PHP.
 La vague finale a terminé avec ce même délai.
 
@@ -128,6 +132,23 @@ couverture des thèmes et des données de démonstration.
   données synthétiques ont retrouvé leurs champs et visibilités initiaux
   après les essais publics. Le média de démonstration reste sur la version
   synthétique masquée.
+
+Le contrôle final dans Chrome a couvert les nouveaux formulaires français sur
+des fiches synthétiques masquées. La recherche d’impressions a affiché les clés
+et les numéros des variantes. Une relation éditoriale entre deux impressions a
+été créée avec ses notes et sa source d’observation, puis rouverte avec les
+mêmes valeurs. Sur la définition, l’identifiant externe `QA-REFERENCE-002`,
+son système `qa-local` et son URL locale étaient présents après enregistrement,
+rechargement et réouverture. Les fiches sont restées masquées. Ce parcours a
+également révélé le texte générique de l’onglet sans relation. Le test Filament
+vérifie désormais son titre et sa description en français et en anglais.
+
+Après réexécution du seed, le navigateur intégré a ouvert _Urza, Lord
+Protector_ avec l’assemblage sélectionné, puis _The Mightstone and Weakstone_
+sur le placement du fragment inférieur au verso. Sous Vite, les deux fiches
+affichaient un seul résultat de loyauté 7, le bloc statique puis les cinq
+résumés dans l’ordre +2, +1, 0, −3, −10. La transcription du fragment
+indiquait toujours « Non relevé ».
 
 ### Portée des essais navigateur
 

@@ -48,6 +48,7 @@ class PrintingRelationsRelationManager extends CatalogRelationManager
         return $table->query(CardPrintingRelation::query()
             ->where(fn (Builder $query) => $query->where('source_printing_id', $owner->getKey())->orWhere('target_printing_id', $owner->getKey()))
             ->with(['sourcePrinting', 'targetPrinting']))
+            ->emptyStateHeading(__('printing.no_relations'))->emptyStateDescription(__('printing.no_relations_help'))
             ->recordTitle(fn (CardPrintingRelation $record): string => self::types()[$record->type])
             ->columns([
                 TextColumn::make('sourcePrinting.name')->label(__('printing.source_printing'))->description(fn (CardPrintingRelation $record): string => $record->sourcePrinting->key)

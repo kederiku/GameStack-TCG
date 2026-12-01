@@ -3,6 +3,8 @@
 return [
     'reference_kind' => 'Système d’identification (clé)',
     'reference_identifier' => 'Identifiant externe',
+    'no_relations' => 'Aucun lien entre impressions',
+    'no_relations_help' => 'Reliez cette impression à une autre impression du même jeu.',
     'source_printing' => 'Impression source',
     'target_printing' => 'Impression cible',
     'images' => 'Visuels',
