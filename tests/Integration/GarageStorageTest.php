@@ -3,6 +3,8 @@
 namespace Tests\Integration;
 
 use App\Actions\Games\SaveGame;
+use App\Models\CardAssembly;
+use App\Models\CardPrinting;
 use App\Models\Game;
 use App\Models\SeriesImage;
 use App\Services\CatalogImages;
@@ -12,7 +14,8 @@ use Database\Seeders\ContentLanguagesSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Tests\Concerns\BuildsCatalog;
+use Illuminate\Validation\ValidationException;
+use Tests\Concerns\BuildsCards;
 use Tests\Concerns\UsesIsolatedSchema;
 use Tests\TestCase;
 
@@ -20,7 +23,7 @@ use Tests\TestCase;
 // Uses the dedicated testing database and removes only its own UUID objects.
 class GarageStorageTest extends TestCase
 {
-    use BuildsCatalog;
+    use BuildsCards;
     use UsesIsolatedSchema;
 
     /** @var list<string> */
@@ -116,6 +119,81 @@ class GarageStorageTest extends TestCase
         $this->assertTrue($disk->exists($replacement));
 
         $series->delete();
+        $this->assertFalse($disk->exists($replacement));
+    }
+
+    public function test_card_media_follow_graph_rollback_and_reference_checks_on_real_storage(): void
+    {
+        $card = $this->cardDefinition();
+        $edition = $this->edition($this->expansion($this->catalog($card->game)));
+        $printing = $this->printing($card, $edition);
+        $state = $printing->sides()->sole()->states()->sole();
+        $image = $this->saveCatalog($printing->images()->make(), [
+            'state_id' => $state->id, 'image' => UploadedFile::fake()->image('card.png', 32, 16),
+        ]);
+        $this->paths[] = $original = $image->image;
+        $disk = CatalogImages::disk();
+        $this->assertTrue(app(CatalogImages::class)->isManagedPath($original));
+        $this->assertSame('image/avif', $disk->mimeType($original));
+
+        DB::beginTransaction();
+        try {
+            $updated = $this->saveCatalog($image, ['image' => UploadedFile::fake()->image('rollback.png', 10, 10)]);
+            $this->paths[] = $rolledBack = $updated->image;
+            $this->assertTrue($disk->exists($rolledBack));
+        } finally {
+            DB::rollBack();
+        }
+        $this->assertSame($original, $image->fresh()->image);
+        $this->assertTrue($disk->exists($original));
+        $this->assertFalse($disk->exists($rolledBack));
+
+        $image = $this->saveCatalog($image, ['image' => UploadedFile::fake()->image('replacement.png', 12, 12)]);
+        $this->paths[] = $replacement = $image->image;
+        $this->assertFalse($disk->exists($original));
+        $this->assertTrue($disk->exists($replacement));
+        DB::table('expansion_editions')->where('id', $edition->id)->update(['image' => $replacement]);
+        $secondImage = $this->saveCatalog($printing->images()->make(), ['image' => UploadedFile::fake()->image('second.png')]);
+        $this->paths[] = $unshared = $secondImage->image;
+        $assembly = CardAssembly::create(['game_id' => $printing->game_id, 'type' => 'panorama', 'profile' => 'legend',
+            'key' => 'panorama', 'name' => 'Panorama']);
+        $assembly->members()->create(['slot' => 'top', 'printing_id' => $printing->id]);
+        $assemblyImage = $this->saveCatalog($assembly->images()->make(), ['image' => UploadedFile::fake()->image('assembly.png')]);
+        $this->paths[] = $assembled = $assemblyImage->image;
+        $printing->update(['is_visible' => true]);
+        try {
+            $printing->delete();
+            $this->fail('An assembly still uses the printing.');
+        } catch (ValidationException $exception) {
+            $this->assertSame(__('validation.cards.printing_in_assembly'), $exception->errors()['record'][0]);
+        }
+        $this->assertTrue($disk->exists($replacement));
+        $this->assertTrue($disk->exists($unshared));
+
+        DB::transaction(function () use ($assembly, $assembled, $disk): void {
+            $this->assertTrue($assembly->delete());
+            $this->assertTrue($disk->exists($assembled));
+        });
+        $this->assertFalse($disk->exists($assembled));
+
+        DB::beginTransaction();
+        try {
+            $this->assertTrue($printing->delete());
+            $this->assertNull($image->fresh());
+            $this->assertTrue($disk->exists($replacement));
+            $this->assertTrue($disk->exists($unshared));
+        } finally {
+            DB::rollBack();
+        }
+        $printing = CardPrinting::findOrFail($printing->id);
+        $this->assertTrue($printing->is_visible);
+        $this->assertModelExists($secondImage);
+        $this->assertTrue($disk->exists($unshared));
+
+        $this->assertTrue($printing->delete());
+        $this->assertFalse($disk->exists($unshared));
+        $this->assertTrue($disk->exists($replacement));
+        $this->assertTrue($edition->delete());
         $this->assertFalse($disk->exists($replacement));
     }
 }

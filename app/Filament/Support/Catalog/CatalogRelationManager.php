@@ -57,7 +57,7 @@ abstract class CatalogRelationManager extends RelationManager
             });
     }
 
-    private function actionStatePath(Action $action): string
+    protected function actionStatePath(Action $action): string
     {
         return $this->getMountedActionSchema(mountedAction: $action)?->getStatePath() ?? '';
     }

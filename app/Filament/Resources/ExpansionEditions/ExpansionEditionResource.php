@@ -4,6 +4,7 @@ namespace App\Filament\Resources\ExpansionEditions;
 
 use App\Filament\Concerns\HasLocalizedRoutes;
 use App\Filament\Resources\ExpansionEditions\Pages\EditExpansionEdition;
+use App\Filament\Resources\ExpansionEditions\RelationManagers\CardsRelationManager;
 use App\Filament\Resources\ExpansionEditions\RelationManagers\ReleasesRelationManager;
 use App\Filament\Resources\ExpansionEditions\Schemas\ExpansionEditionForm;
 use App\Filament\Support\LocalizedPageRegistration;
@@ -34,7 +35,7 @@ class ExpansionEditionResource extends Resource
     /** @return list<class-string<RelationManager>> */
     public static function getRelations(): array
     {
-        return [ReleasesRelationManager::class];
+        return [ReleasesRelationManager::class, CardsRelationManager::class];
     }
 
     /** @return array<string, PageRegistration> */

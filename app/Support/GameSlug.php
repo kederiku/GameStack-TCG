@@ -21,6 +21,10 @@ class GameSlug
         $reserved = [...self::RESERVED, ...array_keys(Locales::all())];
         foreach (array_keys(Locales::all()) as $locale) {
             foreach (app(TranslationFiles::class)->routes($locale) as $path) {
+                // Game subroutes introduce no top-level path that can conflict with a slug.
+                if (str_starts_with($path, '{game}/')) {
+                    continue;
+                }
                 foreach (explode('/', $path) as $segment) {
                     if ($segment !== '' && ! str_contains($segment, '{')) {
                         $reserved[] = $segment;

@@ -9,7 +9,7 @@ RUN := $(DC) run --rm --no-deps app
 EXEC := $(DC) exec app
 ARGS ?=
 
-.PHONY: help env init up down stop restart logs ps admin artisan composer npm shell migrate seed test test-storage check build assets translations format storage-init storage-password
+.PHONY: help env init up down stop restart logs ps admin artisan composer npm shell migrate seed seed-cards-demo test test-storage check build assets translations format storage-init storage-password
 
 help: ## Afficher les commandes disponibles
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "  %-12s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -85,6 +85,9 @@ migrate: ## Exécuter les migrations
 seed: ## Charger ou rétablir le catalogue TCG de référence
 	$(EXEC) php artisan db:seed
 
+seed-cards-demo: ## Ajouter les cartes de démonstration manquantes en local
+	$(EXEC) php artisan cards:seed-demo
+
 test: ## Exécuter les tests dans une base PostgreSQL dédiée
 	$(RUN) php artisan config:clear
 	$(RUN) php artisan test $(ARGS)
@@ -95,7 +98,7 @@ test-storage: ## Vérifier le cycle des images sur Garage réel (après make up)
 
 check: ## Vérifier PHP, frontend, types et tests
 	$(RUN) php artisan localization:check
-	$(RUN) composer test
+	$(RUN) composer run-script --timeout=600 test
 	$(RUN) npm run check
 	$(RUN) npm run types:check
 

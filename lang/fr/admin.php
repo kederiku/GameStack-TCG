@@ -2,6 +2,12 @@
 
 return [
     'translation' => [
+        'flavor_text' => 'Texte d’ambiance',
+        'text' => 'Texte de capacité',
+        'suppress_flavor_text' => 'Laisser le texte d’ambiance vide dans cette langue, sans repli',
+        'alt_text' => 'Texte alternatif',
+        'suppress_alt_text' => 'Laisser le texte alternatif vide pour cette langue, sans repli',
+        'suppress_text' => 'Laisser le texte de capacité vide dans cette langue, sans repli',
         'heading' => 'Traduction',
         'language' => 'Langue du contenu',
         'help' => 'Choisissez la langue du texte à modifier. Enregistrez vos modifications avant de changer de langue.',
@@ -25,6 +31,9 @@ return [
         'catalogs' => 'Catalogues',
         'series' => 'Séries',
         'expansions' => 'Extensions',
+        'card-printings' => 'Versions de cartes',
+        'card-assemblies' => 'Assemblages',
+        'cards' => 'Cartes de référence',
         'expansion-editions' => 'Éditions',
         'languages' => 'Langues',
         'markets' => 'Marchés',
@@ -45,6 +54,12 @@ return [
         'expansions' => [
             'singular' => 'extension ou ensemble',
             'plural' => 'extensions et ensembles',
+        ],
+        'card-printings' => ['singular' => 'version de carte', 'plural' => 'Versions de cartes'],
+        'card-assemblies' => ['singular' => 'assemblage', 'plural' => 'Assemblages'],
+        'cards' => [
+            'singular' => 'Carte de référence',
+            'plural' => 'Cartes de référence',
         ],
         'expansion-editions' => [
             'singular' => 'édition',

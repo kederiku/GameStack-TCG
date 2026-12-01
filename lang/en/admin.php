@@ -2,6 +2,12 @@
 
 return [
     'translation' => [
+        'flavor_text' => 'Flavor text',
+        'text' => 'Ability text',
+        'suppress_flavor_text' => 'Leave the flavor text empty in this language, without fallback',
+        'alt_text' => 'Alternative text',
+        'suppress_alt_text' => 'Leave alternative text empty in this language, without fallback',
+        'suppress_text' => 'Leave the ability text empty in this language, without fallback',
         'heading' => 'Translation',
         'language' => 'Content language',
         'help' => 'Choose the language of the text to edit. Save your changes before switching languages.',
@@ -25,6 +31,9 @@ return [
         'catalogs' => 'Catalogs',
         'series' => 'Series',
         'expansions' => 'Expansions',
+        'card-printings' => 'Card printings',
+        'card-assemblies' => 'Card assemblies',
+        'cards' => 'Reference cards',
         'expansion-editions' => 'Editions',
         'languages' => 'Languages',
         'markets' => 'Markets',
@@ -45,6 +54,12 @@ return [
         'expansions' => [
             'singular' => 'expansion or set',
             'plural' => 'expansions and sets',
+        ],
+        'card-printings' => ['singular' => 'card printing', 'plural' => 'Card printings'],
+        'card-assemblies' => ['singular' => 'card assembly', 'plural' => 'Card assemblies'],
+        'cards' => [
+            'singular' => 'Reference card',
+            'plural' => 'Reference cards',
         ],
         'expansion-editions' => [
             'singular' => 'edition',

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
+ * @property int $game_id
  * @property int $expansion_id
  * @property int $language_id
  * @property string $name
@@ -51,6 +52,12 @@ class ExpansionEdition extends CatalogRecord
     public function language(): BelongsTo
     {
         return $this->belongsTo(Language::class);
+    }
+
+    /** @return HasMany<CardCatalogEntry, $this> */
+    public function cardCatalogEntries(): HasMany
+    {
+        return $this->hasMany(CardCatalogEntry::class, 'edition_id');
     }
 
     /** @return HasMany<ExpansionRelease, $this> */

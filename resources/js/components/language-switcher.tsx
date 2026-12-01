@@ -23,20 +23,14 @@ export function LanguageSwitcher() {
             value={locale}
             onValueChange={(language) => {
                 switchLocale(
-                    localizedUrls,
-                    language,
-                    window.location.hash,
-                    (url) => {
-                        router.post(
-                            routes['locale.update'].url(),
-                            { locale: language, route: routeKey, target: url },
-                            {
-                                preserveScroll: true,
-                                preserveState: true,
-                                headers: { 'X-Locale-Switch': 'true' },
-                            },
-                        );
+                    {
+                        alternates: localizedUrls,
+                        route: routeKey,
+                        endpoint: routes['locale.update'].url(),
+                        locale: language,
+                        hash: window.location.hash,
                     },
+                    (...request) => router.post(...request),
                 );
             }}
         >

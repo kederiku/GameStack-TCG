@@ -2,7 +2,6 @@
 
 namespace App\Support\Localization;
 
-use App\Support\Catalog\CatalogRules;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 
@@ -13,7 +12,8 @@ final class PublicMetadata
     {
         $key = LocalizedRoutes::key($request);
         $route = $request->route();
-        if (! $route instanceof Route || ! in_array($key, ['home', 'games.show', 'games.expansions.show'], true)
+        if (! $route instanceof Route || ! in_array($key, ['home', 'games.show', 'games.expansions.show', 'games.cards.show'], true)
+            || ($key === 'games.cards.show' && ! $request->attributes->has('public_card_view'))
             || $request->has('signature') || in_array('signed', $route->gatherMiddleware(), true)) {
             return ['canonical' => null, 'alternates' => [], 'robots' => 'noindex,nofollow'];
         }
@@ -28,17 +28,13 @@ final class PublicMetadata
                 }
             }
         } elseif ($key === 'games.expansions.show') {
-            $edition = LocalizedRoutes::query($request)['edition'] ?? '';
-            if (CatalogRules::validLanguageCode($edition)) {
-                $query['edition'] = CatalogRules::languageCode($edition);
-            }
+            $query = $request->attributes->get('public_card_list_query', []);
         }
-        $filtered = $query !== [];
+        $filtered = array_diff_key($query, ['cardPage' => true]) !== [];
         $page = $request->attributes->getInt('public_catalog_page', 1);
         if ($key === 'games.show' && $page > 1) {
             $query['page'] = $page;
         }
-
         $urls = [];
         $parameters = $route->parameters();
         unset($parameters['_locale']);

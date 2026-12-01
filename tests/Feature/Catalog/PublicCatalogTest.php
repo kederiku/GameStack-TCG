@@ -4,16 +4,17 @@ namespace Tests\Feature\Catalog;
 
 use App\Models\ExpansionRelation;
 use App\Models\Game;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Concerns\BuildsCatalog;
+use Tests\Concerns\RefreshesPublicCatalogDatabase;
 use Tests\TestCase;
 
 class PublicCatalogTest extends TestCase
 {
     use BuildsCatalog;
-    use RefreshDatabase;
+    use RefreshesPublicCatalogDatabase;
 
     public function test_only_effectively_visible_records_reach_the_list_counts_and_search(): void
     {
@@ -61,6 +62,34 @@ class PublicCatalogTest extends TestCase
         Game::factory()->create(['slug' => 'other']);
         $this->get('/fr/other/international/base-set')->assertNotFound();
         $this->get('/fr/pokemon/missing/base-set')->assertNotFound();
+    }
+
+    public function test_an_unrelated_commit_during_an_edition_read_preserves_its_status(): void
+    {
+        $game = Game::factory()->create(['slug' => 'pokemon']);
+        $expansion = $this->expansion($this->catalog($game));
+        config(['database.connections.catalog_background' => config('database.connections.pgsql')]);
+        $background = DB::connection('catalog_background');
+        $this->beforeApplicationDestroyed(fn () => DB::purge('catalog_background'));
+        $this->assertSame('gamestackr_testing', $background->scalar('SELECT current_database()'));
+        $commitDuringRequest = false;
+        DB::listen(static function (QueryExecuted $query) use ($background, &$commitDuringRequest): void {
+            if ($commitDuringRequest && $query->connectionName === 'pgsql' && str_contains($query->sql, 'from "games"')) {
+                $commitDuringRequest = false;
+                // Allocate and commit an XID without touching any catalogue rows.
+                $background->scalar('SELECT pg_current_xact_id()');
+            }
+        });
+        foreach ([404, 200] as $status) {
+            $expansion->update(['is_visible' => $status === 200]);
+            $commitDuringRequest = true;
+            $response = $this->get('/fr/pokemon/international/base-set');
+            $this->assertFalse($commitDuringRequest);
+            $response->assertStatus($status);
+            if ($status === 200) {
+                $response->assertInertia(fn (Assert $page) => $page->where('expansion.id', $expansion->id));
+            }
+        }
     }
 
     public function test_identical_expansion_keys_in_different_catalogs_are_distinct(): void

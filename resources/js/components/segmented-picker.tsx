@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { cn } from '@/lib/utils';
 
 export function SegmentedPicker({
     label,
@@ -10,7 +12,13 @@ export function SegmentedPicker({
     label: string;
     value: string;
     onValueChange: (value: string) => void;
-    options: { value: string; label: string; lang?: string; count?: number }[];
+    options: {
+        value: string;
+        label: string;
+        lang?: string;
+        count?: number;
+        caption?: ReactNode;
+    }[];
 }) {
     return (
         <ToggleGroup
@@ -26,9 +34,15 @@ export function SegmentedPicker({
                 <ToggleGroupItem
                     key={option.value}
                     value={option.value}
-                    className="h-11 max-w-full shrink rounded-lg px-4 text-xs font-medium whitespace-normal text-muted-foreground first:rounded-lg last:rounded-lg hover:bg-accent data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+                    className={cn(
+                        'h-11 max-w-full shrink rounded-lg px-4 text-xs font-medium whitespace-normal text-muted-foreground first:rounded-lg last:rounded-lg hover:bg-accent data-[state=on]:bg-primary data-[state=on]:text-primary-foreground',
+                        option.caption && 'h-auto min-h-11 py-2',
+                    )}
                 >
-                    <span lang={option.lang}>{option.label}</span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
+                        <span lang={option.lang}>{option.label}</span>
+                        {option.caption}
+                    </span>
                     {option.count !== undefined && (
                         <Badge
                             variant="secondary"

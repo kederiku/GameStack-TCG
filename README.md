@@ -304,7 +304,9 @@ Un catalogue vide affiche « Le catalogue se prépare ».
 Chaque fiche `/{locale}/{jeu}/{catalogue}/{extension}` présente les éditions visibles et
 leurs sorties par marché et canal. `edition=fr` sélectionne une édition ; un
 choix indisponible déclenche un repli annoncé. Les logos restent propres aux
-éditions. Les cartes, collections et prix restent à venir.
+éditions. La liste présente 36 impressions physiques par page pour l’édition
+sélectionnée. Chaque fiche donne accès aux variantes, aux faces, aux médias
+et aux assemblages visibles.
 
 Le sélecteur de langue ouvre la même page sous `/fr` ou `/en`, indépendamment
 de la langue des éditions. Le préfixe détermine la langue de la réponse. Le
@@ -380,6 +382,47 @@ originaux ne sont pas nécessaires à l’exécution du seed. Les variantes de c
 les totaux de collection et les correspondances entre extensions ne sont pas
 importés dans des objets métier supplémentaires.
 
+## Cartes et impressions de démonstration
+
+Dans Filament, **Cartes de référence** permet de saisir la référence et ses
+parties. Dans **Versions de cartes**, on renseigne l’édition, la langue imprimée,
+les faces et les observations propres à cette version physique. Les règles de référence et
+la transcription du support s’éditent séparément. Publier l’impression quand
+son rattachement et ses faces sont complets. La rubrique **Assemblages** relie
+les impressions qui composent un résultat commun. Le sélecteur FR/EN du site
+change la langue de l’interface et conserve l’impression sélectionnée.
+
+Sur une installation locale neuve, exécuter `make init`. Pour reprendre une
+installation qui utilise l’historique de migrations actuel, exécuter `make up`
+puis `make migrate`. Charger le catalogue de référence et les exemples avec
+les commandes suivantes.
+
+```sh
+make seed
+make seed-cards-demo
+```
+
+`make seed-cards-demo` ajoute 23 impressions sourcées aux douze jeux du catalogue de
+référence. Elle est réservée à l’environnement local et à la base de tests
+`gamestackr_testing`. `make seed` charge le catalogue de référence seul. La
+commande de démonstration signale les jeux, profils et éditions manquants ou
+incompatibles avant d’écrire. Les clés `demo-` lui sont réservées. Une nouvelle
+exécution crée les éléments absents et préserve les retouches, y compris les
+masquages et les images remplacées. Les visuels locaux sont marqués
+**Démonstration** et peuvent être remplacés depuis Filament.
+
+Pour parcourir les exemples, ouvrir l’édition anglaise de _Spark of Rebellion_
+et basculer entre les faces de Luke Skywalker. Dans _ROMANCE DAWN_, les deux
+Nami partagent le numéro OP01-016. Dans _SWSH Black Star Promos_, chaque carte
+Mewtwo ouvre aussi l’assemblage V-UNION.
+
+Vérifier le peuplement sur la base de test dédiée avec
+`make test ARGS='--filter=CardDemoSeederTest'`. Les sources, la couverture et les
+limites des observations sont décrites dans le
+[guide des cartes de démonstration](database/seeders/data/cards-demo/README.md).
+Voir aussi les
+[vérifications du catalogue de cartes](docs/superpowers/card-catalogue-verification.md).
+
 ## Dashboard et composants partagés
 
 `/dashboard` propose **Mon espace** aux comptes connectés et vérifiés : accueil
@@ -429,6 +472,7 @@ Voir aussi [les vérifications de l’harmonisation](docs/superpowers/design-har
 | `make admin`                 | Créer un administrateur                          |
 | `make migrate`               | Exécuter les migrations                          |
 | `make seed`                  | Charger ou rétablir le catalogue de référence    |
+| `make seed-cards-demo`       | Ajouter les cartes de démonstration en local     |
 | `make test`                  | Suite de tests sur PostgreSQL dédié              |
 | `make check`                 | PHP/Pint, PHPStan, tests, frontend et TypeScript |
 | `make format`                | Formater le code PHP et frontend                 |

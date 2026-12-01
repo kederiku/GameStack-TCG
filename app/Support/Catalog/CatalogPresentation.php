@@ -2,6 +2,10 @@
 
 namespace App\Support\Catalog;
 
+use App\Models\Card;
+use App\Models\CardAssembly;
+use App\Models\CardPart;
+use App\Models\CardPrinting;
 use App\Models\Catalog;
 use App\Models\Expansion;
 use App\Models\Game;
@@ -35,6 +39,10 @@ class CatalogPresentation
             $record instanceof Market => 'markets',
             $record instanceof Series => 'series',
             $record instanceof Expansion => 'expansions',
+            $record instanceof CardPrinting => 'card_printings',
+            $record instanceof CardAssembly => 'card_assemblies',
+            $record instanceof Card => 'cards',
+            $record instanceof CardPart => 'card_parts',
             default => throw new InvalidArgumentException('No translated name for this record.'),
         };
         $name = $table.'.name';

@@ -3,8 +3,10 @@
 namespace App\Filament\Support\Catalog;
 
 use App\Actions\Catalog\SaveCatalogRecord;
+use App\Models\CardRecord;
 use App\Models\CatalogRecord;
 use App\Models\Game;
+use Closure;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Notifications\Notification;
@@ -15,8 +17,13 @@ use Throwable;
 
 class CatalogActions
 {
-    /** @param array<string, mixed> $data */
-    public static function save(CatalogRecord $record, array $data, string $statePath): CatalogRecord
+    /** @template T of CatalogRecord
+     * @param  T  $record
+     * @param  array<string, mixed>  $data
+     * @param  array<string, string>  $errorFields
+     * @return T
+     */
+    public static function save(CatalogRecord $record, array $data, string $statePath, array $errorFields = []): CatalogRecord
     {
         if ($record->exists) {
             Gate::authorize('update', $record);
@@ -24,16 +31,8 @@ class CatalogActions
             Gate::authorize('create', $record::class);
         }
 
-        try {
-            $saved = TranslationFields::save($record, $data, app(SaveCatalogRecord::class)->handle(...));
-        } catch (ValidationException $exception) {
-            $messages = [];
-            foreach ($exception->errors() as $field => $errors) {
-                $messages[$statePath.'.'.$field] = $errors;
-            }
-
-            throw ValidationException::withMessages($messages);
-        }
+        /** @var T $saved The catalogue and translation services save the given model type. */
+        $saved = self::withFieldErrors($statePath, static fn (): CatalogRecord => TranslationFields::save($record, $data, app(SaveCatalogRecord::class)->handle(...)), $errorFields);
 
         if (! $record->exists) {
             return $saved;
@@ -45,7 +44,27 @@ class CatalogActions
         return $record;
     }
 
-    public static function delete(): DeleteAction
+    /** @template T
+     * @param  Closure(): T  $handle
+     * @param  array<string, string>  $errorFields
+     * @return T
+     */
+    public static function withFieldErrors(string $statePath, Closure $handle, array $errorFields = []): mixed
+    {
+        try {
+            return $handle();
+        } catch (ValidationException $exception) {
+            $messages = [];
+            foreach ($exception->errors() as $field => $errors) {
+                $messages[ltrim($statePath.'.'.($errorFields[$field] ?? $field), '.')] = $errors;
+            }
+
+            throw ValidationException::withMessages($messages);
+        }
+    }
+
+    /** @param (Closure(CardRecord): int)|null $expectedVersion */
+    public static function delete(?Closure $expectedVersion = null): DeleteAction
     {
         return DeleteAction::make()
             ->label(__('admin.labels.delete'))
@@ -55,11 +74,13 @@ class CatalogActions
             ->modalSubmitActionLabel(__('admin.labels.delete'))
             ->modalCancelActionLabel(__('admin.labels.cancel'))
             ->successNotificationTitle(__('admin.labels.record-deleted'))
-            ->using(static function (CatalogRecord|Game $record): ?bool {
+            ->using(static function (CatalogRecord|Game $record) use ($expectedVersion): ?bool {
                 Gate::authorize('delete', $record);
 
                 try {
-                    return $record->delete();
+                    return $record instanceof CardRecord && $expectedVersion !== null
+                        ? $record->delete($expectedVersion($record))
+                        : $record->delete();
                 } catch (Throwable $exception) {
                     if (! $exception instanceof ValidationException) {
                         throw $exception;

@@ -2,11 +2,13 @@
 
 namespace App\Filament\Resources\Games\Schemas;
 
+use App\Filament\Support\Catalog\CatalogLabels;
 use App\Filament\Support\Catalog\TranslationFields;
 use App\Models\Game;
 use App\Services\GameImages;
 use App\Support\GameSlug;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -67,6 +69,9 @@ class GameForm
                                 ->rules(fn (): array => [Rule::notIn(GameSlug::reserved())])
                                 ->validationMessages(['not_in' => __('validation.catalog.reserved_slug')])
                                 ->helperText(__('admin.games.slug_help')),
+                            Select::make('card_profile_key')->label(__('catalog.cards.profile'))
+                                ->native(false)->options(CatalogLabels::cardProfiles())
+                                ->placeholder(__('catalog.cards.profile_default'))->helperText(__('catalog.cards.profile_help')),
                         ]),
                     Section::make(__('admin.labels.history'))->collapsed()
                         ->description(__('admin.games.history_help'))

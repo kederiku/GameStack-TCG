@@ -21,7 +21,16 @@ class PublicCatalog
     /** @return Builder<Expansion> */
     private function visible(): Builder
     {
-        return Expansion::query()->where('expansions.is_visible', true)
+        return self::constrainVisibleExpansion(Expansion::query());
+    }
+
+    /**
+     * @param  Builder<Expansion>  $query
+     * @return Builder<Expansion>
+     */
+    public static function constrainVisibleExpansion(Builder $query): Builder
+    {
+        return $query->where('expansions.is_visible', true)
             ->whereHas('catalog', fn (Builder $query) => $query->where('is_visible', true)
                 ->whereHas('game', fn (Builder $games) => $games->where('is_visible', true)->whereNotIn('slug', GameSlug::reserved())))
             ->where(fn (Builder $query) => $query->whereNull('series_id')->orWhereHas('series', fn (Builder $series) => $series->where('is_visible', true)));
@@ -112,6 +121,7 @@ class PublicCatalog
             ...$this->presentation->card($expansion),
             'editions' => $expansion->editions->map(fn (ExpansionEdition $item) => $this->presentation->edition($item))->values(),
             'selectedEdition' => $edition ? $this->presentation->edition($edition) : null,
+            'cards' => $this->presentation->cards($edition, $request),
             'editionFallback' => $requested !== '' && ($edition === null || CatalogRules::languageCode($edition->language->code) !== CatalogRules::languageCode($requested)),
             'related' => $related->map(fn (Expansion $item) => $this->presentation->card($item))->values(),
         ];

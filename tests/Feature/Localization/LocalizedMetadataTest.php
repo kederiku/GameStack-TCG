@@ -7,14 +7,14 @@ use App\Models\Game;
 use App\Models\User;
 use DOMDocument;
 use DOMXPath;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\Concerns\BuildsCatalog;
+use Tests\Concerns\RefreshesPublicCatalogDatabase;
 use Tests\TestCase;
 
 class LocalizedMetadataTest extends TestCase
 {
-    use BuildsCatalog, RefreshDatabase;
+    use BuildsCatalog, RefreshesPublicCatalogDatabase;
 
     public function test_french_page_has_reciprocal_alternate(): void
     {
@@ -36,7 +36,7 @@ class LocalizedMetadataTest extends TestCase
         $base = $this->expansion($catalog);
         $base->update(['name' => 'Cards 1']);
         DB::table('expansions')->insert(array_map(fn (int $i): array => [
-            'catalog_id' => $catalog->id, 'key' => 'set-'.$i, 'type' => 'main', 'name' => 'Cards '.$i,
+            'catalog_id' => $catalog->id, 'game_id' => $game->id, 'key' => 'set-'.$i, 'type' => 'main', 'name' => 'Cards '.$i,
         ], range(2, 37)));
         $edition = $this->edition($base);
         $this->assertSame('en', $edition->language->code);

@@ -6,6 +6,7 @@ return [
     'games' => [
         'show' => '{game}',
         'expansion' => '{game}/{catalogKey}/{expansionKey}',
+        'card' => '{game}/cards/printings/{printingKey}',
     ],
     'locale' => 'preferences/locale',
     'auth' => [
@@ -58,6 +59,9 @@ return [
             'catalogs' => 'catalogs',
             'series' => 'series',
             'expansions' => 'expansions',
+            'cards' => 'cards',
+            'card-printings' => 'card-printings',
+            'card-assemblies' => 'card-assemblies',
             'expansion-editions' => 'expansion-editions',
             'languages' => 'languages',
             'markets' => 'markets',

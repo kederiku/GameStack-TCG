@@ -2,6 +2,13 @@
 
 namespace App\Support\Catalog;
 
+use App\Models\Card;
+use App\Models\CardAbility;
+use App\Models\CardAssembly;
+use App\Models\CardPart;
+use App\Models\CardPrinting;
+use App\Models\CardTraitTerm;
+use App\Models\CardVariantGroup;
 use App\Models\Catalog;
 use App\Models\CatalogRecord;
 use App\Models\Expansion;
@@ -13,6 +20,8 @@ use App\Models\Language;
 use App\Models\Market;
 use App\Models\Series;
 use App\Models\SeriesImage;
+use App\Support\Cards\CardRecordRules;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Validator;
@@ -39,6 +48,12 @@ class CatalogRules
 
     public static function validate(CatalogRecord $record): void
     {
+        if (CardRecordRules::supports($record)) {
+            CardRecordRules::validate($record);
+
+            return;
+        }
+
         $rules = self::fields($record);
         $data = array_map(
             static fn (mixed $value): mixed => is_string($value) ? trim($value) : $value,
@@ -119,14 +134,21 @@ class CatalogRules
         return implode('-', $parts);
     }
 
-    public static function rejectDuplicate(CatalogRecord $record): never
+    public static function rejectDuplicate(CatalogRecord $record, ?QueryException $exception = null): never
     {
+        if (CardRecordRules::supports($record)) {
+            $detail = $exception?->errorInfo[2] ?? '';
+            preg_match('/unique constraint "([^"]+)"/', is_string($detail) ? $detail : '', $match);
+            CardRecordRules::rejectDuplicate($record, $match[1] ?? null);
+        }
+
         $field = match (true) {
             $record instanceof Language => 'code',
             $record instanceof SeriesImage, $record instanceof ExpansionEdition => 'language_id',
             $record instanceof ExpansionRelease => 'channel',
             $record instanceof ExpansionRelation => 'target_expansion_id',
-            default => 'key',
+            $record instanceof Catalog, $record instanceof Series, $record instanceof Expansion, $record instanceof Market => 'key',
+            default => throw new \LogicException(__('validation.catalog.unknown_type')),
         };
         $message = match ($field) {
             'code' => __('validation.catalog.duplicate_language'),
@@ -146,10 +168,12 @@ class CatalogRules
         }
 
         $message = match (true) {
+            $record instanceof Game && Card::on($record->getConnectionName())->where('game_id', $record->id)->exists() => __('validation.cards.game_has_references'),
             $record instanceof Game => __('validation.catalog.game_has_catalogs'),
             $record instanceof Catalog => __('validation.catalog.catalog_has_children'),
             $record instanceof Series => __('validation.catalog.series_has_expansions'),
             $record instanceof Expansion => __('validation.catalog.expansion_has_children'),
+            $record instanceof ExpansionEdition && $record->cardCatalogEntries()->exists() => __('validation.cards.edition_has_cards'),
             $record instanceof Language => __('validation.catalog.language_in_use'),
             $record instanceof Market => __('validation.catalog.market_in_use'),
             default => __('validation.catalog.record_in_use'),
@@ -239,6 +263,16 @@ class CatalogRules
     /** @param array<string, mixed> $data */
     private static function checkRelationships(CatalogRecord $record, array &$data): void
     {
+        if ($record instanceof Expansion) {
+            $data['game_id'] = Catalog::on($record->getConnectionName())->whereKey($data['catalog_id'])->value('game_id')
+                ?? self::reject('catalog_id', __('validation.catalog.exists'));
+        }
+
+        if ($record instanceof ExpansionEdition) {
+            $data['game_id'] = Expansion::on($record->getConnectionName())->whereKey($data['expansion_id'])->value('game_id')
+                ?? self::reject('expansion_id', __('validation.catalog.exists'));
+        }
+
         if ($record instanceof Expansion && ($data['series_id'] ?? null) !== null
             && ! Series::on($record->getConnectionName())->whereKey($data['series_id'])->where('catalog_id', $data['catalog_id'])->exists()) {
             self::reject('series_id', __('validation.catalog.series_catalog_mismatch'));
@@ -305,19 +339,25 @@ class CatalogRules
         }
     }
 
-    /** @param array<string, mixed> $data */
-    private static function proposeKey(CatalogRecord $record, array $data): string
+    /**
+     * @param  array<string, mixed>  $data
+     * @param  (Closure(string): bool)|null  $alsoExists
+     */
+    public static function proposeKey(CatalogRecord $record, array $data, ?Closure $alsoExists = null): string
     {
-        $base = trim(substr(Str::slug((string) $data['name']), 0, 240), '-');
+        $base = trim(substr(Str::slug((string) ($data['name'] ?? $data['kind'] ?? '')), 0, 240), '-');
         $base = $base === '' ? Str::kebab(class_basename($record)) : $base;
         $scope = match (true) {
-            $record instanceof Catalog => ['game_id' => $data['game_id']],
+            $record instanceof Catalog, $record instanceof Card, $record instanceof CardAssembly, $record instanceof CardPrinting, $record instanceof CardVariantGroup => ['game_id' => $data['game_id']],
+            $record instanceof CardTraitTerm => ['game_id' => $data['game_id'], 'dimension' => $data['dimension']],
+            $record instanceof CardPart => ['card_id' => $record->card_id],
+            $record instanceof CardAbility => ['card_part_id' => $record->card_part_id],
             $record instanceof Series, $record instanceof Expansion => ['catalog_id' => $data['catalog_id']],
             default => [],
         };
         $key = $base;
 
-        for ($suffix = 2; $record->newQuery()->where($scope)->where('key', $key)->exists(); $suffix++) {
+        for ($suffix = 2; $record->newQuery()->where($scope)->where('key', $key)->exists() || $alsoExists?->__invoke($key); $suffix++) {
             $key = $base.'-'.$suffix;
         }
 

@@ -2,7 +2,10 @@
 
 namespace App\Filament\Support\Catalog;
 
+use App\Models\CardRelation;
 use App\Models\Language;
+use App\Support\Cards\CardProfile;
+use App\Support\Cards\CardProfileRegistry;
 use App\Support\Catalog\CatalogPresentation;
 use App\Support\Catalog\CatalogRules;
 use App\Support\Localization\AdminPanels;
@@ -109,5 +112,44 @@ class CatalogLabels
             'general' => __('admin.labels.general-distribution'), 'specialist' => __('admin.labels.specialist-stores'),
             'prerelease' => __('admin.labels.prerelease'), 'crowdfunding' => __('admin.labels.crowdfunding'), 'event' => __('admin.labels.event'),
         ];
+    }
+
+    /** @return array<string, string> */
+    public static function cardProfiles(): array
+    {
+        return self::labels(app(CardProfileRegistry::class)->keys(), 'catalog.cards.profiles');
+    }
+
+    /** @return array<string, string> */
+    public static function cardBlocks(CardProfile $profile): array
+    {
+        return self::labels($profile->blocks, 'validation.card_profiles.blocks');
+    }
+
+    /** @return array<string, string> */
+    public static function cardRelationTypes(): array
+    {
+        return self::labels(CardRelation::TYPES, 'catalog.cards.relation_types');
+    }
+
+    /** @return array<string, string> */
+    public static function cardSourceKinds(): array
+    {
+        return self::labels(['publisher', 'observation'], 'catalog.cards.source_kinds');
+    }
+
+    /** @return array<string, string> */
+    public static function cardCostKinds(): array
+    {
+        return self::labels(['resource', 'action', 'condition'], 'catalog.cards.cost_kinds');
+    }
+
+    /**
+     * @param  list<string>  $keys
+     * @return array<string, string>
+     */
+    private static function labels(array $keys, string $path): array
+    {
+        return array_combine($keys, array_map(static fn (string $key): string => __($path.'.'.$key), $keys));
     }
 }

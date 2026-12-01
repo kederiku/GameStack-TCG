@@ -3,6 +3,7 @@
 namespace App\Filament\Support\Catalog;
 
 use App\Actions\Catalog\SaveTranslations;
+use App\Models\CardRecord;
 use App\Models\Catalog;
 use App\Models\ExpansionEdition;
 use App\Models\ExpansionRelease;
@@ -28,9 +29,10 @@ final class TranslationFields
 {
     /**
      * @param  class-string<Model>  $modelClass
+     * @param  (Closure(Get): ?Model)|null  $resolveRecord
      * @return list<Component>
      */
-    public static function schema(string $modelClass): array
+    public static function schema(string $modelClass, ?Closure $resolveRecord = null): array
     {
         $attributes = TranslationPatch::attributes(new $modelClass);
         $fields = [
@@ -38,7 +40,7 @@ final class TranslationFields
                 ->options(fn (): array => Language::query()->get()->mapWithKeys(fn (Language $language): array => [
                     CatalogRules::languageCode($language->code) => CatalogLabels::language($language),
                 ])->sort()->all())
-                ->afterStateUpdated(function (?string $state, ?string $old, ?Model $record, Get $get, Set $set) use ($attributes): void {
+                ->afterStateUpdated(function (?string $state, ?string $old, ?Model $record, Get $get, Set $set) use ($attributes, $resolveRecord): void {
                     if ($old !== null && ($get('remove') || self::changes($attributes, $get->array('')) !== [])) {
                         $set('locale', $old);
                         $set('pending_switch', ['locale' => $state]);
@@ -47,7 +49,7 @@ final class TranslationFields
                         return;
                     }
 
-                    $set('', self::state($record, $state, $attributes));
+                    $set('', self::state($resolveRecord === null ? $record : $resolveRecord($get), $state, $attributes));
                 }),
             Hidden::make('pending_switch')->dehydrated(false),
             ToggleButtons::make('switch_decision')->label(fn (Get $get): string => __('admin.translation.switch_question', [
@@ -55,9 +57,9 @@ final class TranslationFields
             ]))
                 ->options(['keep' => __('admin.translation.keep'), 'discard' => __('admin.translation.discard')])
                 ->inline()->live()->dehydrated(false)->visible(fn (Get $get): bool => filled($get('pending_switch')))
-                ->afterStateUpdated(function (?string $state, ?Model $record, Get $get, Set $set) use ($attributes): void {
+                ->afterStateUpdated(function (?string $state, ?Model $record, Get $get, Set $set) use ($attributes, $resolveRecord): void {
                     if ($state === 'discard' && is_array($pending = $get('pending_switch'))) {
-                        $set('', self::state($record, $pending['locale'], $attributes));
+                        $set('', self::state($resolveRecord === null ? $record : $resolveRecord($get), $pending['locale'], $attributes));
                     } else {
                         $set('pending_switch', null);
                         $set('switch_decision', null);
@@ -67,7 +69,7 @@ final class TranslationFields
             Hidden::make('edited'),
         ];
         foreach ($attributes as $attribute) {
-            $input = $attribute === 'description' ? Textarea::make($attribute)->rows(4) : TextInput::make($attribute)->maxLength(255);
+            $input = in_array($attribute, ['description', 'flavor_text', 'text'], true) ? Textarea::make($attribute)->rows(4) : TextInput::make($attribute)->maxLength(255);
             $fields[] = $input->label(__('admin.translation.'.$attribute))
                 ->visible(fn (Get $get): bool => filled($get('locale')) && ! $get('remove'))
                 ->disabled(fn (Get $get): bool => (bool) $get('suppress_'.$attribute))
@@ -83,6 +85,17 @@ final class TranslationFields
 
         return [Section::make(__('admin.translation.heading'))->description(__('admin.translation.help'))
             ->statePath('translation')->schema($fields)->columnSpanFull()];
+    }
+
+    /** @param array<string, mixed> $data */
+    public static function patchLocale(Model $record, array $data): ?string
+    {
+        $input = $data['translation'] ?? [];
+        $locale = $input['locale'] ?? null;
+
+        return is_string($locale) && (($input['remove'] ?? false) || self::changes(TranslationPatch::attributes($record), $input) !== [])
+            ? $locale
+            : null;
     }
 
     /** @param list<string> $attributes
@@ -132,6 +145,11 @@ final class TranslationFields
             $codes = [$locale];
             if ($languageId !== null && ($code = Language::query()->whereKey($languageId)->value('code')) !== null) {
                 $codes[] = $code;
+            }
+            if ($record instanceof CardRecord) {
+                $proposal = clone $record;
+                $proposal->fill($data);
+                $codes = [...$codes, ...ContentLanguageUsage::cardCodes($proposal)];
             }
             ContentLanguageUsage::lock($codes, $record->getConnection());
             $saved = $save($record, $data);
