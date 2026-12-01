@@ -88,6 +88,36 @@ avertissement ni erreur.
 Après `make up`, `make test-storage` a réussi avec **3 tests et 51
 assertions** en 1,33 s sur Garage réel.
 
+## Délai de la CI après fusion
+
+La CI de la PR 12 a exécuté les 703 tests PHP en 437,33 s. Sur le même
+arbre fusionné dans `main` (`43fa339`), Composer a interrompu le processus
+`artisan test` au bout de 600 s. Le test des 600 impressions avait réussi
+en 195,76 s contre 103,24 s sur la PR. Le test de conservation du profil
+de jeu après chargement est également passé de 23,68 s à 39,64 s.
+[Exécution de la PR](https://github.com/kederiku/GameStack-TCG/actions/runs/46726229421) ·
+[Exécution sur main](https://github.com/kederiku/GameStack-TCG/actions/runs/46728448070)
+
+`make check` lance les tests PHP en deux processus successifs. Le premier
+exécute les tests hors du groupe `catalog-seeders`. Le second exécute
+les deux classes d’intégration de ce groupe, `CardRealSeederTest` et
+`TcgCatalogSeederTest`. Chacune des deux commandes est soumise au délai
+Composer de 600 s et échoue si sa sélection est vide. Sur la PR 12,
+ces deux classes représentaient ensemble environ 231 s de tests.
+
+La comparaison des listes XML de PHPUnit, jeux de données compris,
+retrouve 679 cas dans la première sélection et 24 dans la seconde.
+Leur intersection est vide et leur union contient exactement les 703
+identifiants de la suite d’origine. `make test` sans filtre continue
+d’exécuter la suite entière.
+
+Sur le checkout local, `make check` a réussi. Le premier processus a
+exécuté 679 tests et 13 386 assertions en 175,22 s. Le second a exécuté
+24 tests et 59 220 assertions en 247,86 s. Le total retrouve les 703 tests
+et 72 606 assertions de la PR 12. Les 30 tests frontend, le formatage,
+le lint et TypeScript ont également réussi. Après `make up`,
+`make test-storage` a validé 3 tests et 51 assertions en 1,27 s sur Garage.
+
 ## Chargement dans l’installation locale
 
 Parmi les 80 rattachements d’édition requis, 23 étaient absents. Leur ajout

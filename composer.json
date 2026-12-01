@@ -77,7 +77,8 @@
             "@php artisan config:clear --ansi",
             "@lint:check",
             "@types:check",
-            "@php artisan test"
+            "@php artisan test --exclude-group=catalog-seeders --fail-on-empty-test-suite",
+            "@php artisan test --group=catalog-seeders --fail-on-empty-test-suite"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
