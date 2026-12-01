@@ -4,6 +4,7 @@ namespace App\Support\Localization;
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LocalePreferenceController;
+use App\Http\Controllers\PublicCardController;
 use App\Http\Controllers\PublicGameController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
@@ -28,6 +29,9 @@ final class RouteDefinitions
             self::definition('appearance.edit', 'account.appearance', ['GET'], [ProfileController::class, 'appearance'], ['auth', 'verified']),
             self::definition('locale.update', 'locale', ['POST'], LocalePreferenceController::class),
             ...array_values(AuthRouteDefinitions::all()),
+            self::definition('games.cards.show', 'games.card', ['GET'], [PublicCardController::class, 'show'], [], [
+                'game' => GameSlug::routePattern(), 'printingKey' => GameSlug::routePattern(),
+            ]),
             self::definition('games.expansions.show', 'games.expansion', ['GET'], [PublicGameController::class, 'expansion'], [], [
                 'game' => GameSlug::routePattern(), 'catalogKey' => GameSlug::routePattern(), 'expansionKey' => GameSlug::routePattern(),
             ]),

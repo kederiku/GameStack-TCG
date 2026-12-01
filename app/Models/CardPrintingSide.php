@@ -37,12 +37,16 @@ class CardPrintingSide extends CardRecord
         ];
     }
 
-    /** @return Collection<int, CardPrintingTrait> */
-    public function effectiveTraits(): Collection
+    /**
+     * @param  ?Collection<int, CardPrintingTrait>  $preloaded
+     * @return Collection<int, CardPrintingTrait>
+     */
+    public function effectiveTraits(?Collection $preloaded = null): Collection
     {
-        $traits = $this->printing->traits()->with('term')
-            ->where(fn ($query) => $query->whereNull('side_id')->orWhere('side_id', $this->id))
-            ->get();
+        $traits = $preloaded?->filter(fn (CardPrintingTrait $trait) => $trait->side_id === null || $trait->side_id === $this->id)
+            ?? $this->printing->traits()->with('term')
+                ->where(fn ($query) => $query->whereNull('side_id')->orWhere('side_id', $this->id))
+                ->get();
         $singleDimensions = array_keys(array_filter(CardTraitDimensions::all(), fn (array $dimension): bool => ! $dimension['multiple']));
         $localOverrides = $traits->whereNotNull('side_id')->whereIn('dimension', $singleDimensions)->pluck('dimension');
 

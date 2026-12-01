@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'public-cards' => [
+        'front' => 'Front',
+        'back' => 'Back',
+    ],
     'cards' => [
         'profile' => 'Card profile',
         'profile_default' => 'Use the generic profile by default',

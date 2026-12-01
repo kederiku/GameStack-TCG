@@ -3,6 +3,8 @@
 namespace App\Support\Localization;
 
 use App\Models\Expansion;
+use App\Support\Cards\CardViewSelection;
+use App\Support\Catalog\CatalogRules;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\URL;
@@ -47,7 +49,7 @@ final class LocalizedRoutes
 
     public static function isPage(string $key): bool
     {
-        return in_array($key, ['home', 'dashboard', 'settings', 'profile.edit', 'security.edit', 'appearance.edit', 'games.show', 'games.expansions.show', ...AuthRouteDefinitions::views()], true);
+        return in_array($key, ['home', 'dashboard', 'settings', 'profile.edit', 'security.edit', 'appearance.edit', 'games.show', 'games.expansions.show', 'games.cards.show', ...AuthRouteDefinitions::views()], true);
     }
 
     /** @return array<string, string> */
@@ -60,9 +62,10 @@ final class LocalizedRoutes
         }
         $parameters = $route->parameters();
         unset($parameters['_locale']);
+        $query = $request->attributes->get('public_card_view') ?? self::query($request);
         $urls = [];
         foreach (array_keys(Locales::all()) as $locale) {
-            $urls[$locale] = self::url($key, [...$parameters, ...self::query($request)], $locale);
+            $urls[$locale] = self::url($key, [...$parameters, ...$query], $locale);
         }
 
         return $urls;
@@ -73,22 +76,40 @@ final class LocalizedRoutes
      */
     public static function query(Request $request): array
     {
+        // Locale preference also rebuilds URLs from a newly matched route before locale middleware runs.
+        $name = $request->route()?->getName() ?? '';
+        $routeKey = preg_replace('/\Asite\.[^.]+\./', '', $name);
+        $allowed = match ($routeKey) {
+            'home' => ['edition', 'page'],
+            'games.show' => ['catalog', 'language', 'edition', 'series', 'type', 'sort', 'q', 'page'],
+            'games.expansions.show' => ['edition', 'q', 'cardLanguage', 'rarity', 'finish', 'cardSort', 'cardPage'],
+            'games.cards.show' => ['side', 'state', 'part', 'assembly'],
+            'password.reset' => ['email'],
+            default => [],
+        };
         $query = [];
         foreach ($request->query() as $key => $value) {
-            if (! is_string($value)) {
+            if (! is_string($value) || ! in_array($key, $allowed, true)) {
                 continue;
             }
             $valid = match ($key) {
-                'email' => $request->routeIs('password.reset', 'site.*.password.reset') && filter_var($value, FILTER_VALIDATE_EMAIL) !== false,
+                'email' => filter_var($value, FILTER_VALIDATE_EMAIL) !== false,
                 'q' => mb_strlen($value) <= 150,
                 'catalog', 'language', 'edition', 'series' => strlen($value) <= 255 && preg_match('/\A(?:[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*|\*|)\z/', $value) === 1,
                 'type' => in_array($value, ['all', ...Expansion::TYPES], true),
                 'sort' => in_array($value, ['recent', 'oldest', 'name'], true),
-                'page' => ctype_digit($value) && (int) $value > 0,
-                default => false,
+                'cardLanguage' => strlen($value) <= 255 && CatalogRules::validLanguageCode($value),
+                'side' => in_array($value, ['front', 'back'], true),
+                'state', 'part', 'assembly', 'rarity', 'finish' => CardViewSelection::key($value) !== null,
+                'cardSort' => in_array($value, ['catalog', 'name'], true),
+                'page', 'cardPage' => ctype_digit($value) && (int) $value > 0,
             };
             if ($valid) {
-                $query[$key] = $key === 'page' ? (string) (int) $value : $value;
+                $query[$key] = match ($key) {
+                    'page', 'cardPage' => (string) (int) $value,
+                    'cardLanguage' => CatalogRules::languageCode($value),
+                    default => $value,
+                };
             }
         }
 

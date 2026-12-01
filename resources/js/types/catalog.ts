@@ -1,3 +1,5 @@
+import type { CardPage } from '@/types/cards';
+
 export type CatalogLanguage = { code: string; name: string };
 export type TranslatedName = {
     name: string;
@@ -55,6 +57,7 @@ export type PublicExpansion = CatalogName & {
 export type ExpansionDetail = PublicExpansion & {
     editions: PublicEdition[];
     selectedEdition: PublicEdition | null;
+    cards: CardPage;
     editionFallback: boolean;
     related: PublicExpansion[];
 };

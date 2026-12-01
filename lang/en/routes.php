@@ -6,6 +6,7 @@ return [
     'games' => [
         'show' => '{game}',
         'expansion' => '{game}/{catalogKey}/{expansionKey}',
+        'card' => '{game}/cards/printings/{printingKey}',
     ],
     'locale' => 'preferences/locale',
     'auth' => [

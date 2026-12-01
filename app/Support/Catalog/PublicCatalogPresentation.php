@@ -2,6 +2,7 @@
 
 namespace App\Support\Catalog;
 
+use App\Models\CardPrinting;
 use App\Models\Catalog;
 use App\Models\Expansion;
 use App\Models\ExpansionEdition;
@@ -9,11 +10,46 @@ use App\Models\ExpansionRelease;
 use App\Models\Language;
 use App\Models\Series;
 use App\Services\CatalogImages;
+use App\Support\Cards\PublicCardPresentation;
+use App\Support\Cards\PublicCards;
 use App\Support\Localization\LocalizedRoutes;
 use App\Support\Localization\TranslatedContent;
+use Illuminate\Http\Request;
 
 class PublicCatalogPresentation
 {
+    public function __construct(private PublicCards $cards, private PublicCardPresentation $printings) {}
+
+    /** @return array<string, mixed> */
+    public function cards(?ExpansionEdition $edition, Request $request): array
+    {
+        $locale = LocalizedRoutes::locale($request);
+        $filters = $this->cards->filters($edition, $request->query());
+        $pagination = $edition === null ? null : $this->cards->paginateEdition($edition, $filters);
+        unset($filters['cardPage']);
+        $query = array_filter($filters, fn (?string $value): bool => $value !== null && $value !== '');
+        if ($filters['cardSort'] === 'catalog') {
+            unset($query['cardSort']);
+        }
+        $request->attributes->set('public_card_filters', $query);
+        $request->attributes->set('public_card_page', $pagination?->currentPage() ?? 1);
+        if ($edition !== null && isset(LocalizedRoutes::query($request)['edition'])) {
+            $query = ['edition' => CatalogRules::languageCode($edition->language->code), ...$query];
+        }
+
+        return [
+            'data' => $pagination?->getCollection()->map(fn (CardPrinting $printing) => $this->printings->summary($printing, $locale))->all() ?? [],
+            'total' => $pagination?->total() ?? 0,
+            'currentPage' => $pagination?->currentPage() ?? 1,
+            'lastPage' => $pagination?->lastPage() ?? 1,
+            'links' => $pagination?->appends($query)->linkCollection()->map(static fn (array $link): array => [
+                'url' => $link['url'], 'label' => html_entity_decode($link['label']), 'active' => $link['active'],
+            ])->all() ?? [],
+            'filters' => $filters,
+            'facets' => $edition === null ? ['languages' => [], 'rarities' => [], 'finishes' => []] : $this->cards->facets($edition, $locale),
+        ];
+    }
+
     /** @return array<string, mixed> */
     public function card(Expansion $expansion, string $language = '*'): array
     {

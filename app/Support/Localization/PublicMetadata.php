@@ -13,7 +13,8 @@ final class PublicMetadata
     {
         $key = LocalizedRoutes::key($request);
         $route = $request->route();
-        if (! $route instanceof Route || ! in_array($key, ['home', 'games.show', 'games.expansions.show'], true)
+        if (! $route instanceof Route || ! in_array($key, ['home', 'games.show', 'games.expansions.show', 'games.cards.show'], true)
+            || ($key === 'games.cards.show' && ! $request->attributes->has('public_card_view'))
             || $request->has('signature') || in_array('signed', $route->gatherMiddleware(), true)) {
             return ['canonical' => null, 'alternates' => [], 'robots' => 'noindex,nofollow'];
         }
@@ -32,11 +33,16 @@ final class PublicMetadata
             if (CatalogRules::validLanguageCode($edition)) {
                 $query['edition'] = CatalogRules::languageCode($edition);
             }
+            $query = [...$query, ...$request->attributes->get('public_card_filters', [])];
         }
         $filtered = $query !== [];
         $page = $request->attributes->getInt('public_catalog_page', 1);
         if ($key === 'games.show' && $page > 1) {
             $query['page'] = $page;
+        }
+        $cardPage = $request->attributes->getInt('public_card_page', 1);
+        if ($key === 'games.expansions.show' && $cardPage > 1) {
+            $query['cardPage'] = $cardPage;
         }
 
         $urls = [];

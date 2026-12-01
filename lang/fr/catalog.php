@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'public-cards' => [
+        'front' => 'Recto',
+        'back' => 'Verso',
+    ],
     'cards' => [
         'profile' => 'Profil des cartes',
         'profile_default' => 'Utiliser le profil générique par défaut',

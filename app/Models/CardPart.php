@@ -22,6 +22,7 @@ use stdClass;
  * @property int $profile_version
  * @property int $lock_version
  * @property array<string, ProfileValue> $characteristics
+ * @property-read Card $card
  */
 #[Fillable(['lock_version', 'card_id', 'key', 'role', 'name', 'subtitle', 'display_name', 'reference_flavor_text', 'flavor_text', 'sort_order', 'profile_version', 'characteristics'])]
 class CardPart extends CardRecord

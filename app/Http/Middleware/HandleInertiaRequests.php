@@ -84,7 +84,7 @@ class HandleInertiaRequests extends Middleware
             'direction' => Locales::definition(LocalizedRoutes::locale($request))['direction'],
             'metadata' => Inertia::always(fn (): array => PublicMetadata::for($request)),
             'routeKey' => LocalizedRoutes::key($request),
-            'localizedUrls' => LocalizedRoutes::alternates($request),
+            'localizedUrls' => fn (): array => LocalizedRoutes::alternates($request),
             'auth' => [
                 'user' => $request->user(),
             ],

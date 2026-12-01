@@ -214,11 +214,15 @@ $this->assertSame($result->id, $assembly->fresh()->result_card_id);
 
 ## Task 7: Lecture publique, routes, sélection et métadonnées
 
-**Files:** créer `CardVisibility.php`, `PublicCards.php`, `PublicCardPresentation.php`, `CardViewSelection.php`, `app/Http/Controllers/PublicCardController.php`, `tests/Feature/Cards/PublicCardsTest.php`, `PublicCardVisibilityTest.php`, `LocalizedCardsTest.php`. Modifier `app/Http/Controllers/PublicGameController.php`, `app/Support/Catalog/PublicCatalog.php`, `PublicCatalogPresentation.php`, `app/Support/Localization/RouteDefinitions.php`, `LocalizedRoutes.php`, `PublicMetadata.php`, `lang/fr/routes.php`, `lang/en/routes.php`, les dictionnaires `catalog.php`. Créer `resources/js/types/cards.ts`, étendre `resources/js/types/catalog.ts`.
+**Files:** créer `CardVisibility.php`, `PublicCards.php`, `PublicCardPresentation.php`, `CardViewSelection.php`, `app/Http/Controllers/PublicCardController.php`, `tests/Feature/Cards/PublicCardsTest.php`, `PublicCardVisibilityTest.php`, `LocalizedCardsTest.php`. Intégrer la liste derrière le contrôleur d’extension existant dans `PublicCatalog.php` et `PublicCatalogPresentation.php`. Modifier `RouteDefinitions.php`, `LocalizedRoutes.php`, `PublicMetadata.php`, `HandleInertiaRequests.php`, `GameSlug.php` et les dictionnaires FR/EN `routes.php` et `catalog.php`. Créer `resources/js/types/cards.ts`, étendre `resources/js/types/catalog.ts`.
 
 **Interfaces:** `CardVisibility::printings(?Game $game = null): Builder<CardPrinting>`, `assemblies(Game $game): Builder<CardAssembly>` ; `PublicCards::forEdition(ExpansionEdition $edition, array $filters): LengthAwarePaginator<CardPrinting>`, `findPrinting(Game $game, string $key): CardPrinting` (404 si non publique) ; `CardViewSelection::resolve(CardPrinting $printing, array $query): CardViewSelection` ; `PublicCardPresentation::detail(CardPrinting $printing, CardViewSelection $selection, string $locale): array`, `summary(CardPrinting $printing, string $locale): array`. `PublicCardController::show(Request $request, string $game, string $printingKey): Response` rend `games/card` avec `currentGame` et `card`.
 
-Les DTO sont fermés : `LocalizedText {value:string|null, language:string|null, fallback:boolean}` ; `CardSummary {key,url,title,mainReference,languages,traits,image}` ; `CardDetail` ajoute `profileKey`, `surfaces`, `selected {sideKey,stateKey,placementKey,assemblyKey}`, `variants`, `mechanicalFamily`, `catalogEntries`, `assemblies`, `sources`. Chaque surface correspond à un côté ; elle contient ses états avec médias et placements ; chaque placement expose `fragmentKey`, `role`, `reference {name,fields,abilities,flavorText}` et `printedSnapshot`. `PublicCardField {key,label,value:string|null,language:string|null,cost:CostComponent[]|null}` est une projection de lecture, les coûts conservent leurs composants. `PublicCardImage {url,alt,credit,kind}` ne contient ni chemin interne ni modèle brut. Édition : `cards {data,total,currentPage,lastPage,links,filters,facets}`, toutes les facettes issues des impressions visibles de cette édition.
+Les DTO sont fermés : `LocalizedText {value:string|null, language:string|null, fallback:boolean}` ; `CardSummary {key,url,title,mainReference,languages,traits,image}` ; `CardDetail` ajoute `profileKey`, `surfaces`, `selected {sideKey,stateKey,placementKey,assemblyKey}`, `variants`, `mechanicalFamily`, `catalogEntries`, `assemblies`, `sources`. Le titre est un `LocalizedText`, `mainReference` est `string|null` et les langues sont des `{code,name,isPrimary}`. Les traits `{dimension,key,name}` de la vignette correspondent au côté initial. Chaque surface correspond à un côté ; elle contient ses états avec médias et placements ; chaque placement expose sa clé stable, `fragmentKey`, `role`, `reference` et `printedSnapshot`. `PublicCardField {key,label,value:string|null,language:string|null,cost:CostComponent[]|null}` est une projection de lecture, les coûts conservent leurs composants. `PublicCardImage {url,alt,credit,kind}` ne contient ni chemin interne ni modèle brut. Édition : `cards {data,total,currentPage,lastPage,links,filters,facets}`, toutes les facettes issues des impressions visibles de cette édition.
+
+La fiche expose `printingDetails {objectType,languageMode,widthMm,heightMm,material,printQuantity,notes}`. Les dimensions décimales sont des chaînes et les valeurs manquantes restent nulles. `references` est une liste de `{type,namespace,value,denominator,isPrimary,placement}` avec `placement: {sideKey,stateKey,placementKey}|null`. Les zéros initiaux sont conservés. `printingRelations` contient `{type,printing:CardSummary,notes,sources}` pour les autres impressions publiques, dans les deux sens, avec des libellés neutres.
+
+Les variantes sont des `{printing:CardSummary,editions:CardEditionLink[]}`. `CardEditionLink` contient `{name,language:{code,name},expansionTitle:LocalizedText,url}`. `mechanicalFamily` est une liste de vignettes reliées par une famille mécanique explicite. Chaque élément de `catalogEntries` est un lien d’édition augmenté de `distributions` avec `{market,channel,releasedOn,announcedPeriod,status,product,notes,sourceUrl,sources}`. Le marché est `{key,name}|null` et la période est un `LocalizedText`. Les sources HTTP(S) utilisent `{url,organization,kind,accessedOn,scope}`. Dans une portée présente, `{field,language,market,period}` conserve le code de langue et la clé de marché, avec `null` pour les données absentes. Le texte observé est une liste de `{language:string|null,text:string}` et chaque composant de coût contient `{kind,symbol,quantity,condition}`. Aucun identifiant de base ne traverse ces DTO.
 
 Contrat de sélection et de rendu à déclarer dans `types/cards.ts` (les petits DTO `CardSummary`, `PublicCardImage`, `PublicCardField`, `LocalizedText`, `CostComponent` et `PrintedSnapshot` ont les champs définis ci-dessus) :
 
@@ -237,6 +241,14 @@ export type CardViewQuery = {
 };
 export type CardReferenceView = {
     name: LocalizedText;
+    subtitle: LocalizedText;
+    description: LocalizedText;
+    verifiedOn: string | null;
+    externalReferences: {
+        kind: string;
+        identifier: string;
+        url: string | null;
+    }[];
     fields: PublicCardField[];
     flavorText: LocalizedText;
     abilities: {
@@ -251,6 +263,8 @@ export type CardReferenceView = {
 export type CardSurface = {
     key: 'front' | 'back';
     label: string;
+    illustrationCredit: string | null;
+    traits: PublicCardTrait[];
     states: {
         key: string;
         label: LocalizedText;
@@ -294,7 +308,9 @@ export type CardPage = {
 };
 ```
 
-Le résultat d'un assemblage est une liste de parties de référence : ne pas supposer une seule partie. Les médias communs à l'impression sont exposés dans les états applicables avec ordre stable ; aucun lien vers un média masqué. Un côté purement illustratif peut avoir zéro placement : afficher ses informations d'impression sans lui attribuer les statistiques du recto.
+Le résultat d'un assemblage est une liste de parties de référence : ne pas supposer une seule partie. Les médias communs à l'impression sont exposés dans les états applicables avec ordre stable ; aucun lien vers un média masqué. Un côté purement illustratif peut avoir zéro placement et afficher ses informations d'impression. La taxonomie effective de chaque côté combine les dimensions multiples et applique ses propres valeurs pour les dimensions simples. Les contenus de référence conservent leurs langues et leur date de vérification. La transcription matérielle reste indépendante.
+
+La tâche 7 livre aussi le point d’entrée minimal `resources/js/pages/games/card.tsx` sous `PublicLayout`, avec le titre et les props typées. Vite charge explicitement l’entrée au premier GET et les assertions Inertia vérifient sa présence. La tâche 8 enrichit ce même composant.
 
 - [ ] Écrire tests : 37 impressions→36 puis 1, même numéro autorisé, langue/rareté/finition filtrent toutes les surfaces sans doublon, `%`/`_` littéraux, ordre stable et tri par nom. Deux distributions et deux langues ne gonflent pas total. Tester groupe cosmétique distinct de famille mécanique et résultat d'assemblage sans impression virtuelle.
 - [ ] Écrire `test_hidden_entry_metadata_never_leaks_through_visible_printing` : même impression dans deux éditions, une masquée contenant nom/événement uniques ; page 200, ces chaînes et URLs absentes de tout le payload, total 1. Masquer tour à tour jeu, catalogue, série, extension, édition, rattachement, impression ou référence→404/absence lorsque plus aucun chemin public. Assemblage masqué ou membre masqué→aucun membre/résultat/média de cet assemblage sérialisé.
@@ -310,14 +326,14 @@ $response->assertInertia(fn (Assert $page) => $page
 $this->assertSame(1, app(PublicCards::class)->forEdition($visibleEdition, [])->total());
 ```
 
-- [ ] Lancer `make test ARGS='--filter=PublicCardsTest|PublicCardVisibilityTest|LocalizedCardsTest'` ; échec attendu sur routes/projections absentes.
+- [ ] Lancer `make test ARGS='--filter="PublicCardsTest|PublicCardVisibilityTest|LocalizedCardsTest"'` ; échec attendu sur routes/projections absentes.
 - [ ] Implémenter visibilité par `EXISTS`/`NOT EXISTS` avec ancêtres facultatifs, eager loading limité aux relations visibles. Ne pas prendre un modèle non filtré pour les variantes/assemblages. Liste : `q` ≤150, `cardLanguage` code canonique, `rarity`/`finish` clés de termes du jeu, `cardSort=catalog|name`, `cardPage` entier positif. Ces préfixes préservent les paramètres d'édition/catalogue existants. Fiche : `side=front|back`, `state`, `part`, `assembly` clés stables limitées à 255. Whitelist route par route, pas de redirect arbitraire.
-- [ ] Étendre contrôleur d'extension, routes/localisation/métadonnées ensemble ; conserver l'édition sélectionnée et remettre `cardPage` à 1 quand un filtre change. DTO ne contient que données autorisées et sources HTTP(S) validées. Produire les types TypeScript, régénérer avec `make translations` sans ajouter les exports ignorés à Git.
+- [ ] Étendre contrôleur d'extension, routes/localisation/métadonnées ensemble ; préserver l’édition dans les liens paginés. La navigation des filtres de la tâche 8 remet `cardPage` à 1. DTO ne contient que données autorisées et sources HTTP(S) validées. Produire les types TypeScript, régénérer avec `make translations` sans ajouter les exports ignorés à Git.
 - [ ] Relancer les trois suites et `PublicCatalogTest`, `LocalizedRoutesTest`, `LocalizedMetadataTest`, `LocalizedRouteCacheTest`. Examiner les requêtes d'une page 36 résultats et éviter les accès relationnels par ligne ; pas de seuil chronométrique fragile. Commit ciblé : `feat: expose localized public card catalogue`.
 
 ## Task 8: Fiches et listes React dans le design system existant
 
-**Files:** créer `resources/js/pages/games/card.tsx`, `resources/js/components/cards/card-grid.tsx`, `card-tile.tsx`, `card-filters.tsx`, `card-gallery.tsx`, `card-rules.tsx`, `card-cost.tsx`, `card-variants.tsx`, `card-printing-details.tsx`, `card-assembly.tsx`, `card-view-selection.ts` ; créer `tests/Frontend/card-rendering.test.ts`, `card-navigation.test.ts`. Modifier `resources/js/pages/games/expansion.tsx`, `resources/js/app.tsx` uniquement si le registre de layouts le requiert, `lang/fr/catalog.php`, `lang/en/catalog.php`.
+**Files:** enrichir `resources/js/pages/games/card.tsx` et créer `resources/js/components/cards/card-grid.tsx`, `card-tile.tsx`, `card-filters.tsx`, `card-gallery.tsx`, `card-rules.tsx`, `card-cost.tsx`, `card-variants.tsx`, `card-printing-details.tsx`, `card-assembly.tsx`, `card-view-selection.ts` ; créer `tests/Frontend/card-rendering.test.ts`, `card-navigation.test.ts`. Modifier `resources/js/pages/games/expansion.tsx`, `resources/js/app.tsx` uniquement si le registre de layouts le requiert, `lang/fr/catalog.php`, `lang/en/catalog.php`.
 
 **Interfaces:** page `CardShow({currentGame: PublicGame, card: CardDetail})` ; `CardGrid({cards: CardPage})`, `CardGallery({surface: CardSurface, selection: CardSelection, onSelect: (selection: CardSelection) => void})`, `CardRules({reference: CardReferenceView, printedSnapshot: PrintedSnapshot|null})`, `CardCost({components: CostComponent[]})`, `CardAssembly({assembly: CardAssemblyView})`. Consommer les types définis dans la tâche 7 en gardant exactement les clés sérialisées. `selectCardView(card: CardDetail, query: CardViewQuery): CardSelection` et `cardViewQuery(selection: CardSelection): Record<string,string>` sont les fonctions pures testables ; refléter le repli serveur sans fabriquer de données.
 
