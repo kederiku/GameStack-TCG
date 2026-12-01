@@ -11,11 +11,13 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\Group;
 use RuntimeException;
 use Tests\Concerns\BuildsCatalog;
 use Tests\Concerns\UsesIsolatedSchema;
 use Tests\TestCase;
 
+#[Group('catalog-seeders')]
 class TcgCatalogSeederTest extends TestCase
 {
     use BuildsCatalog;

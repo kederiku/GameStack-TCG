@@ -20,11 +20,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Mockery;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\TestWith;
 use Tests\Concerns\BuildsCatalog;
 use Tests\Concerns\UsesIsolatedSchema;
 use Tests\TestCase;
 
+#[Group('catalog-seeders')]
 class CardRealSeederTest extends TestCase
 {
     use BuildsCatalog;
