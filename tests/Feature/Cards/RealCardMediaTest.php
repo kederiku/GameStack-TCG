@@ -4,7 +4,9 @@ namespace Tests\Feature\Cards;
 
 use Database\Seeders\Cards\RealCardMedia;
 use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Utils;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
@@ -106,6 +108,73 @@ class RealCardMediaTest extends TestCase
         yield 'short response' => ['truncated', 'taille'];
     }
 
+    public function test_a_stable_url_can_redirect_to_the_original_bytes_on_an_https_cdn(): void
+    {
+        $body = $this->png();
+        $asset = $this->asset($body, url: 'https://cards.example.test/api/cards/cyberpunk/synthetic/image?printing=00000000-0000-0000-0000-000000000001');
+        $cdn = 'https://cdn.example.test/synthetic.png?signature=temporary';
+        $transport = new MockHandler([
+            new Response(302, ['Location' => $cdn], str_repeat('Redirection', 100)),
+            new Response(200, ['Content-Type' => 'image/png'], $body),
+        ]);
+        Http::fake([]);
+        Http::allowStrayRequests([$asset['url'], $cdn]);
+        Utils::setDefaultHandlerFactory(static fn () => $transport);
+
+        try {
+            $media = new RealCardMedia($this->cache);
+            $this->assertSame(['downloaded' => 1, 'reused' => 0], $media->prepare(['front' => $asset]));
+            $this->assertSame($body, file_get_contents($this->path($asset)));
+            $this->assertSame([$asset['url'], $cdn], Http::recorded()->map(fn (array $pair): string => $pair[0]->url())->all());
+            $this->assertSame(['downloaded' => 0, 'reused' => 1], $media->prepare(['front' => $asset]));
+            Http::assertSentCount(2);
+        } finally {
+            Utils::setDefaultHandlerFactory(null);
+        }
+    }
+
+    public function test_preparation_aborts_after_three_redirects_and_cleans_up_its_temporary_file(): void
+    {
+        $asset = $this->asset($this->png());
+        $requests = 0;
+        Http::fake([$asset['url'] => static function () use ($asset, &$requests) {
+            $requests++;
+
+            return Http::response('Redirection', 302, ['Location' => $asset['url']]);
+        }]);
+
+        try {
+            (new RealCardMedia($this->cache))->prepare(['front' => $asset]);
+            $this->fail('The redirect loop succeeded.');
+        } catch (ValidationException $exception) {
+            $this->assertStringContainsString('redirect', $exception->errors()['media.front'][0]);
+        }
+
+        $this->assertSame(4, $requests);
+        $this->assertSame(['.', '..'], scandir($this->cache));
+    }
+
+    public function test_preparation_rejects_an_http_redirect_before_contacting_the_target(): void
+    {
+        $body = $this->png();
+        $asset = $this->asset($body);
+        $httpTarget = 'http://example.test/fixture/scan.png';
+        Http::fake([
+            $asset['url'] => Http::response('Redirection', 302, ['Location' => $httpTarget]),
+            $httpTarget => Http::response($body),
+        ]);
+
+        try {
+            (new RealCardMedia($this->cache))->prepare(['front' => $asset]);
+            $this->fail('The HTTP redirect succeeded.');
+        } catch (ValidationException $exception) {
+            $this->assertStringContainsString('redirect protocols', $exception->errors()['media.front'][0]);
+        }
+
+        Http::assertNotSent(fn ($request): bool => $request->url() === $httpTarget);
+        $this->assertSame(['.', '..'], scandir($this->cache));
+    }
+
     public function test_the_transfer_stops_before_writing_beyond_the_declared_size(): void
     {
         $body = $this->png();
@@ -183,17 +252,21 @@ class RealCardMediaTest extends TestCase
         $first = $this->asset($firstBody, url: 'https://www.otk-expert.fr/img/first.png');
         $second = $this->asset($secondBody, width: 40, url: 'https://www.otk-expert.fr/img/second.png');
         $assets = ['first' => $first, 'second' => $second];
-        Http::fake([$first['url'] => Http::response($firstBody), $second['url'] => Http::response($secondBody)]);
+        Http::fake([
+            $first['url'] => Http::response('Redirection', 302, ['Location' => '/img/first-scan.png']),
+            'https://www.otk-expert.fr/img/first-scan.png' => Http::response($firstBody),
+            $second['url'] => Http::response($secondBody),
+        ]);
 
         $media = new RealCardMedia($this->cache);
         $media->prepare($assets);
-        Sleep::assertSleptTimes(1);
-        Sleep::assertSlept(static fn ($duration): bool => $duration->totalSeconds > 19 && $duration->totalSeconds <= 20);
+        Sleep::assertSleptTimes(2);
+        Sleep::assertSlept(static fn ($duration): bool => $duration->totalSeconds > 19 && $duration->totalSeconds <= 20, 2);
 
         Sleep::fake();
         $this->assertSame(['downloaded' => 0, 'reused' => 2], $media->prepare($assets));
         Sleep::assertNeverSlept();
-        Http::assertSentCount(2);
+        Http::assertSentCount(3);
     }
 
     private function png(int $width = 30, int $height = 42): string

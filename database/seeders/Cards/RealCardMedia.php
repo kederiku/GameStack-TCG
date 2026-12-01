@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
 use Illuminate\Validation\ValidationException;
 use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
 
 /**
@@ -155,7 +156,7 @@ final class RealCardMedia
 
             $response = Http::withUserAgent('GameStackrTCG/0.1 (+https://github.com/kederiku/GameStack-TCG)')
                 ->accept($asset['mime'])
-                ->withoutRedirecting()
+                ->withOptions(['allow_redirects' => ['max' => 3, 'protocols' => ['https']]])
                 ->connectTimeout(5)->timeout(20)
                 ->beforeSending(function (Request $request): void {
                     $this->waitForHost($request->toPsrRequest()->getUri()->getHost());
@@ -174,7 +175,7 @@ final class RealCardMedia
                 throw $this->invalid($key, 'Impossible d’installer le fichier vérifié dans le cache.');
             }
         } catch (ConnectionException|RequestException|TransferException $exception) {
-            throw $this->invalid($key, "Transfert interrompu ou taille maximale dépassée pour $url ({$exception->getMessage()}).");
+            throw $this->invalid($key, "Téléchargement impossible depuis $url ({$exception->getMessage()}).");
         } finally {
             if (is_file($temporary)) {
                 unlink($temporary);
@@ -187,10 +188,17 @@ final class RealCardMedia
     {
         $transfer = Utils::chooseHandler();
 
-        // The real transport uses the bounded stream. Laravel HTTP fakes still accept the file path.
+        // Open a fresh bounded stream for each response, including each redirect.
+        // Keep the sink path in Laravel's options so its HTTP fakes also work.
         return static function (RequestInterface $request, array $options) use ($transfer, $maximum): PromiseInterface {
             $file = Streams::streamFor(Streams::tryFopen((string) $options['sink'], 'w+b'));
             $remaining = $maximum;
+            $options['on_headers'] = static function (ResponseInterface $response) use (&$remaining): void {
+                if ($response->getStatusCode() !== 200) {
+                    // Redirect and error bodies have their own bounded size, unrelated to the picture.
+                    $remaining = self::MAX_BYTES;
+                }
+            };
             $options['sink'] = FnStream::decorate($file, [
                 'write' => static function (string $contents) use ($file, &$remaining): int {
                     if (strlen($contents) > $remaining) {
