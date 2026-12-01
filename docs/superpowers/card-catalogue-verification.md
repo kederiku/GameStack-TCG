@@ -44,17 +44,16 @@ consigne les résultats de la CI distante et l’état de la revue indépendante
 
 | Commande            | Résultat local                                                                                                                         |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `make check`        | Code 0. Localisation, Pint, PHPStan, 599 tests PHP et 70 494 assertions en 284,56 s, 30 tests frontend, formatage, lint et TypeScript. |
-| `make assets`       | Build réussi en 4,15 s.                                                                                                                |
-| `make up`           | Tous les services sont sains. Les volumes existants sont conservés.                                                                    |
-| `make test-storage` | Garage réel après `make up`, 3 tests et 51 assertions réussis.                                                                         |
+| `make check`        | Code 0. Localisation, Pint, PHPStan, 600 tests PHP et 70 511 assertions en 292,55 s, 30 tests frontend, formatage, lint et TypeScript. |
+| `make assets`       | Build réussi en 4,15 s lors de la vérification sur `ff31604`.                                                                          |
+| `make up`           | Huit services sains. Les volumes existants sont conservés.                                                                             |
+| `make test-storage` | Garage réel après `make up`, 3 tests et 51 assertions réussis en 1,36 s.                                                               |
 
-Le contrôle complet porte sur `ff31604`. Le complément de libellés issu du
-parcours Chrome a ensuite passé le test Filament ciblé (43 assertions),
-le contrôle des dictionnaires, Pint et le contrôle de format du rapport.
-
-Un essai précédent a atteint le délai Composer de 300 s pendant la suite PHP.
-La vague finale a terminé avec ce même délai.
+Le dernier contrôle complet utilise le délai Composer de 600 s décrit
+ci-dessous. Les vérifications antérieures comprennent une passe complète
+sur `ff31604` avec 599 tests PHP et le test Filament ciblé du complément de
+libellés (43 assertions). La modification du lanceur de tests a également
+passé la vérification du stockage réel.
 
 Les scénarios ajoutés à l’intégration vérifient l’annulation du graphe simple
 quand le numéro imprimé échoue après création, une clé libre dans les trois
@@ -98,6 +97,21 @@ passé la vérification finale du snapshot après son explicitation en
 passe locale de `make check` sur ce correctif a atteint le délai Composer de
 300 s après 545 succès affichés. Le résultat de la CI de la PR est rattaché
 au SHA testé.
+
+La CI suivante sur `e7a0fbc` a validé toute la classe `PublicCatalogTest`,
+y compris la régression HTTP. Composer a ensuite interrompu le processus
+`artisan test` au délai de 300 s. Le contrôle complet local du même code avait
+réussi avec 600 tests PHP et 70 511 assertions en 293,65 s. La classe suivante
+dans l’ordre d’exécution, `TcgCatalogSeederTest`, avait pris environ 120 s
+sur la CI précédente et 136 s en local. Collision affiche les résultats
+groupés par classe. Le journal interrompu ne permet donc pas d’identifier la
+méthode en cours au moment de la coupure.
+
+Dans `make check`, Composer accorde désormais 600 s à chaque processus lancé
+par son script `test`, dont la suite PHP complète. Cette limite finie couvre
+les variations mesurées entre machines. Un processus bloqué peut prendre
+jusqu’à dix minutes avant l’arrêt par Composer. Le plafond de 30 minutes du
+job CI reste applicable à l’ensemble de ses étapes.
 
 Les tests Filament exercent les liens sourcés entre impressions depuis leurs
 deux extrémités, les identifiants externes et leur rendu public. Les choix
