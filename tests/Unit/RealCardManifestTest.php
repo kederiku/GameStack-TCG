@@ -150,6 +150,23 @@ class RealCardManifestTest extends TestCase
         $this->assertArrayNotHasKey('factions', $reference);
     }
 
+    public function test_final_fantasy_uses_the_ex_burst_label_read_on_every_affected_face(): void
+    {
+        $printingKeys = [
+            'fr-4a0616ef', 'fr-1b193ea4', 'fr-30a32f48', 'fr-8d1ac61c',
+            'en-4a0616ef', 'en-1b193ea4', 'en-30a32f48', 'en-8d1ac61c',
+            'de-1b193ea4', 'it-4a0616ef',
+        ];
+        foreach ($printingKeys as $suffix) {
+            $key = 'final-fantasy-tcg-opus-i-'.$suffix;
+            $batch = $this->realBatch($key);
+            $printing = $batch['printings'][$key];
+            $block = $printing['observation']['snapshot']['blocks']['value'][0];
+            $this->assertStringStartsWith('EX BURST ', $block['text']['value'][0]['text'], $key);
+            $this->assertStringStartsWith('EX BURST ', $batch['definitions'][$printing['card']]['abilities']['text-1']['reference_text'], $printing['card']);
+        }
+    }
+
     public function test_galactic_ambition_only_records_the_ability_it_prints(): void
     {
         $key = 'star-wars-unlimited-spark-of-rebellion-en-40';

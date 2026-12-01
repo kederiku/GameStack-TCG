@@ -3,6 +3,7 @@
 namespace Tests\Feature\Cards;
 
 use App\Models\Card;
+use App\Models\CardImage;
 use App\Models\CardPrinting;
 use App\Models\Game;
 use Database\Seeders\CardRealSeeder;
@@ -11,18 +12,20 @@ use Database\Seeders\Cards\RealCardManifest;
 use Database\Seeders\Cards\RealCardMedia;
 use Database\Seeders\ContentLanguagesSeeder;
 use Database\Seeders\DatabaseSeeder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use Mockery;
 use PHPUnit\Framework\Attributes\TestWith;
 use Tests\Concerns\BuildsCatalog;
+use Tests\Concerns\UsesIsolatedSchema;
 use Tests\TestCase;
 
 class CardRealSeederTest extends TestCase
 {
     use BuildsCatalog;
-    use RefreshDatabase;
+    use UsesIsolatedSchema;
 
     private string $cache;
 
@@ -30,12 +33,12 @@ class CardRealSeederTest extends TestCase
     {
         parent::setUp();
 
+        $this->createIsolatedSchema();
+        $this->artisan('migrate', ['--seed' => true, '--seeder' => ContentLanguagesSeeder::class])->assertSuccessful();
         Http::preventStrayRequests();
         config(['game-images.disk' => 'public']);
         Storage::fake('public');
         $this->cache = Storage::fake('real-card-seeder')->path('cards-real');
-        $this->seed(ContentLanguagesSeeder::class);
-
         $game = Game::factory()->create(['slug' => 'lorcana', 'card_profile_key' => 'lorcana']);
         $catalog = $this->catalog($game, key: 'synthetic-catalog');
         $expansion = $this->expansion($catalog, key: 'synthetic-expansion');
@@ -130,12 +133,18 @@ class CardRealSeederTest extends TestCase
         Http::assertNothingSent();
     }
 
-    public function test_default_catalogue_supports_the_complete_offline_real_seed(): void
+    public function test_complete_offline_real_seed_coexists_with_demos_and_preserves_ids_media_and_edits(): void
     {
         Http::fake([]);
-        $this->assertFileExists(database_path('seeders/data/cards-real.php'));
         $manifest = RealCardManifest::load();
         $this->seed(DatabaseSeeder::class);
+        $this->artisan('cards:seed-demo')->assertSuccessful();
+        $demoPrintings = CardPrinting::where('key', 'like', 'demo-%')->orderBy('id');
+        $demoRows = $demoPrintings->get()->toArray();
+        $demoImageRows = CardImage::orderBy('id')->get()->toArray();
+        $demoImages = CardImage::whereIn('id', array_column($demoImageRows, 'id'))->orderBy('id');
+        $this->assertCount(23, $demoRows);
+        $this->assertCount(28, $demoImageRows);
 
         $body = $this->png();
         $fixture = ['bytes' => strlen($body), 'sha256' => hash('sha256', $body), 'width' => 30, 'height' => 42, 'mime' => 'image/png'];
@@ -146,13 +155,149 @@ class CardRealSeederTest extends TestCase
 
         $this->artisan('cards:seed-real')->assertSuccessful();
 
-        $this->assertDatabaseCount('card_printings', 600);
-        $this->assertDatabaseCount('card_images', 602);
-        foreach ($seeder->report() as $languages) {
-            $this->assertSame(50, array_sum(array_column($languages, 'created')));
+        $this->assertDatabaseCount('card_printings', 623);
+        $this->assertDatabaseCount('card_images', 602 + count($demoImageRows));
+        $expectedFirst = $expectedSecond = [];
+        foreach ($manifest['coverage'] as $game => $languages) {
+            foreach ($languages as $code => $coverage) {
+                if ($coverage['status'] === 'included') {
+                    $count = $coverage['count'];
+                    $expectedFirst[$game][$code] = ['resolved' => $count, 'created' => $count, 'reused' => 0, 'preserved' => 0];
+                    $expectedSecond[$game][$code] = ['resolved' => $count, 'created' => 0, 'reused' => $count, 'preserved' => 0];
+                }
+            }
+            $this->assertSame(50, array_sum(array_column($expectedFirst[$game], 'created')));
         }
         $this->assertCount(12, $seeder->report());
+        $this->assertEquals($expectedFirst, $seeder->report());
+        $this->assertSame($demoRows, $demoPrintings->get()->toArray());
+        $this->assertSame($demoImageRows, $demoImages->get()->toArray());
+        Storage::disk('public')->assertExists(array_column($demoImageRows, 'image'));
+
+        $printing = CardPrinting::where('key', 'real-lorcana-first-chapter-fr-1')->sole();
+        $this->saveCatalog($printing, ['name' => 'Nom retouché', 'is_visible' => false]);
+        $image = $this->saveCatalog($printing->images()->sole(), [
+            'image' => UploadedFile::fake()->image('retouche.png', 25, 30),
+        ]);
+        $ids = $this->cardGraphIds();
+        $files = Storage::disk('public')->allFiles();
+        $editedImageBytes = Storage::disk('public')->get($image->image);
+        $this->assertIsString($editedImageBytes);
+
+        $this->artisan('cards:seed-real')->assertSuccessful();
+
+        $expectedSecond['lorcana']['fr']['preserved'] = 1;
+        $this->assertEquals($expectedSecond, $seeder->report());
+        $this->assertSame($ids, $this->cardGraphIds());
+        $this->assertSame($files, Storage::disk('public')->allFiles());
+        $this->assertSame('Nom retouché', $printing->fresh()->name);
+        $this->assertFalse($printing->fresh()->is_visible);
+        $this->assertSame($image->image, $printing->images()->sole()->image);
+        $this->assertSame($editedImageBytes, Storage::disk('public')->get($image->image));
+        $this->assertSame($demoRows, $demoPrintings->get()->toArray());
+        $this->assertSame($demoImageRows, $demoImages->get()->toArray());
         Http::assertNothingSent();
+    }
+
+    public function test_offline_rerun_recreates_a_physically_deleted_printing_and_face_image(): void
+    {
+        Http::fake([]);
+        $manifest = $this->fixtureWithPrintings('008b');
+        $this->cacheFixture($manifest);
+        $seeder = $this->bindSeeder($manifest, 2);
+        $this->artisan('cards:seed-real')->assertSuccessful();
+        $existing = CardPrinting::where('key', 'real-synthetic-card-ja')->sole();
+        $deletedImage = $existing->images()->sole();
+        $deleted = CardPrinting::where('key', 'real-synthetic-008b-ja')->sole();
+        $deletedImage->delete();
+        $deleted->delete();
+
+        $this->artisan('cards:seed-real')->assertSuccessful();
+
+        $this->assertSame(['lorcana' => ['ja' => ['resolved' => 2, 'created' => 1, 'reused' => 1, 'preserved' => 0]]], $seeder->report());
+        $this->assertSame($existing->id, CardPrinting::where('key', $existing->key)->sole()->id);
+        $this->assertNotSame($deletedImage->id, $existing->images()->sole()->id);
+        $this->assertNotSame($deleted->id, CardPrinting::where('key', $deleted->key)->sole()->id);
+        Storage::disk('public')->assertExists(CardImage::pluck('image')->all());
+        Storage::disk('public')->assertMissing($deletedImage->image);
+        Http::assertNothingSent();
+    }
+
+    public function test_failed_image_write_rolls_back_the_real_seed_and_cleans_only_new_media(): void
+    {
+        Http::fake([]);
+        $manifest = $this->fixture();
+        $this->cacheFixture($manifest);
+        $this->bindSeeder($manifest);
+        $this->artisan('cards:seed-real')->assertSuccessful();
+        $image = $this->saveCatalog(CardImage::sole(), ['image' => UploadedFile::fake()->image('manuel.png', 25, 30)]);
+        $ids = $this->cardGraphIds();
+        $disk = Storage::disk('public');
+        $files = $disk->allFiles();
+        $retouchedBytes = $disk->get($image->image);
+
+        $attempts = [];
+        $failingDisk = Mockery::mock($disk)->makePartial();
+        $failingDisk->shouldReceive('put')->andReturnUsing(function (string $path, string $contents, mixed $options) use (&$attempts, $disk): bool {
+            $attempts[] = $path;
+            if (count($attempts) === 2) {
+                $this->assertTrue($disk->put($path, 'Partial write', $options));
+
+                return false;
+            }
+
+            return $disk->put($path, $contents, $options);
+        });
+        Storage::set('public', $failingDisk);
+        $seeder = $this->bindSeeder($this->fixtureWithPrintings('008b', '009c'), 3);
+
+        $this->artisan('cards:seed-real')->expectsOutput(__('validation.images.save-image'))->assertFailed();
+
+        $this->assertCount(2, $attempts);
+        $disk->assertMissing($attempts);
+        $this->assertSame($files, $disk->allFiles());
+        $this->assertSame($image->image, CardImage::sole()->image);
+        $this->assertSame($retouchedBytes, $disk->get($image->image));
+        $this->assertSame($ids, $this->cardGraphIds());
+        $this->assertSame([], $seeder->report());
+        Http::assertNothingSent();
+    }
+
+    /** @return array<string, list<int>> */
+    private function cardGraphIds(): array
+    {
+        $tables = [
+            'cards', 'card_parts', 'card_abilities', 'card_relations', 'card_variant_groups',
+            'card_printings', 'card_printing_languages', 'card_printing_sides', 'card_printing_states',
+            'card_printing_parts', 'card_references', 'card_trait_terms', 'card_printing_traits',
+            'card_printing_relations', 'card_catalog_entries', 'card_distributions', 'card_assemblies',
+            'card_assembly_members', 'card_images',
+        ];
+        $ids = [];
+        foreach ($tables as $table) {
+            $ids[$table] = DB::table($table)->orderBy('id')->pluck('id')->all();
+        }
+
+        return $ids;
+    }
+
+    private function fixtureWithPrintings(string ...$numbers): array
+    {
+        $manifest = $this->fixture();
+        $printing = $manifest['batches'][0]['printings']['synthetic-card-ja'];
+        foreach ($numbers as $number) {
+            $printing['source_identity']['identifier'] = $printing['number'] = $number;
+            $manifest['batches'][0]['printings']['synthetic-'.$number.'-ja'] = $printing;
+        }
+        $manifest['coverage']['lorcana']['ja']['count'] = 1 + count($numbers);
+
+        return $manifest;
+    }
+
+    private function cacheFixture(array $manifest): void
+    {
+        mkdir($this->cache);
+        file_put_contents($this->path($manifest['media']['synthetic-front']), $this->png());
     }
 
     private function bindSeeder(array $manifest, ?int $count = 1): CardRealSeeder

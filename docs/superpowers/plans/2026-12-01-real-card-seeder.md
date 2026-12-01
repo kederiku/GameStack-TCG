@@ -98,6 +98,7 @@ ou un nom pour produire une identité. Pas d'ID de base locale dans les fichiers
 **Files:** créer `RealCardManifest.php`, `CardSeedData.php`, `RealCardManifestTest.php` et les petits fixtures de tests sous `tests/Fixtures/Cards/real-seed/`.
 
 **Interfaces:**
+
 - Consumes: profils de `config/card-profiles.php`, types de `CardStructuredData`, formats du paragraphe précédent.
 - Produces: `RealCardManifest::load(): array`, `validate(array $manifest, array $expectedPerGame): void`, `CardSeedData::sources(array $sources, array $languageIds, string $fallback): array`, `CardSeedData::snapshot(array $snapshot, array $languageIds): array`.
 
@@ -113,6 +114,7 @@ ou un nom pour produire une identité. Pas d'ID de base locale dans les fichiers
 **Files:** créer `CardSeedWriter.php`, modifier `CardDemoSeeder.php`, créer `CardSeedWriterTest.php` ; conserver les assertions de `CardDemoSeederTest.php`.
 
 **Interfaces:**
+
 - Consumes: `CardSeedData`, lots validés, `SaveCatalogRecord`, `CardCopyData::lock`, `CatalogImages`.
 - Produces: `CardSeedWriter::seed(array $batches, string $prefix, Closure $imageResolver): array`. Le resolver reçoit `(?string $assetKey, string $languageCode)` et renvoie uniquement les attributs médias (`UploadedFile`, kind, role, sources, crédits, alt), jamais les propriétaires. Le rapport par jeu/langue fournit `resolved`, `created`, `reused`, `preserved` ; `created + reused = resolved`, `preserved` est un sous-ensemble des réutilisés présentant une retouche conservée.
 
@@ -129,6 +131,7 @@ ou un nom pour produire une identité. Pas d'ID de base locale dans les fichiers
 **Files:** créer `RealCardMedia.php`, `CardRealSeeder.php`, `PrepareCardsReal.php`, `SeedCardsReal.php`, `RealCardMediaTest.php` et les premiers tests ciblés de `CardRealSeederTest.php` ; modifier `Makefile`.
 
 **Interfaces:**
+
 - Consumes: `RealCardManifest::load/validate`, `CardSeedWriter::seed` et `CardSeedData::sources`.
 - Produces: `RealCardMedia::prepare(array $media): array` (téléchargés/réutilisés), `verify(array $media): void`, `image(string $assetKey, string $languageCode): array` compatible avec le resolver. `CardRealSeeder::run(): void` et `report(): array`. Commandes `cards:prepare-real`, `cards:seed-real`, exposées par `make prepare-cards-real` et `make seed-cards-real`.
 
@@ -145,6 +148,7 @@ ou un nom pour produire une identité. Pas d'ID de base locale dans les fichiers
 **Files:** créer `data/cards-real.php`, les douze fichiers `<game-slug>.php`, `media.php`, `coverage.php`, `README.md` ; adapter uniquement les parents requis dans `data/tcg/`, `tcg.php`, `tcg-sources.php`. Étendre `RealCardManifestTest.php` et `CardRealSeederTest.php` ; adapter les assertions du catalogue uniquement aux ajouts prouvés.
 
 **Interfaces:**
+
 - Consumes: contrat du manifeste de la tâche 1 et méthodes de la tâche 3.
 - Produces: lot version 1 complet, registre des 600 identités physiques, matrice des langues et médias verrouillés, parents existants ou sourcés dans `make seed`.
 
@@ -163,6 +167,7 @@ ou un nom pour produire une identité. Pas d'ID de base locale dans les fichiers
 **Files:** compléter `CardRealSeederTest.php`, `README.md` et `docs/superpowers/real-card-seeder-verification.md` ; corriger les fichiers concernés par les constats réels.
 
 **Interfaces:**
+
 - Consumes: lot final, trois commandes de préparation des parents/médias/cartes, rapport du writer et URLs publiques existantes.
 - Produces: commande rejouable, 600 impressions réelles chargées localement, documentation, preuves de tests/navigateur et revue complète.
 

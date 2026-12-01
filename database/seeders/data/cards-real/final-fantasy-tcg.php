@@ -15,7 +15,7 @@ $sharedDefinitions = [
         'abilities' => [
             'text-1' => [
                 'kind' => 'ability',
-                'reference_text' => '{exburstlabel} When Bartz enters the field, *activate* all the Wind Characters you control.',
+                'reference_text' => 'EX BURST When Bartz enters the field, *activate* all the Wind Characters you control.',
             ],
         ],
         'reference_language' => 'en',
@@ -61,7 +61,7 @@ $sharedDefinitions = [
             'category' => 'summon',
             'universe_categories' => ['XIII'],
         ],
-        'abilities' => ['text-1' => ['kind' => 'ability', 'reference_text' => '{exburstlabel} Choose 1 Forward. Deal it 7000 damage.']],
+        'abilities' => ['text-1' => ['kind' => 'ability', 'reference_text' => 'EX BURST Choose 1 Forward. Deal it 7000 damage.']],
         'reference_language' => 'en',
         'sources' => [
             [
@@ -251,7 +251,7 @@ $sharedDefinitions = [
             'category' => 'summon',
             'universe_categories' => ['FFT'],
         ],
-        'abilities' => ['text-1' => ['kind' => 'ability', 'reference_text' => '{exburstlabel} Choose 1 Forward. Deal it 4000 damage.']],
+        'abilities' => ['text-1' => ['kind' => 'ability', 'reference_text' => 'EX BURST Choose 1 Forward. Deal it 4000 damage.']],
         'reference_language' => 'en',
         'sources' => [
             [
@@ -275,7 +275,7 @@ $sharedDefinitions = [
         'abilities' => [
             'text-1' => [
                 'kind' => 'ability',
-                'reference_text' => '{exburstlabel} When Laguna enters the field, choose 1 Forward opponent controls. *Dull* it. If you control [Card Name (Squall)], *Freeze* this forward also.',
+                'reference_text' => 'EX BURST When Laguna enters the field, choose 1 Forward opponent controls. *Dull* it. If you control [Card Name (Squall)], *Freeze* this forward also.',
             ],
             'text-2' => ['kind' => 'ability', 'reference_text' => 'If you control [Card Name (Squall)], Laguna gains +2000 power.'],
         ],
@@ -590,7 +590,7 @@ return [
                                         'value' => [
                                             [
                                                 'language_code' => 'fr',
-                                                'text' => '{exburstlabel} Lorsque Bartz entre sur le terrain, activez tous les Personnages Vent que vous contrôlez.',
+                                                'text' => 'EX BURST Lorsque Bartz entre sur le terrain, activez tous les Personnages Vent que vous contrôlez.',
                                             ],
                                         ],
                                     ],
@@ -710,7 +710,7 @@ return [
                                         'value' => [
                                             [
                                                 'language_code' => 'fr',
-                                                'text' => '{exburstlabel} Choisissez 1 Avant. Infligez-lui 7000 points de dégâts.',
+                                                'text' => 'EX BURST Choisissez 1 Avant. Infligez-lui 7000 points de dégâts.',
                                             ],
                                         ],
                                     ],
@@ -1384,7 +1384,7 @@ return [
                                         'value' => [
                                             [
                                                 'language_code' => 'fr',
-                                                'text' => '{exburstlabel} Choisissez 1 Avant. Infligez-lui 4000 points de dégâts.',
+                                                'text' => 'EX BURST Choisissez 1 Avant. Infligez-lui 4000 points de dégâts.',
                                             ],
                                         ],
                                     ],
@@ -1449,7 +1449,7 @@ return [
                                         'value' => [
                                             [
                                                 'language_code' => 'fr',
-                                                'text' => '{exburstlabel} Lorsque Laguna entre sur le terrain, choisissez 1 Avant contrôlé par votre adversaire. Dullez-le. Si vous contrôlez [Nom de Carte (Squall)], Gelez-le également.',
+                                                'text' => 'EX BURST Lorsque Laguna entre sur le terrain, choisissez 1 Avant contrôlé par votre adversaire. Dullez-le. Si vous contrôlez [Nom de Carte (Squall)], Gelez-le également.',
                                             ],
                                         ],
                                     ],
@@ -2147,7 +2147,7 @@ return [
                                         'value' => [
                                             [
                                                 'language_code' => 'en',
-                                                'text' => '{exburstlabel} When Bartz enters the field, *activate* all the Wind Characters you control.',
+                                                'text' => 'EX BURST When Bartz enters the field, *activate* all the Wind Characters you control.',
                                             ],
                                         ],
                                     ],
@@ -2267,7 +2267,7 @@ return [
                                         'value' => [
                                             [
                                                 'language_code' => 'en',
-                                                'text' => '{exburstlabel} Choose 1 Forward. Deal it 7000 damage.',
+                                                'text' => 'EX BURST Choose 1 Forward. Deal it 7000 damage.',
                                             ],
                                         ],
                                     ],
@@ -2805,7 +2805,7 @@ return [
                                         'value' => [
                                             [
                                                 'language_code' => 'en',
-                                                'text' => '{exburstlabel} Choose 1 Forward. Deal it 4000 damage.',
+                                                'text' => 'EX BURST Choose 1 Forward. Deal it 4000 damage.',
                                             ],
                                         ],
                                     ],
@@ -2870,7 +2870,7 @@ return [
                                         'value' => [
                                             [
                                                 'language_code' => 'en',
-                                                'text' => '{exburstlabel} When Laguna enters the field, choose 1 Forward opponent controls. *Dull* it. If you control [Card Name (Squall)], *Freeze* this forward also.',
+                                                'text' => 'EX BURST When Laguna enters the field, choose 1 Forward opponent controls. *Dull* it. If you control [Card Name (Squall)], *Freeze* this forward also.',
                                             ],
                                         ],
                                     ],
@@ -3488,7 +3488,7 @@ return [
                                         'value' => [
                                             [
                                                 'language_code' => 'de',
-                                                'text' => '{exburstlabel} Wähle 1 Stürmer aus. Füge diesem 7000 Schaden zu.',
+                                                'text' => 'EX BURST Wähle 1 Stürmer aus. Füge diesem 7000 Schaden zu.',
                                             ],
                                         ],
                                     ],
@@ -3624,7 +3624,7 @@ return [
                                         'value' => [
                                             [
                                                 'language_code' => 'it',
-                                                'text' => '{exburstlabel} Quando Bartz viene messo sul terreno, attiva tutti i Personaggi Aria che controlli.',
+                                                'text' => 'EX BURST Quando Bartz viene messo sul terreno, attiva tutti i Personaggi Aria che controlli.',
                                             ],
                                         ],
                                     ],
