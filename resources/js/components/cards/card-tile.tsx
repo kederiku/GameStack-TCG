@@ -2,17 +2,29 @@ import { Link } from '@inertiajs/react';
 import { ImageOff } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useLocale } from '@/hooks/use-locale';
+import { cn } from '@/lib/utils';
 import type {
     CardSummary,
     LocalizedText,
     PublicCardTrait,
 } from '@/types/cards';
 
-export function CardTextFallback({ text }: { text: LocalizedText }) {
+export function CardTextFallback({
+    text,
+    className,
+}: {
+    text: LocalizedText;
+    className?: string;
+}) {
     const { t, languageName } = useLocale();
 
     return text.fallback && text.language ? (
-        <span className="mt-1 block text-xs font-normal text-muted-foreground not-italic">
+        <span
+            className={cn(
+                'mt-1 block text-xs font-normal text-muted-foreground not-italic',
+                className,
+            )}
+        >
             {t('catalog.public-cards.fallback', {
                 language: languageName(text.language),
             })}

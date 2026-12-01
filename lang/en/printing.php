@@ -3,9 +3,11 @@
 return [
     'images' => 'Images',
     'no_images' => 'No images',
+    'no_images_help' => 'Add an image to get started.',
     'no_printings' => 'No attached printings',
     'catalogEntries' => 'Edition entries',
     'members' => 'Members',
+    'no_members_help' => 'Add a member to get started.',
     'create_simple' => 'Create a simple card',
     'variant' => 'Add a variant',
     'mechanical' => 'Create a mechanical variant',

@@ -12,7 +12,6 @@ use App\Models\Card;
 use App\Models\CardPrinting;
 use App\Models\ExpansionEdition;
 use App\Models\Game;
-use App\Support\Catalog\CatalogRules;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -54,7 +53,7 @@ final class SimpleCardAction
             $path = $schema->getStatePath();
             $printing = CatalogActions::withFieldErrors($path, fn (): CardPrinting => $game->getConnection()->transaction(
                 function () use ($target, $game, $data): CardPrinting {
-                    $key = filled($data['key'] ?? null) ? $data['key'] : CatalogRules::proposeKey(new Card, ['game_id' => $game->id, 'name' => $data['name']]);
+                    $key = $data['key'] ?? null;
                     $abilities = [];
                     foreach ($data['abilities'] ?? [] as $index => $ability) {
                         $abilities[] = ['key' => 'ability-'.($index + 1), 'sort_order' => $index] + $ability;

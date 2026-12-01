@@ -1,5 +1,6 @@
 import { ImageOff, ZoomIn } from 'lucide-react';
 import { useState } from 'react';
+import { CardTextFallback } from '@/components/cards/card-tile';
 import { EmptyState } from '@/components/empty-state';
 import { SegmentedPicker } from '@/components/segmented-picker';
 import { Button } from '@/components/ui/button';
@@ -148,6 +149,13 @@ export function CardGallery({
                         value: key,
                         label: label.value ?? key,
                         lang: label.language ?? undefined,
+                        caption:
+                            label.fallback && label.language ? (
+                                <CardTextFallback
+                                    text={label}
+                                    className="text-inherit"
+                                />
+                            ) : undefined,
                     }))}
                     onValueChange={(stateKey) =>
                         onSelect({ ...selection, stateKey, placementKey: null })
@@ -162,6 +170,14 @@ export function CardGallery({
                         value: key,
                         label: reference.name.value ?? key,
                         lang: reference.name.language ?? undefined,
+                        caption:
+                            reference.name.fallback &&
+                            reference.name.language ? (
+                                <CardTextFallback
+                                    text={reference.name}
+                                    className="text-inherit"
+                                />
+                            ) : undefined,
                     }))}
                     onValueChange={(placementKey) =>
                         onSelect({ ...selection, placementKey })

@@ -115,6 +115,26 @@ class CardPrintingResourceTest extends TestCase
         Storage::disk(CatalogImages::diskName())->assertExists($image->image);
     }
 
+    public function test_simple_card_suggests_one_key_available_in_all_three_game_namespaces(): void
+    {
+        $card = $this->cardDefinition();
+        $game = $card->game;
+        $edition = $this->edition($this->expansion($this->catalog($game)));
+        $group = $game->cardVariantGroups()->create(['key' => 'example-2', 'name' => 'Occupied group key']);
+        $group->printings()->create(['key' => 'example', 'name' => 'Occupied printing key']);
+        $game->cards()->create(['key' => 'example-3', 'name' => 'Occupied reference key', 'reference_language_id' => $card->reference_language_id]);
+        $this->cardDefinition()->game->cardVariantGroups()->create(['key' => 'example-4', 'name' => 'Different game']);
+
+        Livewire::test(CardsRelationManager::class, ['ownerRecord' => $edition, 'pageClass' => EditExpansionEdition::class])
+            ->callTableAction('create-simple-card', data: [
+                'name' => 'Example', 'reference_language_id' => $card->reference_language_id,
+            ])->assertHasNoActionErrors();
+
+        $printing = $game->cardPrintings()->where('key', 'example-4')->sole();
+        $this->assertSame('example-4', $printing->variantGroup->key);
+        $this->assertSame('example-4', $printing->placements()->sole()->part->card->key);
+    }
+
     public function test_concurrent_snapshot_edit_shows_the_conflict_and_keeps_the_unsaved_value(): void
     {
         $card = $this->cardDefinition('magic');

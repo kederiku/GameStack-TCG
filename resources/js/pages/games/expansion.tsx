@@ -251,6 +251,7 @@ export default function ExpansionShow({
                     </div>
                     {edition && (
                         <CardFilters
+                            key={expansion.url + ':' + edition.language.code}
                             cards={cards}
                             edition={edition.language.code}
                             url={expansion.url}

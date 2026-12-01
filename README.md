@@ -392,14 +392,17 @@ son rattachement et ses faces sont complets. La rubrique **Assemblages** relie
 les impressions qui composent un résultat commun. Le sélecteur FR/EN du site
 change la langue de l’interface et conserve l’impression sélectionnée.
 
-Après `make init` et `make seed` sur une installation locale, charger les exemples
-sur demande :
+Sur une installation locale neuve, exécuter `make init`. Pour reprendre une
+installation qui utilise l’historique de migrations actuel, exécuter `make up`
+puis `make migrate`. Charger le catalogue de référence et les exemples avec
+les commandes suivantes.
 
 ```sh
+make seed
 make seed-cards-demo
 ```
 
-Cette commande ajoute 23 impressions sourcées aux douze jeux du catalogue de
+`make seed-cards-demo` ajoute 23 impressions sourcées aux douze jeux du catalogue de
 référence. Elle est réservée à l’environnement local et à la base de tests
 `gamestackr_testing`. `make seed` charge le catalogue de référence seul. La
 commande de démonstration signale les jeux, profils et éditions manquants ou
@@ -417,6 +420,8 @@ Vérifier le peuplement sur la base de test dédiée avec
 `make test ARGS='--filter=CardDemoSeederTest'`. Les sources, la couverture et les
 limites des observations sont décrites dans le
 [guide des cartes de démonstration](database/seeders/data/cards-demo/README.md).
+Voir aussi les
+[vérifications du catalogue de cartes](docs/superpowers/card-catalogue-verification.md).
 
 ## Dashboard et composants partagés
 

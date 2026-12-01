@@ -95,6 +95,9 @@ export function CardVariants({
                                     edition.language.code,
                                     edition.language.name,
                                 )}
+                                <CardTextFallback
+                                    text={edition.expansionTitle}
+                                />
                             </h3>
                             <ul className="grid gap-3 sm:grid-cols-2">
                                 {printings.map((printing) => (

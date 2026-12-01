@@ -3,9 +3,11 @@
 return [
     'images' => 'Visuels',
     'no_images' => 'Aucun visuel',
+    'no_images_help' => 'Ajoutez un visuel pour commencer.',
     'no_printings' => 'Aucune version rattachée',
     'catalogEntries' => 'Rattachements aux éditions',
     'members' => 'Membres',
+    'no_members_help' => 'Ajoutez un membre pour commencer.',
     'create_simple' => 'Créer une carte simple',
     'variant' => 'Ajouter une variante',
     'mechanical' => 'Créer une variante mécanique',

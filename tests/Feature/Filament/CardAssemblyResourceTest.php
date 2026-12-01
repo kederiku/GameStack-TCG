@@ -4,8 +4,10 @@ namespace Tests\Feature\Filament;
 
 use App\Filament\Resources\CardAssemblies\Pages\CreateCardAssembly;
 use App\Filament\Resources\CardAssemblies\Pages\EditCardAssembly;
+use App\Filament\Resources\CardAssemblies\RelationManagers\ImagesRelationManager;
 use App\Filament\Resources\CardAssemblies\RelationManagers\MembersRelationManager;
 use App\Filament\Resources\CardPrintings\Pages\EditCardPrinting;
+use App\Filament\Resources\CardPrintings\RelationManagers\ImagesRelationManager as PrintingImagesRelationManager;
 use App\Models\CardAssembly;
 use App\Models\User;
 use App\Support\Localization\AdminPanels;
@@ -19,6 +21,36 @@ use Tests\TestCase;
 class CardAssemblyResourceTest extends TestCase
 {
     use BuildsCards, DatabaseMigrations;
+
+    public function test_assembly_positions_and_empty_states_use_the_panel_language(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $card = $this->cardDefinition();
+        $edition = $this->edition($this->expansion($this->catalog($card->game)));
+        $printing = $this->printing($card, $edition);
+        $preset = $card->game->cardAssemblies()->create(['key' => 'preset', 'name' => 'Preset', 'type' => 'panorama', 'profile' => 'v_union']);
+        $custom = $card->game->cardAssemblies()->create([
+            'key' => 'custom', 'name' => 'Custom', 'type' => 'panorama', 'profile' => 'custom', 'custom_slots' => ['top-left', 'right'],
+            'sources' => [['url' => 'https://example.test/assembly', 'kind' => 'observation', 'organization' => 'Archive', 'accessed_on' => '2026-08-01']],
+        ]);
+        $preset->members()->create(['slot' => 'top-left', 'printing_id' => $printing->id]);
+        $members = ['ownerRecord' => $custom, 'pageClass' => EditCardAssembly::class];
+
+        foreach ([
+            'fr' => ['En haut à gauche', 'Ajoutez un membre pour commencer.', 'Ajoutez un visuel pour commencer.'],
+            'en' => ['Top left', 'Add a member to get started.', 'Add an image to get started.'],
+        ] as $locale => [$slot, $emptyMembers, $emptyImages]) {
+            app()->setLocale($locale);
+            Filament::setCurrentPanel(Filament::getPanel(AdminPanels::id($locale)));
+            Livewire::test(MembersRelationManager::class, ['ownerRecord' => $preset, 'pageClass' => EditCardAssembly::class])->assertSee($slot);
+            Livewire::test(MembersRelationManager::class, $members)->assertSee($emptyMembers);
+            Livewire::test(ImagesRelationManager::class, $members)->assertSee($emptyImages);
+            Livewire::test(PrintingImagesRelationManager::class, ['ownerRecord' => $printing, 'pageClass' => EditCardPrinting::class])->assertSee($emptyImages);
+        }
+
+        $custom->members()->create(['slot' => 'top-left', 'printing_id' => $printing->id]);
+        Livewire::test(MembersRelationManager::class, $members)->assertSee('top-left')->assertDontSee('Top left');
+    }
 
     public function test_admin_creates_functional_assembly_and_panorama(): void
     {

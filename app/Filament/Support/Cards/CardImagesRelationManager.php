@@ -48,11 +48,12 @@ abstract class CardImagesRelationManager extends CatalogRelationManager
 
     public function table(Table $table): Table
     {
-        return $table->emptyStateHeading(__('printing.no_images'))->recordTitleAttribute('role')->contentGrid(['md' => 2, 'xl' => 3])->columns([Stack::make([
-            ImageColumn::make('image')->label(__('admin.labels.artwork'))->disk(fn (): string => CatalogImages::diskName())->visibility('public')->imageHeight(120),
-            TextColumn::make('kind')->label(__('admin.labels.type'))->formatStateUsing(fn (string $state): string => __('printing.options.'.$state)),
-            TextColumn::make('credit')->label(__('printing.credit')),
-        ])])->headerActions([$this->createCatalogAction(__('admin.translation.add_image'), $this->getOwnerRecord() instanceof CardPrinting ? 'printing_id' : 'assembly_id')])
+        return $table->emptyStateHeading(__('printing.no_images'))->emptyStateDescription(__('printing.no_images_help'))
+            ->recordTitleAttribute('role')->contentGrid(['md' => 2, 'xl' => 3])->columns([Stack::make([
+                ImageColumn::make('image')->label(__('admin.labels.artwork'))->disk(fn (): string => CatalogImages::diskName())->visibility('public')->imageHeight(120),
+                TextColumn::make('kind')->label(__('admin.labels.type'))->formatStateUsing(fn (string $state): string => __('printing.options.'.$state)),
+                TextColumn::make('credit')->label(__('printing.credit')),
+            ])])->headerActions([$this->createCatalogAction(__('admin.translation.add_image'), $this->getOwnerRecord() instanceof CardPrinting ? 'printing_id' : 'assembly_id')])
             ->recordActions([$this->editCatalogAction(), CatalogActions::delete()]);
     }
 }

@@ -96,10 +96,10 @@ $this->assertSame($originalCardId, $card->fresh()->id);
 $this->assertSame($game->id, $edition->fresh()->game_id);
 ```
 
-- [ ] Lancer `make test ARGS='--filter=CardDefinitionsTest|CardUpgradeTest'` ; attendre un échec lié aux modèles/colonnes absents, pas à Docker ou aux accès DB.
+- [ ] Lancer `make test ARGS='--filter="CardDefinitionsTest|CardUpgradeTest"'` ; attendre un échec lié aux modèles/colonnes absents, pas à Docker ou aux accès DB.
 - [ ] Implémenter la migration additive et les modèles. Déléguer dans `CatalogRules::validate` et `rejectDuplicate` avant le registre historique, rejeter les classes non enregistrées. Initialiser les racines de cartes masquées, dériver les parents, brancher les traductions. Implémenter `BuildsCards::cardDefinition(string $profile = 'pokemon', ?Game $game = null): Card` et `cardPart(Card $card, string $key = 'main', array $characteristics = []): CardPart` en réutilisant `BuildsCatalog` ; aucune insertion brute dans ces helpers.
 - [ ] Remplir les profils avec les champs de la section 5 de la conception et des clés stables anglaises. Valeurs attendues notamment `hp`, `retreat`, `power`, `toughness`, `defense`, `lore`, `inkable`, `pitch`, `reserve_cost`, `forest`, `mountain`, `water`, `ram`. Séparer les familles de blocs `attack`/`ability`, `effect`/`pendulum`, `effect`/`trigger`, `main`/`upgrade`/`ambush`. Conserver type/catégorie, coûts et attributs propres aux douze jeux, pas seulement les champs de ces exemples.
-- [ ] Relancer les deux tests et `make test ARGS='--filter=CatalogDomainTest|TcgCatalogSeederTest|GameTest'` ; tous verts. Contrôler le diff de migration, puis commit ciblé des fichiers de la tâche : `feat: add card definitions and game profiles`.
+- [ ] Relancer les deux tests et `make test ARGS='--filter="CatalogDomainTest|TcgCatalogSeederTest|GameTest"'` ; tous verts. Contrôler le diff de migration, puis commit ciblé des fichiers de la tâche : `feat: add card definitions and game profiles`.
 
 ## Task 2: Impressions, transcriptions, traits et rattachements
 
@@ -119,7 +119,7 @@ $this->assertNotSame($regular->id, $special->id);
 $this->assertSame('OP09-078', $regular->references()->sole()->value);
 ```
 
-- [ ] Lancer `make test ARGS='--filter=CardPrintingsTest|CardProfilesTest|CardOwnershipTest'` ; échec attendu sur classes/contraintes absentes.
+- [ ] Lancer `make test ARGS='--filter="CardPrintingsTest|CardProfilesTest|CardOwnershipTest"'` ; échec attendu sur classes/contraintes absentes.
 - [ ] Implémenter les relations et contraintes décrites plus haut. Ajouter les dimensions `rarity`, `finish`, `texture`, `pattern`, `frame`, `border`, `stamp`, `print_run`, `security`, `printed_signature` ; `rarity`, `frame`, `border` simples, autres multiples. Les termes sont des données administrables avec clés stables. Implémenter la transcription fermée et ses limites. `v_union` a les slots `top-left/top-right/bottom-left/bottom-right`, `legend` `top/bottom`, `meld` `left/right`, `custom` exige des slots sourcés.
 - [ ] Relancer les trois suites puis la tâche 1 ; tout vert et contraintes réellement présentes dans PostgreSQL. Commit ciblé : `feat: model card printings and catalogue relationships`.
 
@@ -144,7 +144,7 @@ $this->assertSame(0, CardPrintingPart::where('printing_id', $copy->id)
     ->whereNotIn('card_part_id', $sourcePartIds)->count());
 ```
 
-- [ ] Lancer `make test ARGS='--filter=CardPublicationTest|CardVariantActionsTest|CardWriteConcurrencyTest'` ; constater les échecs de comportement.
+- [ ] Lancer `make test ARGS='--filter="CardPublicationTest|CardVariantActionsTest|CardWriteConcurrencyTest"'` ; constater les échecs de comportement.
 - [ ] Implémenter les actions et les validations après mutation sous transaction ; toute exception annule écriture et enfants. Langues requises verrouillées par code canonique trié avant les jeux par ID trié ; le verrou du jeu sérialise les écritures de graphes de cartes V1. Puis parents existants catalogue→série→extension→édition→sortie, références→parties→capacités→groupes→impressions→côtés→états→placements→rattachements→assemblages→enfants, IDs croissants par table. Résoudre et revérifier les propriétaires sous verrou. Les écritures et suppressions des cartes utilisent ce même ordre ; aucune transaction ne doit déjà détenir un enfant en demandant un parent.
 - [ ] Étendre les patches de traduction/usage des langues et les textes longs, vérifier les `lock_version` uniquement pour modifications structurées et incrémenter atomiquement. Revalider publication et groupes après toute écriture d'un enfant concerné ; visibilité cachée d'une définition masque les impressions à la lecture sans supprimer leurs liens.
 - [ ] Relancer les trois suites, `TranslationConcurrencyTest`, `TranslatableContentTest` et `TranslatedAdminFormsTest` ; tous verts. Commit ciblé : `feat: validate card publication and variant editing`.
@@ -165,7 +165,7 @@ $this->assertTrue(CatalogImages::disk()->exists($oldPath));
 $this->assertFalse(CatalogImages::disk()->exists($rolledBackPath));
 ```
 
-- [ ] Lancer `make test ARGS='--filter=CardImagesTest|CardDeletionTest'` ; échec attendu sur support du nouveau média.
+- [ ] Lancer `make test ARGS='--filter="CardImagesTest|CardDeletionTest"'` ; échec attendu sur support du nouveau média.
 - [ ] Étendre les unions/registres de médias ensemble ; conserver limites et conversion actuelles. Supprimer explicitement médias, distributions, rattachements, traits, références, placements, états, côtés et langues sous le verrou commun, puis racine. Ne jamais supprimer les références de règles ni les termes partagés par cette opération. Étendre la protection de suppression des langues aux textes alternatifs.
 - [ ] Relancer les deux suites et `CatalogImagesTest`. Exécuter `make up`, puis `make test-storage` ; vérifier succès sur Garage réel. Commit ciblé : `feat: support card images and safe graph deletion`.
 
@@ -208,7 +208,7 @@ $this->assertSame(['bottom-left', 'bottom-right', 'top-left', 'top-right'],
 $this->assertSame($result->id, $assembly->fresh()->result_card_id);
 ```
 
-- [ ] Lancer `make test ARGS='--filter=CardPrintingResourceTest|CardAssemblyResourceTest'` ; échec attendu sur ressources absentes.
+- [ ] Lancer `make test ARGS='--filter="CardPrintingResourceTest|CardAssemblyResourceTest"'` ; échec attendu sur ressources absentes.
 - [ ] Implémenter les ressources sous l'espace cartes : parcours simple en premier, sections avancées repliables, défaut recto/standard ; grille des médias via upload existant ; répétiteurs de sources et langues ; tableaux sans N+1. La publication utilise la validation partagée. Les champs d'identité/propriétaires dérivés sont non éditables mais restent validés serveur. Conserver les styles Filament existants.
 - [ ] Relancer les deux suites et `CatalogResourcesTest`. Parcours navigateur administrateur : édition→carte simple→variante→verso→assemblage ; vérifier menus/traductions FR/EN et absence d'éditeur JSON. Commit ciblé : `feat: manage card printings and assemblies in Filament`.
 

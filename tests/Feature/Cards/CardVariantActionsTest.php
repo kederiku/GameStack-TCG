@@ -131,4 +131,31 @@ class CardVariantActionsTest extends TestCase
         }
         $this->assertFalse(Card::where('key', 'rollback')->exists());
     }
+
+    public function test_an_invalid_number_rolls_back_the_already_created_simple_card_graph(): void
+    {
+        $existing = $this->cardDefinition();
+        $game = $existing->game;
+        $edition = $this->edition($this->expansion($this->catalog($game)));
+        $action = app(CreateSimpleCard::class);
+
+        try {
+            $action->handle($game, $edition, [
+                'key' => 'late-reference-error', 'name' => 'Rollback',
+                'reference_language_id' => $existing->reference_language_id,
+            ], [
+                'language_id' => $existing->reference_language_id,
+                'reference' => ['type' => 'collector-number', 'value' => ''],
+            ]);
+            $this->fail('Expected the collector number to fail validation.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('value', $exception->errors());
+        }
+
+        $this->assertTrue($game->cards()->sole()->is($existing));
+        $this->assertDatabaseCount('card_parts', 0);
+        $this->assertDatabaseCount('card_variant_groups', 0);
+        $this->assertDatabaseCount('card_printings', 0);
+        $this->assertDatabaseCount('card_catalog_entries', 0);
+    }
 }

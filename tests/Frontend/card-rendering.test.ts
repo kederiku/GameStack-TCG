@@ -144,7 +144,21 @@ function fixture(locale: string): CardDetail {
                                     blocks: { status: 'unknown' },
                                 },
                             },
+                            {
+                                key: 'other',
+                                fragmentKey: 'right',
+                                role: 'rules',
+                                reference: { ...front, name: text('第二区画') },
+                                printedSnapshot: null,
+                            },
                         ],
+                    },
+                    {
+                        key: 'alternate',
+                        label: text('別の状態'),
+                        isDefault: false,
+                        images: [],
+                        placements: [],
                     },
                 ],
             },
@@ -217,7 +231,12 @@ function fixture(locale: string): CardDetail {
                         },
                     ],
                 },
-                editions: [edition],
+                editions: [
+                    {
+                        ...edition,
+                        expansionTitle: text('英語版エディション'),
+                    },
+                ],
             },
         ],
         mechanicalFamily: [],
@@ -391,6 +410,24 @@ void test('variants link to their own printing and identify edition, language an
     assert.match(html, /id="assembly-panorama"/);
     assert.match(html, /63\.50/);
     assert.match(html, /88\.00/);
+});
+
+void test('variant extension, state, and part captions visibly identify their fallback language', async (context) => {
+    const html = await renderCard(context, 'en');
+    for (const [label, element] of [
+        ['英語版エディション', 'h3'],
+        ['別の状態', 'button'],
+        ['第二区画', 'button'],
+    ]) {
+        const caption = html
+            .split('</' + element + '>')
+            .find((part) => part.includes('>' + label + '</span>'))
+            ?.split('<' + element)
+            .at(-1);
+        assert.ok(caption, label);
+        assert.match(caption, /lang="ja"/);
+        assert.match(caption, /Text shown in Japanese/);
+    }
 });
 
 void test('the assembly links to the member placement and depicts its exact view', async (context) => {

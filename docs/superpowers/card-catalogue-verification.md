@@ -1,0 +1,144 @@
+# Vérification du catalogue de cartes
+
+Branche `codex/card-catalogue-and-variants`, intégration du 1er décembre 2026.
+La base Git vérifiée est `c9fab5a6b2a67ff73dee39deb5c9336700037eb5`.
+La PR reste ouverte pour les essais utilisateur. Sa description porte le SHA
+relu, la conclusion de la revue indépendante et le lien vers la CI sur ce SHA.
+
+Le [plan](plans/2026-11-30-card-catalogue-and-variants.md) et la
+[conception](specs/2026-11-30-card-catalogue-and-variants-design.md) définissent
+les parcours. Le [guide de démonstration](../../database/seeders/data/cards-demo/README.md)
+décrit les sources et la portée des observations.
+
+## Essayer en local
+
+Sur une installation neuve, lancer `make init`. Sur une installation qui utilise
+déjà l’historique de migrations actuel, lancer `make up` puis `make migrate`.
+Reprendre les [étapes du README](../../README.md#cartes-et-impressions-de-démonstration)
+pour charger le catalogue de référence puis ses exemples avec `make seed` et
+`make seed-cards-demo`. La commande de démonstration vérifie ses parents avant
+d’écrire et préserve les retouches, les masquages et les médias existants.
+Le jeu local a été inspecté après peuplement et réexécution. Il compte
+23 impressions visibles sur 12 jeux, 2 assemblages et 28 visuels AVIF présents.
+Les visuels neutres portent le type et le texte alternatif de démonstration.
+
+- Dans _ROMANCE DAWN_ (édition anglaise), ouvrir Nami standard puis sa variante
+  parallèle. Les deux URLs identifient des impressions différentes au même
+  numéro OP01-016.
+- Dans _Spark of Rebellion_ (édition anglaise), ouvrir Luke Skywalker, passer
+  du recto au verso, puis changer la langue de l’interface. Les règles suivent
+  la face et la sélection est conservée.
+- Dans _Wings of the Captain_ (édition anglaise), vérifier sur Hyouzou le type
+  de référence `Merfolk`, le type observé `Fish-Man` et le compteur non imprimé.
+- Dans _The Brothers’ War_, ouvrir l’assemblage d’Urza et suivre le membre
+  « Haut » vers le verso du fragment. Les quatre fragments Mewtwo de
+  _SWSH Black Star Promos_ ouvrent l’assemblage V-UNION.
+- Dans Filament, depuis une édition, créer une carte simple. Ajouter une
+  variante cosmétique et une variante mécanique avec sa source. Éditer une
+  observation de transcription, téléverser un visuel et publier la version.
+
+## Vérifications automatisées locales
+
+Les tests PHP ciblent exclusivement `gamestackr_testing`. Le rapport de PR
+consigne les résultats de la CI distante et l’état de la revue indépendante.
+
+| Commande            | Résultat local                                                                                                                         |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `make check`        | Code 0. Localisation, Pint, PHPStan, 592 tests PHP et 70 281 assertions en 294,24 s, 30 tests frontend, formatage, lint et TypeScript. |
+| `make assets`       | Build réussi en 4,90 s.                                                                                                                |
+| `make up`           | Tous les services sont sains. Les volumes existants sont conservés.                                                                    |
+| `make test-storage` | Garage réel après `make up`, 3 tests et 51 assertions réussis.                                                                         |
+
+Un essai précédent a atteint le délai Composer de 300 s pendant la suite PHP.
+La relance a terminé avec ce même délai.
+
+Les scénarios ajoutés à l’intégration vérifient l’annulation du graphe simple
+quand le numéro imprimé échoue après création, une clé libre dans les trois
+espaces du même jeu, les libellés de positions et les états vides FR/EN, le
+rendu visible des langues de repli et la préservation d’une saisie plus récente
+qu’une réponse de filtre.
+
+## Navigation vérifiée
+
+- **Catalogue et fiches publiques.** L’extension de référence a été inspectée
+  à 1440 × 1000 et 390 × 844 avant l’intégration de la liste de cartes. La
+  liste de l’édition de test affichait trois impressions et une après
+  recherche. Le changement de langue a conservé la recherche, la langue
+  imprimée et, sur une fiche, la face, l’état et l’assemblage sélectionnés.
+  Le passage à l’édition anglaise vide, puis le retour aux trois impressions
+  de l’édition française, a également été essayé sur mobile.
+- **Clavier et affichage.** Entrée ouvre le zoom, Échap le ferme et rend le
+  focus au bouton. Flèche droite puis Espace sélectionnent le verso. À
+  390 × 844, un long titre japonais passe à la ligne avec sa langue indiquée.
+  La largeur du contenu reste celle de la fenêtre hors barre de défilement.
+  Le visuel absent garde un état vide lisible. Le zoom s’ajuste au mobile.
+  La fiche distingue `0`, « Inconnu » et une valeur symbolique.
+- **Assemblages.** Le clic amène au panneau et son ancre survit aux retours
+  d’historique et aux deux sens du changement de langue. Le panneau restait
+  visible à 390 × 844. Les exemples Urza et Mewtwo affichent chacun une seule
+  partie de résultat. Le membre d’Urza pointe au verso. Le test
+  `PublicCardVisibilityTest` couvre le masquage d’un assemblage devenu
+  incomplet. Dans Filament, la publication d’un panorama sans membres a
+  été refusée, puis acceptée après ajout des deux membres.
+- **Administration.** Le parcours Chrome sur un jeu synthétique a couvert
+  création et traduction d’une référence, création d’une carte simple
+  depuis une édition, variantes cosmétique et mécanique, ajout du verso,
+  transcription saisie dans le formulaire et conservée à la réouverture,
+  téléversement, publication puis masquage. L’interface anglaise a affiché
+  la même référence et les mêmes membres avec ses propres libellés. Les
+  données synthétiques ont retrouvé leurs champs et visibilités initiaux
+  après les essais publics. Le média de démonstration reste sur la version
+  synthétique masquée.
+
+### Portée des essais navigateur
+
+Le thème sombre du site a été utilisé en navigation interactive. Le thème
+clair a été examiné sur des pages SSR statiques temporaires avec les vrais
+composants et les feuilles de style compilées, en bureau et sur mobile. Ce
+contrôle couvre la lisibilité et la mise en page statiques. Le thème clair
+hydraté reste hors des essais effectués. Lors de l’essai additionnel des
+nouvelles lignes de démonstration dans Filament, Chrome a répondu
+`cgWindowNotFound`. La fenêtre est ensuite redevenue observable pendant
+une navigation active de l’utilisateur. Le contrôle administrateur disponible
+porte sur les données synthétiques.
+
+Avec le serveur de développement Vite après HMR, la console a signalé un
+double `createRoot` sur une fiche et à l’ouverture de l’accueil. Le diagnostic
+a trouvé le point d’entrée `app.tsx` sous deux URL de module, dont une horodatée
+par HMR. Le démarrage partagé et sa configuration sont identiques à ceux de
+la base Git. L’auto-import de React Refresh était absent du bundle inspecté.
+Sur le bundle de production, la console est restée sans erreur ni avertissement
+à l’ouverture et après le parcours Urza. Le zoom clavier, le lien ancré, le
+passage FR → EN et le verso du membre « Haut » ont fonctionné. Le panneau
+contenait un seul résultat de loyauté 7. À 390 × 844, la largeur du contenu
+et celle de la fenêtre hors barre de défilement étaient toutes deux de 375 px.
+Dans l’édition, la recherche `Urza` a retourné deux impressions qui contiennent
+la référence assemblée au verso, puis `225` a ramené la liste à une impression.
+La saisie pendant un retard réseau est couverte par le test automatisé de
+réconciliation du formulaire.
+Le serveur Vite a été rétabli après ce contrôle.
+
+## Décisions d’intégration
+
+| Moment                                    | Décision et motif                                                                                                                                                                                                                                                                                               | Coût si le choix doit être revu                                                                              |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Départ                                    | Réutiliser la branche dédiée et le checkout propre.                                                                                                                                                                                                                                                             | Isoler le travail dans un autre checkout et déplacer le delta.                                               |
+| Départ                                    | Insérer les fixtures anciennes en SQL avant l’application des migrations. Les modèles courants attendent des colonnes futures. Le SQL de test reste sur `gamestackr_testing` et les fixtures courantes utilisent les actions.                                                                                   | Adapter les fixtures de montée de version au schéma historique exact.                                        |
+| Départ                                    | Relancer les services existants après avoir constaté l’absence de PostgreSQL, puis reprendre la validation.                                                                                                                                                                                                     | Temps de diagnostic et de relance. La base et les volumes sont conservés.                                    |
+| Tâche 1                                   | Conserver le profil générique effectif d’un jeu déjà muni de références même lorsque son profil stocké est nul.                                                                                                                                                                                                 | Une réattribution silencieuse changerait la validation de règles existantes.                                 |
+| Tâches 1 et 3                             | Introduire d’abord `lock_version` et ses valeurs par défaut, puis appliquer le verrou optimiste avec les patchs de traduction.                                                                                                                                                                                  | Reprendre la séquence de migration et de mise à jour des éditeurs.                                           |
+| Tâche 1                                   | Ajouter `game_id` aux fixtures SQL du schéma final et réutiliser les schémas isolés pour la migration. Les assertions d’origine gardent leur portée.                                                                                                                                                            | Recréer des fixtures compatibles avec les contraintes du schéma.                                             |
+| Tâche 1                                   | Protéger les alternatives de filtres PHPUnit par les guillemets intérieurs à `ARGS`. Sans ces guillemets, le shell interprète la barre verticale comme un pipeline.                                                                                                                                             | Le contrôle ciblé échoue avant PHPUnit et doit être relancé.                                                 |
+| Tâches 1 et 2                             | Contenir le premier correctif de revue et reprendre la validation JSON imbriquée avec l’extension déjà prévue du validateur partagé. Un objet vide ne valide plus comme une liste vide.                                                                                                                         | Avancer le correctif dans le validateur partagé si un appel précédent dépend de cette distinction.           |
+| Tâche 2                                   | Les observations de texte imprimé admettent plusieurs langues, notamment pour le nom, les types littéraux et les blocs. Les autres valeurs restent typées. `known` porte une valeur, dont une liste vide peut faire partie. `absent` et `unknown` n’en portent aucune. Une observation omise reste non relevée. | Réviser le contrat de transcription et ses données avant la première diffusion.                              |
+| Tâches 2 et 3                             | Garder `card_part_id` et la relation `part`. Vérifier dès le brouillon les langues de transcription et leurs suppressions, puis la cardinalité lors de la publication.                                                                                                                                          | Adapter les relations de modèle, les contraintes et les usages des éditeurs.                                 |
+| Tâche 4                                   | Le média est `overview` et `provided` par défaut, avec texte alternatif traduisible, crédit facultatif et la liste fermée de sources existante. Le côté absent peut être dérivé de l’état. Des propriétaires ou côtés contradictoires sont rejetés.                                                             | Modifier formulaire et valeurs par défaut avant la mise en service des médias.                               |
+| Tâche 5                                   | Comparer la version des parties, blocs et placements supprimés sous verrou et conserver leur version d’origine dans le formulaire. L’éditeur sépare les métadonnées des parties et de leurs blocs ordonnés.                                                                                                     | Réviser les suppressions partielles si des appelants ne peuvent pas fournir les versions requises.           |
+| Tâches 7 et 8, contrat préparé en tâche 5 | Compléter le DTO public fermé avec les sous-titres, descriptions, dates et références externes des règles, les crédits, traits de face, langues, métadonnées physiques et relations sourcées. Les relations publiques gardent le sens des observations enregistrées.                                            | Ajuster la projection et ses écrans avant V1. La base ne dépend pas de cet ajout au DTO.                     |
+| Tâche 6                                   | Réserver aussi les ancêtres des propositions de nouvelles valeurs dans `CardCopyData`, avec les langues en premier et relecture après verrou. L’orchestration vise les trois graphes d’édition concernés.                                                                                                       | Reprendre le calcul des parents et revérifier les actions de copie et leur ordre de verrouillage.            |
+| Tâche 6                                   | Mesurer la profondeur légitime des champs Livewire imbriqués et garder une limite finie qui accepte la saisie ordinaire. Les limites de taille, d’appels et de composants restent explicites.                                                                                                                   | Reprendre la structure du formulaire ou ajuster la limite après mesure d’un nouveau chemin légitime.         |
+| Tâche 7                                   | Créer une entrée réelle minimale `games/card.tsx` dès l’ajout de la route pour satisfaire Inertia et Vite. La tâche d’interface étend ce même fichier.                                                                                                                                                          | Décaler la création du point d’entrée et les vérifications associées.                                        |
+| Tâche 7                                   | Charger les membres et résultats publics avec contraintes, puis revalider leur statut et l’appartenance au graphe. Retirer le panneau entier dès qu’il devient incohérent et recalculer la sélection à partir des panneaux rendus.                                                                              | Revoir la cohérence des lectures et les cas concurrents qui pourraient exposer une donnée privée.            |
+| Tâche 8                                   | Laisser Inertia défiler vers l’ancre d’un assemblage sélectionné lors du changement de langue. Réutiliser la pagination du catalogue et afficher la vue exacte de chaque membre.                                                                                                                                | Corriger l’option de défilement ou la projection du placement et revérifier les deux sens FR/EN.             |
+| Tâche 8                                   | Vérifier le thème clair sur une fixture SSR avec les vrais composants et styles. Le thème d’usage public reste sombre.                                                                                                                                                                                          | Réaliser une vérification hydratée si le produit propose ce thème.                                           |
+| Intégration                               | Générer les clés laissées vides sous le verrou du jeu dans les trois espaces concernés. À la réception d’un filtre, garder uniquement la saisie de recherche modifiée depuis l’envoi et appliquer les facettes reçues.                                                                                          | Reprendre la règle de sélection de clé ou la synchronisation du filtre sans modifier les données existantes. |

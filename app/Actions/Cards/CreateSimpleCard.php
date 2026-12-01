@@ -7,6 +7,7 @@ use App\Models\CardPrinting;
 use App\Models\CardPrintingLanguage;
 use App\Models\ExpansionEdition;
 use App\Models\Game;
+use App\Support\Catalog\CatalogRules;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
 
@@ -39,6 +40,14 @@ final class CreateSimpleCard
             $edition = $edition->newQuery()->findOrFail($editionId);
             if ($edition->game_id !== $game->id) {
                 throw ValidationException::withMessages(['edition_id' => __('validation.catalog.game_mismatch')]);
+            }
+            if (blank($definition['key'] ?? null) && blank($printing['key'] ?? null)) {
+                $definition['key'] = $printing['key'] = CatalogRules::proposeKey(
+                    $game->cards()->make(),
+                    ['game_id' => $game->id, 'name' => $definition['name'] ?? ''],
+                    fn (string $key): bool => $game->cardPrintings()->where('key', $key)->exists()
+                        || $game->cardVariantGroups()->where('key', $key)->exists(),
+                );
             }
 
             $card = CardCopyData::save($game->cards()->make(['game_id' => $game->id] + Arr::except($definition, ['part', 'abilities'])));

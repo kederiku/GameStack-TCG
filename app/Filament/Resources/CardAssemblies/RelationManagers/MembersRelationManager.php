@@ -35,7 +35,7 @@ class MembersRelationManager extends CatalogRelationManager
 
         return $schema->components([
             Select::make('slot')->label(__('printing.slot'))->required()->disabledOn('edit')->dehydrated()->options(array_combine($slots, array_map(
-                fn (string $slot): string => $owner->profile === 'custom' ? $slot : __('printing.options.'.$slot), $slots))),
+                $this->slotLabel(...), $slots))),
             Select::make('printing_id')->label(__('printing.printing'))->searchable()->required()->live()
                 ->options(fn (): array => CardPrintingFields::names(CardPrinting::query()->where('game_id', $owner->game_id))),
             Select::make('placement_id')->label(__('printing.placement'))->required($owner->type === 'functional')->searchable()
@@ -46,10 +46,20 @@ class MembersRelationManager extends CatalogRelationManager
 
     public function table(Table $table): Table
     {
-        return $table->emptyStateHeading(__('admin.labels.no-records'))->recordTitleAttribute('slot')->modifyQueryUsing(fn (Builder $query): Builder => $query->with('printing'))->columns([
-            TextColumn::make('slot')->label(__('printing.slot')), CatalogTables::relatedName('printing', __('printing.printing')),
-            TextColumn::make('orientation')->label(__('printing.orientation')),
-        ])->headerActions([$this->createCatalogAction(__('admin.labels.create'), 'assembly_id')])
+        return $table->emptyStateHeading(__('admin.labels.no-records'))->emptyStateDescription(__('printing.no_members_help'))
+            ->recordTitleAttribute('slot')->modifyQueryUsing(fn (Builder $query): Builder => $query->with('printing'))->columns([
+                TextColumn::make('slot')->label(__('printing.slot'))->formatStateUsing(fn (string $state): string => $this->slotLabel($state)),
+                CatalogTables::relatedName('printing', __('printing.printing')),
+                TextColumn::make('orientation')->label(__('printing.orientation')),
+            ])->headerActions([$this->createCatalogAction(__('admin.labels.create'), 'assembly_id')])
             ->recordActions([$this->editCatalogAction(), CatalogActions::delete()]);
+    }
+
+    private function slotLabel(string $slot): string
+    {
+        $owner = $this->getOwnerRecord();
+        assert($owner instanceof CardAssembly);
+
+        return $owner->profile === 'custom' ? $slot : __('printing.options.'.$slot);
     }
 }

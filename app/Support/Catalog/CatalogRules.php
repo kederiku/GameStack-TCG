@@ -21,6 +21,7 @@ use App\Models\Market;
 use App\Models\Series;
 use App\Models\SeriesImage;
 use App\Support\Cards\CardRecordRules;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Validator;
@@ -338,8 +339,11 @@ class CatalogRules
         }
     }
 
-    /** @param array<string, mixed> $data */
-    public static function proposeKey(CatalogRecord $record, array $data): string
+    /**
+     * @param  array<string, mixed>  $data
+     * @param  (Closure(string): bool)|null  $alsoExists
+     */
+    public static function proposeKey(CatalogRecord $record, array $data, ?Closure $alsoExists = null): string
     {
         $base = trim(substr(Str::slug((string) ($data['name'] ?? $data['kind'] ?? '')), 0, 240), '-');
         $base = $base === '' ? Str::kebab(class_basename($record)) : $base;
@@ -353,7 +357,7 @@ class CatalogRules
         };
         $key = $base;
 
-        for ($suffix = 2; $record->newQuery()->where($scope)->where('key', $key)->exists(); $suffix++) {
+        for ($suffix = 2; $record->newQuery()->where($scope)->where('key', $key)->exists() || $alsoExists?->__invoke($key); $suffix++) {
             $key = $base.'-'.$suffix;
         }
 

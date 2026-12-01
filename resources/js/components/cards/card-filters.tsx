@@ -1,7 +1,10 @@
 import { router } from '@inertiajs/react';
 import { Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { cardFilterQuery } from '@/components/cards/card-view-selection';
+import {
+    cardFilterQuery,
+    cardFiltersAfterResponse,
+} from '@/components/cards/card-view-selection';
 import { FilterSelect } from '@/components/filter-select';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -37,15 +40,25 @@ export function CardFilters({
 }) {
     const { t, languageName } = useLocale();
     const { filters, facets } = cards;
-    const [draft, setDraft] = useState(filters);
+    const [{ draft }, setDraft] = useState<{
+        draft: CardPage['filters'];
+        submittedQuery: string | null;
+    }>({ draft: filters, submittedQuery: null });
 
     useEffect(() => {
-        setDraft(filters);
+        setDraft((current) => ({
+            draft: cardFiltersAfterResponse(
+                filters,
+                current.submittedQuery,
+                current.draft.q,
+            ),
+            submittedQuery: null,
+        }));
     }, [filters]);
 
     function update(values: Partial<CardPage['filters']>) {
         const next = { ...draft, ...values };
-        setDraft(next);
+        setDraft({ draft: next, submittedQuery: next.q });
         router.get(url, cardFilterQuery(next, edition), {
             preserveScroll: true,
             preserveState: true,
@@ -79,9 +92,13 @@ export function CardFilters({
                         placeholder={t(
                             'catalog.public-cards.search-placeholder',
                         )}
-                        onChange={(event) =>
-                            setDraft({ ...draft, q: event.target.value })
-                        }
+                        onChange={(event) => {
+                            const q = event.target.value;
+                            setDraft((current) => ({
+                                ...current,
+                                draft: { ...current.draft, q },
+                            }));
+                        }}
                     />
                     <Button
                         type="submit"
