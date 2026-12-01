@@ -24,16 +24,17 @@ final class PublicCardController
         $printing = $this->cards->findPrinting($currentGame, $printingKey);
         $query = LocalizedRoutes::query($request);
         $selection = CardViewSelection::resolve($printing, $query);
+        $card = $this->presentation->detail($printing, $selection, LocalizedRoutes::locale($request));
         $request->attributes->set('public_card_view', array_intersect_assoc($query, [
             'side' => $selection->sideKey, 'state' => $selection->stateKey,
-            'part' => $selection->placementKey, 'assembly' => $selection->assemblyKey,
+            'part' => $selection->placementKey, 'assembly' => $card['selected']['assemblyKey'],
         ]));
 
         return Inertia::render('games/card', [
             'games' => PublicGames::all(),
             'currentGame' => PublicGames::present($currentGame),
             'canRegister' => Features::enabled(Features::registration()),
-            'card' => $this->presentation->detail($printing, $selection, LocalizedRoutes::locale($request)),
+            'card' => $card,
         ]);
     }
 }

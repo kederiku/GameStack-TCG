@@ -31,16 +31,17 @@ class PublicCatalogPresentation
         if ($filters['cardSort'] === 'catalog') {
             unset($query['cardSort']);
         }
-        $request->attributes->set('public_card_filters', $query);
-        $request->attributes->set('public_card_page', $pagination?->currentPage() ?? 1);
-        if ($edition !== null && isset(LocalizedRoutes::query($request)['edition'])) {
+        $requestedEdition = LocalizedRoutes::query($request)['edition'] ?? '';
+        if ($edition !== null && CatalogRules::validLanguageCode($requestedEdition)) {
             $query = ['edition' => CatalogRules::languageCode($edition->language->code), ...$query];
         }
+        $page = $pagination?->currentPage() ?? 1;
+        $request->attributes->set('public_card_list_query', $page > 1 ? [...$query, 'cardPage' => (string) $page] : $query);
 
         return [
             'data' => $pagination?->getCollection()->map(fn (CardPrinting $printing) => $this->printings->summary($printing, $locale))->all() ?? [],
             'total' => $pagination?->total() ?? 0,
-            'currentPage' => $pagination?->currentPage() ?? 1,
+            'currentPage' => $page,
             'lastPage' => $pagination?->lastPage() ?? 1,
             'links' => $pagination?->appends($query)->linkCollection()->map(static fn (array $link): array => [
                 'url' => $link['url'], 'label' => html_entity_decode($link['label']), 'active' => $link['active'],

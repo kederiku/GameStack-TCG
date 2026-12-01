@@ -2,17 +2,20 @@
 
 namespace App\Support\Cards;
 
+use App\Models\CardAssembly;
 use App\Models\CardPrinting;
 use App\Models\CardPrintingSide;
 use App\Models\CardPrintingState;
+use Illuminate\Database\Eloquent\Collection;
 
+/** @phpstan-type ResolvedSelection array{sideKey: string, stateKey: string, placementKey: ?string, assemblyKey: ?string} */
 final readonly class CardViewSelection
 {
     private function __construct(
         public string $sideKey,
         public string $stateKey,
         public ?string $placementKey,
-        public ?string $assemblyKey,
+        private ?string $requestedAssemblyKey,
     ) {}
 
     /** @param array<string, mixed> $query */
@@ -24,12 +27,8 @@ final readonly class CardViewSelection
             ?? $printing->sides->firstOrFail();
         $state = $side->states->firstWhere('key', '===', self::key($query['state'] ?? null)) ?? self::defaultState($side);
         $placement = $state->placements->firstWhere('key', '===', self::key($query['part'] ?? null)) ?? $state->placements->first();
-        $assembly = self::key($query['assembly'] ?? null);
-        if ($assembly !== null && ! PublicCards::assembliesFor($printing)->where('key', $assembly)->exists()) {
-            $assembly = null;
-        }
 
-        return new self($side->side, $state->key, $placement?->key, $assembly);
+        return new self($side->side, $state->key, $placement?->key, self::key($query['assembly'] ?? null));
     }
 
     public static function defaultState(CardPrintingSide $side): CardPrintingState
@@ -44,9 +43,17 @@ final readonly class CardViewSelection
             : null;
     }
 
-    /** @return array{sideKey: string, stateKey: string, placementKey: ?string, assemblyKey: ?string} */
-    public function toArray(): array
+    /**
+     * @param  Collection<int, CardAssembly>  $assemblies
+     * @return ResolvedSelection
+     */
+    public function toArray(Collection $assemblies): array
     {
-        return ['sideKey' => $this->sideKey, 'stateKey' => $this->stateKey, 'placementKey' => $this->placementKey, 'assemblyKey' => $this->assemblyKey];
+        return [
+            'sideKey' => $this->sideKey,
+            'stateKey' => $this->stateKey,
+            'placementKey' => $this->placementKey,
+            'assemblyKey' => $assemblies->firstWhere('key', '===', $this->requestedAssemblyKey)?->key,
+        ];
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Support\Cards;
 
 use App\Models\CardAssembly;
+use App\Models\CardAssemblyMember;
 use App\Models\CardCatalogEntry;
 use App\Models\CardPrinting;
 use App\Models\CardPrintingRelation;
@@ -21,6 +22,7 @@ use App\Support\Localization\LocalizedRoutes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Str;
 
 final class PublicCards
 {
@@ -85,9 +87,10 @@ final class PublicCards
             })->pluck('key', 'dimension');
         $language = $query['cardLanguage'] ?? null;
         $page = $query['cardPage'] ?? 1;
+        $search = is_string($query['q'] ?? null) ? Str::trim($query['q']) : '';
 
         return [
-            'q' => is_string($query['q'] ?? null) ? mb_substr(trim($query['q']), 0, 150) : '',
+            'q' => Str::trim(mb_substr($search, 0, 150)),
             'cardLanguage' => is_string($language) && strlen($language) <= 255 && CatalogRules::validLanguageCode($language)
                 ? CatalogRules::languageCode($language)
                 : null,
@@ -164,7 +167,8 @@ final class PublicCards
 
         return CardVisibility::printings($printing->game)->whereKeyNot($printing->id)
             ->where('variant_group_id', '!=', $printing->variant_group_id)
-            ->whereHas('placements.part', fn (Builder $part) => $part->whereIn('card_id', $related))
+            ->whereHas('placements', fn (Builder $placement) => $placement->where('role', 'rules')
+                ->whereHas('part', fn (Builder $part) => $part->whereIn('card_id', $related)))
             ->with(self::summaryRelations())->orderBy('sort_order')->orderBy('key')->get();
     }
 
@@ -203,14 +207,47 @@ final class PublicCards
     /** @return Collection<int, CardAssembly> */
     public function assemblies(CardPrinting $printing): Collection
     {
-        return self::assembliesFor($printing)->orderBy('key')->with([
+        $public = self::assembliesFor($printing);
+        $assemblies = (clone $public)->orderBy('key')->with([
             'members' => fn ($query) => $query->orderBy('sort_order')->orderBy('slot'),
-            'members.printing' => fn ($query) => $query->with(self::summaryRelations()),
+            'members.printing' => function ($relation): void {
+                /** @var Builder<CardPrinting> $query */
+                $query = $relation->getQuery();
+                CardVisibility::constrainPrinting($query)->with(self::summaryRelations());
+            },
+            'resultCard' => fn ($query) => $query->where('cards.is_visible', true),
             'resultCard.parts' => fn ($query) => $query->orderBy('sort_order')->orderBy('key'),
             'resultCard.parts.abilities' => fn ($query) => $query->orderBy('sort_order')->orderBy('key'),
             'resultCard.referenceLanguage',
             'images' => fn ($query) => $query->orderBy('sort_order')->orderBy('id'),
         ])->get();
+        if ($assemblies->isEmpty()) {
+            return $assemblies;
+        }
+
+        // Check the assembled graph after the eager loads. Read the eligible roots and current
+        // member identities in one statement so a changed membership cannot authorize an older one.
+        $public->whereKey($assemblies->modelKeys())->select('card_assemblies.id', 'card_assemblies.result_card_id');
+        $confirmed = $printing->getConnection()->query()->fromSub($public->toBase(), 'public_assemblies')
+            ->join('card_assembly_members as member', 'member.assembly_id', '=', 'public_assemblies.id')
+            ->orderBy('member.id')->get([
+                'public_assemblies.id', 'public_assemblies.result_card_id', 'member.id as member_id', 'member.printing_id', 'member.placement_id',
+            ])->groupBy('id');
+
+        return $assemblies->filter(function (CardAssembly $assembly) use ($confirmed): bool {
+            $current = $confirmed->get($assembly->id);
+            if ($current === null || $current->first()->result_card_id !== $assembly->result_card_id
+                || ($assembly->result_card_id !== null && $assembly->resultCard === null)) {
+                return false;
+            }
+            $loadedMembers = $assembly->members->sortBy('id');
+            if ($loadedMembers->contains(fn (CardAssemblyMember $member): bool => ! $member->getRelation('printing') instanceof CardPrinting)) {
+                return false;
+            }
+
+            return $current->mapWithKeys(fn ($member) => [$member->member_id => [$member->printing_id, $member->placement_id]])->all()
+                === $loadedMembers->mapWithKeys(fn (CardAssemblyMember $member) => [$member->id => [$member->printing_id, $member->placement_id]])->all();
+        })->values();
     }
 
     /**

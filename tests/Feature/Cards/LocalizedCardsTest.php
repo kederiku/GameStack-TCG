@@ -78,6 +78,39 @@ class LocalizedCardsTest extends TestCase
             ->assertJsonPath('props.localizedUrls.en', '/en/magic');
     }
 
+    public function test_locale_switch_preserves_the_effective_card_search_and_edition(): void
+    {
+        $game = Game::factory()->create(['slug' => 'magic']);
+        $expansion = $this->expansion($this->catalog($game));
+        $this->edition($expansion);
+        $edition = $this->edition($expansion, $this->language('ja', 'Japanese'));
+        $reference = $this->cardDefinition(game: $game);
+        $reference->update(['is_visible' => true]);
+        $search = str_repeat('光', 149);
+        foreach (['matching' => $search.'layer', 'unrelated' => 'Other printing'] as $key => $name) {
+            $printing = $this->printing($reference, $edition, $key);
+            $printing->catalogEntries()->sole()->update(['is_visible' => true]);
+            $printing->update(['name' => $name, 'is_visible' => true]);
+        }
+
+        $fr = '/fr/magic/international/base-set';
+        $en = '/en/magic/international/base-set?edition=ja&q='.rawurlencode($search);
+        $response = $this->get($fr.'?edition=JA&q='.rawurlencode($search."\u{3000}Extra").'&cardPage=999', $this->inertiaHeaders())
+            ->assertOk()->assertJsonPath('props.expansion.cards.total', 1)
+            ->assertJsonPath('props.expansion.cards.currentPage', 1)
+            ->assertJsonPath('props.expansion.cards.filters.q', $search)
+            ->assertJsonPath('props.expansion.cards.data.0.key', 'matching')
+            ->assertJsonPath('props.localizedUrls.en', $en);
+        $this->post('/fr/preferences/langue', [
+            'locale' => 'en', 'route' => 'games.expansions.show', 'target' => $response->json('props.localizedUrls.en'),
+        ])->assertStatus(303)->assertRedirect($en);
+        $this->get($en, $this->inertiaHeaders())->assertOk()
+            ->assertJsonPath('props.expansion.selectedEdition.language.code', 'ja')
+            ->assertJsonPath('props.expansion.cards.filters.q', $search)
+            ->assertJsonPath('props.expansion.cards.total', 1)
+            ->assertJsonPath('props.expansion.cards.data.0.key', 'matching');
+    }
+
     private function inertiaHeaders(): array
     {
         return ['X-Inertia' => 'true', 'X-Inertia-Version' => app(HandleInertiaRequests::class)->version(request())];

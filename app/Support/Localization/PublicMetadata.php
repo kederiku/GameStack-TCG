@@ -2,7 +2,6 @@
 
 namespace App\Support\Localization;
 
-use App\Support\Catalog\CatalogRules;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 
@@ -29,22 +28,13 @@ final class PublicMetadata
                 }
             }
         } elseif ($key === 'games.expansions.show') {
-            $edition = LocalizedRoutes::query($request)['edition'] ?? '';
-            if (CatalogRules::validLanguageCode($edition)) {
-                $query['edition'] = CatalogRules::languageCode($edition);
-            }
-            $query = [...$query, ...$request->attributes->get('public_card_filters', [])];
+            $query = $request->attributes->get('public_card_list_query', []);
         }
-        $filtered = $query !== [];
+        $filtered = array_diff_key($query, ['cardPage' => true]) !== [];
         $page = $request->attributes->getInt('public_catalog_page', 1);
         if ($key === 'games.show' && $page > 1) {
             $query['page'] = $page;
         }
-        $cardPage = $request->attributes->getInt('public_card_page', 1);
-        if ($key === 'games.expansions.show' && $cardPage > 1) {
-            $query['cardPage'] = $cardPage;
-        }
-
         $urls = [];
         $parameters = $route->parameters();
         unset($parameters['_locale']);

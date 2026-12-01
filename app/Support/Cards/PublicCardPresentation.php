@@ -38,17 +38,19 @@ use Illuminate\Support\Str;
  * @phpstan-import-type PrintedField from CardStructuredData
  * @phpstan-import-type PrintedText from CardStructuredData
  * @phpstan-import-type PrintedTextObservation from CardStructuredData
+ * @phpstan-import-type ResolvedSelection from CardViewSelection
  *
  * @phpstan-type LocalizedText array{value: ?string, language: ?string, fallback: bool}
  * @phpstan-type PublicSource array{url: string, organization: string, kind: string, accessedOn: string, scope: ?array{field: ?string, language: ?string, market: ?string, period: ?string}}
  * @phpstan-type SourceScopes array{languages: array<int, string>, markets: array<int, string>}
  * @phpstan-type PublicImage array{url: string, alt: string, credit: ?string, kind: string}
+ * @phpstan-type PrintingSummary array{key: string, url: string, title: LocalizedText, mainReference: ?string, languages: array<int, array{code: string, name: string, isPrimary: bool}>, traits: list<array{dimension: string, key: string, name: string}>, image: ?PublicImage}
  */
 final class PublicCardPresentation
 {
     public function __construct(private PublicCards $cards, private CardProfileRegistry $profiles) {}
 
-    /** @return array<string, mixed> */
+    /** @return PrintingSummary */
     public function summary(CardPrinting $printing, string $locale): array
     {
         $printing->loadMissing(PublicCards::summaryRelations());
@@ -70,14 +72,15 @@ final class PublicCardPresentation
         ];
     }
 
-    /** @return array<string, mixed> */
+    /** @return array{selected: ResolvedSelection, ...} */
     public function detail(CardPrinting $printing, CardViewSelection $selection, string $locale): array
     {
         $profile = $this->profiles->forGame($printing->game);
         $summary = $this->summary($printing, $locale);
-        $references = $printing->sides
-            ->flatMap(fn (CardPrintingSide $side) => $side->states->flatMap(fn (CardPrintingState $state) => $state->placements))
-            ->map(fn (CardPrintingPart $placement) => $placement->part->card)->unique('id')->values();
+        $placements = $printing->sides
+            ->flatMap(fn (CardPrintingSide $side) => $side->states->flatMap(fn (CardPrintingState $state) => $state->placements));
+        $references = $placements->map(fn (CardPrintingPart $placement) => $placement->part->card)->unique('id')->values();
+        $rules = $placements->whereStrict('role', 'rules')->map(fn (CardPrintingPart $placement): int => $placement->part->card_id)->unique();
         $assemblies = $this->cards->assemblies($printing);
         $relations = $this->cards->printingRelations($printing);
         $distributions = $printing->catalogEntries->flatMap(fn (CardCatalogEntry $entry) => $entry->distributions);
@@ -115,12 +118,12 @@ final class PublicCardPresentation
             ],
             'references' => $printing->references->map($this->referenceNumber(...))->all(),
             'surfaces' => $printing->sides->map(fn (CardPrintingSide $side) => $this->surface($printing, $side, $profile, $locale, $languages))->all(),
-            'selected' => $selection->toArray(),
+            'selected' => $selection->toArray($assemblies),
             'variants' => $this->cards->variants($printing)->map(fn (CardPrinting $variant): array => [
                 'printing' => $this->summary($variant, $locale),
                 'editions' => $variant->catalogEntries->map(fn (CardCatalogEntry $entry): array => $this->editionLink($variant, $entry, $locale))->all(),
             ])->all(),
-            'mechanicalFamily' => $this->cards->mechanicalFamily($printing, array_values($references->map(fn (Card $card): int => $card->id)->all()))
+            'mechanicalFamily' => $this->cards->mechanicalFamily($printing, array_values($rules->all()))
                 ->map(fn (CardPrinting $relative) => $this->summary($relative, $locale))->all(),
             'catalogEntries' => $printing->catalogEntries->map(fn (CardCatalogEntry $entry): array => [
                 ...$this->editionLink($printing, $entry, $locale),

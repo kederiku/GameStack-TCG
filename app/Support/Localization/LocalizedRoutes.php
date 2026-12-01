@@ -62,7 +62,12 @@ final class LocalizedRoutes
         }
         $parameters = $route->parameters();
         unset($parameters['_locale']);
-        $query = $request->attributes->get('public_card_view') ?? self::query($request);
+        $effectiveQuery = match ($key) {
+            'games.cards.show' => $request->attributes->get('public_card_view'),
+            'games.expansions.show' => $request->attributes->get('public_card_list_query'),
+            default => null,
+        };
+        $query = $effectiveQuery ?? self::query($request);
         $urls = [];
         foreach (array_keys(Locales::all()) as $locale) {
             $urls[$locale] = self::url($key, [...$parameters, ...$query], $locale);

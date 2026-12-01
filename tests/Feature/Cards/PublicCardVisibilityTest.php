@@ -9,6 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\BuildsCards;
 use Tests\TestCase;
 
@@ -124,6 +125,39 @@ class PublicCardVisibilityTest extends TestCase
         $cosmetic->update(['is_visible' => false]);
         $this->get($url)->assertOk()->assertDontSee('related-gameplay')->assertDontSee('RELATED-NOTE')->assertDontSee('related-source')
             ->assertInertia(fn (Assert $page) => $page->has('card.variants', 0)->has('card.mechanicalFamily', 0)->has('card.printingRelations', 0));
+    }
+
+    public static function visualFamilyEndpoints(): array
+    {
+        return ['visual on the current printing' => [true], 'visual on the related printing' => [false]];
+    }
+
+    #[DataProvider('visualFamilyEndpoints')]
+    public function test_visual_placements_do_not_create_mechanical_family_links(bool $visualOnCurrent): void
+    {
+        $printing = $this->publicFixture();
+        $edition = $printing->catalogEntries()->sole()->edition;
+        $original = $printing->placements()->sole()->part->card;
+        $illustration = $this->cardDefinition(game: $printing->game);
+        $illustration->update(['is_visible' => true]);
+        $visualPart = $this->cardPart($illustration);
+        $otherRules = $this->cardDefinition(game: $printing->game);
+        $otherRules->update(['is_visible' => true]);
+        $other = $this->printing($otherRules, $edition, 'related-printing');
+        $visualOwner = $visualOnCurrent ? $printing : $other;
+        $visualOwner->sides()->sole()->states()->sole()->placements()->create([
+            'key' => 'illustration', 'card_part_id' => $visualPart->id, 'role' => 'visual-reference', 'sort_order' => 1,
+        ]);
+        $this->publish($other);
+        ($visualOnCurrent ? $illustration : $original)->relations()->create([
+            'target_card_id' => $visualOnCurrent ? $otherRules->id : $illustration->id,
+            'type' => 'mechanical_family', 'sources' => $this->source('family'),
+        ]);
+
+        $this->get('/en/pokemon/cards/printings/'.$visualOwner->key)->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('card.surfaces.0.states.0.placements.1.role', 'visual-reference'));
+        $this->get('/en/pokemon/cards/printings/standard')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->has('card.mechanicalFamily', 0));
     }
 
     public function test_assembly_result_and_media_require_every_member_to_be_public(): void

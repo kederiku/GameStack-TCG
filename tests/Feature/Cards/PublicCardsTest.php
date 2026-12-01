@@ -61,6 +61,7 @@ class PublicCardsTest extends TestCase
             ->has('expansion.cards.facets.rarities', 1)
             ->has('expansion.cards.facets.finishes', 1));
         $secondPage->assertOk()->assertInertia(fn (Assert $page) => $page->has('expansion.cards.data', 1)
+            ->where('localizedUrls.fr', '/fr/pokemon/international/base-set?q=007%2F100&cardLanguage=ja&rarity=rare&finish=foil&cardPage=2')
             ->where('expansion.cards.data.0.key', 'printing-37')->where('expansion.cards.currentPage', 2));
         $this->assertSame(count($secondQueries), count($firstQueries));
     }
