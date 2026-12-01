@@ -27,6 +27,8 @@ use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Exceptions\MaxNestingDepthExceededException;
+use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 use Tests\Concerns\BuildsCards;
 use Tests\TestCase;
@@ -111,6 +113,76 @@ class CardPrintingResourceTest extends TestCase
         $this->assertSame($side->id, $image->side_id);
         $this->assertStringEndsWith('.avif', $image->image);
         Storage::disk(CatalogImages::diskName())->assertExists($image->image);
+    }
+
+    public function test_concurrent_snapshot_edit_shows_the_conflict_and_keeps_the_unsaved_value(): void
+    {
+        $card = $this->cardDefinition('magic');
+        $printing = $this->printing($card, $this->edition($this->expansion($this->catalog($card->game))));
+        $placement = $printing->placements()->sole();
+        [$first, $firstSnapshot] = $this->openSnapshotEditor($printing);
+        [$second, $secondSnapshot] = $this->openSnapshotEditor($printing);
+        $firstStatus = $firstSnapshot.'.blocks.status';
+        $secondStatus = $secondSnapshot.'.blocks.status';
+        $first->set($firstStatus, 'absent')->call('callMountedAction')->assertHasNoActionErrors();
+        $second->set($secondStatus, 'known')->call('callMountedAction')
+            ->assertHasActionErrors()->assertSet('mountedActions.0.name', 'edit')
+            ->assertSet($secondStatus, 'known');
+
+        $this->assertSame(['status' => 'absent'], $placement->fresh()->printed_snapshot['blocks']);
+        $second->assertMountedActionModalSee(__('catalog.cards.version_conflict'))->assertHasErrors([$secondStatus])
+            ->assertDispatched('form-validation-error', livewireId: $second->instance()->getId());
+    }
+
+    public function test_deep_snapshot_fields_accept_live_updates_and_enforce_the_payload_boundary(): void
+    {
+        $card = $this->cardDefinition('magic');
+        $printing = $this->printing($card, $this->edition($this->expansion($this->catalog($card->game))));
+        $placement = $printing->placements()->sole();
+        $ability = [
+            'kind' => 'ability',
+            'title' => ['status' => 'unknown'],
+            'value' => ['status' => 'unknown'],
+            'text' => ['status' => 'known', 'value' => [['language_id' => $card->reference_language_id, 'text' => 'Original']]],
+            'cost' => ['status' => 'known', 'value' => [['kind' => 'resource', 'symbol' => 'W', 'quantity' => '1']]],
+        ];
+        $placement->update(['printed_snapshot' => [
+            'version' => 1, 'fields' => [], 'blocks' => ['status' => 'known', 'value' => [$ability]],
+        ]]);
+        [$editor, $snapshot] = $this->openSnapshotEditor($printing);
+        $blocks = $snapshot.'.blocks.value';
+        $block = $blocks.'.'.array_key_first($editor->get($blocks));
+        $texts = $block.'.text.value';
+        $text = $texts.'.'.array_key_first($editor->get($texts));
+        $costs = $block.'.cost.value';
+        $cost = $costs.'.'.array_key_first($editor->get($costs));
+
+        $this->assertCount(15, explode('.', $text.'.text'));
+        $this->assertThrows(fn () => $editor->set($text.'.text.extra', 'Invalid depth'), MaxNestingDepthExceededException::class);
+
+        $editor->set($snapshot.'.fields.power.status', 'known')->set($snapshot.'.fields.power.value', '*')
+            ->set($text.'.text', 'Printed rules')->set($cost.'.quantity', 'X')
+            ->set($text.'.language_id', $this->language('ja')->id)
+            ->call('callMountedAction')->assertHasErrors([$snapshot.'.blocks.value.0.text.value.0.language_id']);
+        $this->assertSame('Original', $placement->fresh()->printed_snapshot['blocks']['value'][0]['text']['value'][0]['text']);
+
+        $editor->set($text.'.language_id', $card->reference_language_id)
+            ->call('callMountedAction')->assertHasNoActionErrors();
+        $saved = $placement->fresh()->printed_snapshot;
+        $this->assertSame('*', $saved['fields']['power']['value']);
+        $this->assertSame('Printed rules', $saved['blocks']['value'][0]['text']['value'][0]['text']);
+        $this->assertSame('X', $saved['blocks']['value'][0]['cost']['value'][0]['quantity']);
+    }
+
+    /** @return array{Testable, string} */
+    private function openSnapshotEditor(CardPrinting $printing): array
+    {
+        $editor = Livewire::test(SurfacesRelationManager::class, ['ownerRecord' => $printing, 'pageClass' => EditCardPrinting::class])
+            ->mountTableAction(EditAction::class, $printing->sides()->sole());
+        $states = 'mountedActions.0.data.states';
+        $placements = $states.'.'.array_key_first($editor->get($states)).'.placements';
+
+        return [$editor, $placements.'.'.array_key_first($editor->get($placements)).'.printed_snapshot'];
     }
 
     public function test_stale_surface_translation_survives_a_concurrent_removed_placement_and_rejects_a_forged_identity(): void

@@ -134,7 +134,7 @@ final class CardNestedEditor
             if ($row instanceof CardPrintingPart && $row->exists) {
                 $changes['lock_version'] = $before['lock_version'];
             }
-            $saved = CatalogActions::save($row, $changes, $path, ['lock_version' => 'printed_snapshot', 'record' => 'name']);
+            $saved = CatalogActions::save($row, $changes, $path, ['lock_version' => 'printed_snapshot.blocks.status', 'record' => 'name']);
             $row->setRawAttributes($saved->getAttributes(), true);
             $row->exists = true;
         }

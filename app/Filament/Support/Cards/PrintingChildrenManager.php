@@ -8,6 +8,7 @@ use App\Models\CardRecord;
 use Filament\Actions\CreateAction;
 use Filament\Actions\EditAction;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
 
 abstract class PrintingChildrenManager extends CatalogRelationManager
@@ -42,7 +43,14 @@ abstract class PrintingChildrenManager extends CatalogRelationManager
         })->using(function (EditAction $action, CardRecord $record, array $data): CardRecord {
             Gate::authorize('update', $this->printing());
 
-            return CardNestedEditor::save($record, $data, $this->originalRows, $this->actionStatePath($action));
+            try {
+                return CardNestedEditor::save($record, $data, $this->originalRows, $this->actionStatePath($action));
+            } catch (ValidationException $exception) {
+                // Domain checks finish after Filament's schema validation. Reveal the failing nested field.
+                $this->dispatch('form-validation-error', livewireId: $this->getId());
+
+                throw $exception;
+            }
         });
     }
 }
