@@ -31,6 +31,7 @@ use App\Support\Catalog\CatalogRules;
 use Closure;
 use DateTimeInterface;
 use Illuminate\Database\Connection;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -57,6 +58,7 @@ use Illuminate\Validation\ValidationException;
  * @phpstan-type ResolvedBatch array{data: Batch, game: Game, edition: ExpansionEdition}
  * @phpstan-type Counts array{resolved: int, created: int, reused: int, preserved: int}
  * @phpstan-type VariantShape array{type: string, parts: list<string>}
+ * @phpstan-type ReferenceContent array{type: string, value: string, namespace: ?string, denominator: ?string}
  */
 final class CardSeedWriter
 {
@@ -473,21 +475,6 @@ final class CardSeedWriter
             'type' => 'collector-number', 'value' => $data['number'],
             'namespace' => $data['namespace'] ?? null, 'denominator' => $data['denominator'] ?? null,
         ];
-        $existing = $printing->references()->orderBy('id')->get()->keyBy('id');
-        $primary = $existing->firstWhere('is_primary', true);
-        $collectorMatch = $primary !== null && $this->matches($primary, $collector)
-            ? $primary
-            : $existing->first(fn (CardReference $record): bool => $this->matches($record, $collector));
-        $collectorRecord = $collectorMatch ?? $primary;
-        if ($collectorRecord === null) {
-            $this->ensure(CardReference::class, [...$owner, ...$collector], ['is_primary' => true]);
-        } else {
-            $this->recordPreservation($collectorRecord, [...$owner, ...$collector, 'is_primary' => true, 'sort_order' => 0]);
-        }
-        if ($collectorMatch !== null) {
-            $existing->forget($collectorMatch->id);
-        }
-
         $references = [];
         if (isset($data['source_identity'])) {
             $identity = $data['source_identity'];
@@ -504,48 +491,76 @@ final class CardSeedWriter
             }
         }
         array_push($references, ...($data['references'] ?? []));
-        if ($references === []) {
-            return;
-        }
 
-        $expected = [];
+        $secondary = [];
         foreach ($references as $reference) {
             $reference = [
                 'type' => $reference['type'], 'value' => $reference['value'],
                 'namespace' => $reference['namespace'] ?? null, 'denominator' => $reference['denominator'] ?? null,
             ];
-            $expected[serialize($reference)] = $reference;
+            $secondary[serialize($reference)] = $reference;
         }
 
-        $missing = [];
-        foreach (array_values($expected) as $index => $reference) {
-            $order = $index + 1;
-            $match = $existing->first(fn (CardReference $record): bool => $this->matches($record, $reference));
-            if ($match === null) {
-                $missing[$order] = $reference;
-            } else {
-                $this->recordPreservation($match, ['is_primary' => false, 'placement_id' => null, 'sort_order' => $order]);
-                $existing->forget($match->id);
+        $existing = $printing->references()->orderBy('id')->get()->keyBy('id');
+        $primary = $existing->firstWhere('is_primary', true);
+        $pending = [$collector, ...array_values($secondary)];
+        foreach ($pending as $order => $reference) {
+            $match = $order === 0 && $primary !== null && $this->matches($primary, $reference)
+                ? $primary
+                : $existing->first(fn (CardReference $record): bool => $this->matches($record, $reference));
+            if ($match !== null) {
+                $this->claimReference($existing, $pending, $order, $match);
             }
         }
 
-        // A promoted secondary can match by content above. Reserve the collector
-        // before any remaining references are matched by rank.
-        if ($collectorRecord !== null) {
-            $existing->forget($collectorRecord->id);
+        // Type and namespace can still identify a reference after a value edit.
+        // Keep the original order when several references share those fields.
+        foreach ($pending as $order => $reference) {
+            $scope = ['type' => $reference['type'], 'namespace' => $reference['namespace'], 'sort_order' => $order];
+            $match = $existing->first(fn (CardReference $record): bool => $this->matches($record, $scope));
+            if ($match !== null) {
+                $this->claimReference($existing, $pending, $order, $match);
+            }
+        }
+        foreach ($pending as $order => $reference) {
+            $scope = Arr::only($reference, ['type', 'namespace']);
+            $sameScope = array_filter($pending, static fn (array $candidate): bool => Arr::only($candidate, ['type', 'namespace']) === $scope);
+            if (count($sameScope) === 1) {
+                $candidates = $existing->filter(fn (CardReference $record): bool => $this->matches($record, $scope));
+                $match = $candidates->count() === 1 ? $candidates->first() : null;
+                if ($match !== null) {
+                    $this->claimReference($existing, $pending, $order, $match);
+                }
+            }
         }
 
-        foreach ($missing as $order => $reference) {
-            // Secondary references have no separate key. Claim exact matches first, then
-            // reserve the original slot of a reference that an editor changed.
-            $edited = $existing->first(fn (CardReference $record): bool => $record->sort_order === $order);
+        // An unmatched primary can still be the edited collector number.
+        if (isset($pending[0]) && $primary !== null && $existing->has($primary->id)) {
+            $this->claimReference($existing, $pending, 0, $primary);
+        }
+
+        foreach ($pending as $order => $reference) {
+            // Rank zero is also the default for unrelated manual references.
+            $edited = $order === 0 ? null : $existing->firstWhere('sort_order', $order);
             if ($edited === null) {
-                $this->ensure(CardReference::class, [...$owner, ...$reference, 'is_primary' => false], ['sort_order' => $order]);
+                $this->ensure(CardReference::class, [...$owner, ...$reference, 'is_primary' => $order === 0 && $primary === null], ['sort_order' => $order]);
             } else {
-                $this->preserved = true;
-                $existing->forget($edited->id);
+                $this->claimReference($existing, $pending, $order, $edited);
             }
         }
+    }
+
+    /**
+     * @param  Collection<int, CardReference>  $existing
+     * @param  array<int, ReferenceContent>  $pending
+     */
+    private function claimReference(Collection $existing, array &$pending, int $order, CardReference $match): void
+    {
+        $this->recordPreservation($match, [
+            ...$pending[$order], 'is_primary' => $order === 0, 'placement_id' => null, 'sort_order' => $order,
+        ]);
+        $existing->forget($match->id);
+        unset($pending[$order]);
     }
 
     /** @param array<string, string> $traits */
