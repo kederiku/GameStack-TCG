@@ -12,7 +12,10 @@ use App\Models\Game;
 use App\Services\CatalogImages;
 use Database\Seeders\ContentLanguagesSeeder;
 use Database\Seeders\DatabaseSeeder;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Tests\Concerns\BuildsCatalog;
@@ -76,6 +79,8 @@ class CardDemoSeederTest extends TestCase
         $this->assertSourcedExamples();
         $this->assertRerunRetainsEdits();
         $this->assertRerunRestoresMissingRecords();
+        $this->assertRerunRestoresMissingBack(visible: true);
+        $this->assertRerunRestoresMissingBack(visible: false);
     }
 
     private function assertSourcedExamples(): void
@@ -157,6 +162,84 @@ class CardDemoSeederTest extends TestCase
         $this->assertFalse($neighbor->fresh()->is_visible);
         $this->assertSame($neighborMedia->id, $neighbor->images()->sole()->id);
         $this->assertNotSame($missingAbility->id, $neighbor->placements()->sole()->part->abilities()->sole()->id);
+    }
+
+    private function assertRerunRestoresMissingBack(bool $visible): void
+    {
+        $printing = $this->printing('demo-luke-skywalker');
+        $front = $printing->sides()->where('side', 'front')->sole();
+        $frontImage = $printing->images()->where('side_id', $front->id)->sole();
+        $back = $printing->sides()->where('side', 'back')->sole();
+        $state = $back->states()->sole();
+        $part = $state->placements()->sole()->part;
+
+        $sources = [[
+            'url' => 'https://example.com/manual-luke', 'kind' => 'observation', 'organization' => 'Correction manuelle',
+            'accessed_on' => '2026-11-30', 'scope' => ['language_id' => $this->language('de', 'Deutsch')->id],
+        ]];
+        $printing->update(['is_visible' => false, 'name' => 'Luke retouché', 'sources' => $sources]);
+        $printing->images()->where('side_id', $back->id)->sole()->delete();
+        $state->placements()->sole()->delete();
+        $state->delete();
+        $back->delete();
+        $printing->update(['is_visible' => $visible]);
+        $this->assertSame($visible, $printing->fresh()->is_visible);
+        $this->assertSame(1, $printing->sides()->count());
+
+        $locks = [];
+        if ($visible) {
+            $this->assertBackRepairRollsBack($printing);
+            DB::listen(function (QueryExecuted $query) use (&$locks): void {
+                if (str_ends_with($query->sql, 'for update')) {
+                    if (str_contains($query->sql, 'from "languages"') && in_array('de', $query->bindings, true)) {
+                        $locks[] = 'de';
+                    } elseif (str_contains($query->sql, 'from "games"')) {
+                        $locks[] = 'game';
+                    }
+                }
+            });
+        }
+        $result = Artisan::call('cards:seed-demo');
+        $this->assertSame(0, $result, Artisan::output());
+        if ($visible) {
+            $this->assertSame(['de', 'game'], array_slice(array_values(array_unique($locks)), 0, 2));
+        }
+
+        $restored = $printing->sides()->where('side', 'back')->sole();
+        $restoredState = $restored->states()->sole();
+        $this->assertNotSame($back->id, $restored->id);
+        $this->assertTrue($restoredState->is_default);
+        $this->assertSame($part->id, $restoredState->placements()->sole()->card_part_id);
+        $image = $printing->images()->where('side_id', $restored->id)->sole();
+        $this->assertSame($restoredState->id, $image->state_id);
+        $this->assertSame('demonstration', $image->kind);
+        CatalogImages::disk()->assertExists($image->image);
+        $currentFrontImage = $printing->images()->where('side_id', $front->id)->sole();
+        $this->assertSame($frontImage->id, $currentFrontImage->id);
+        $this->assertSame($frontImage->image, $currentFrontImage->image);
+        $this->assertSame('Luke retouché', $printing->fresh()->name);
+        $this->assertEquals($sources, $printing->fresh()->sources);
+        $this->assertSame($visible, $printing->fresh()->is_visible);
+    }
+
+    private function assertBackRepairRollsBack(CardPrinting $printing): void
+    {
+        $files = CatalogImages::disk()->allFiles();
+        $cancel = true;
+        CardImage::creating(function (CardImage $image) use ($printing, &$cancel): void {
+            if ($cancel && $image->printing_id === $printing->id) {
+                $this->assertFalse($printing->fresh()->is_visible);
+                $this->assertSame(2, $printing->sides()->count());
+                throw ValidationException::withMessages(['image' => 'Réparation interrompue.']);
+            }
+        });
+
+        $this->artisan('cards:seed-demo')->expectsOutputToContain('Réparation interrompue.')->assertFailed();
+        $cancel = false;
+
+        $this->assertTrue($printing->fresh()->is_visible);
+        $this->assertSame(1, $printing->sides()->count());
+        $this->assertSame($files, CatalogImages::disk()->allFiles());
     }
 
     public function test_reassigned_reserved_printing_is_reported_before_any_missing_records_are_added(): void

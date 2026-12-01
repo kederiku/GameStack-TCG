@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Actions\Cards\CardCopyData;
 use App\Actions\Catalog\SaveCatalogRecord;
 use App\Models\Card;
 use App\Models\CardAbility;
@@ -25,8 +26,6 @@ use App\Models\ExpansionEdition;
 use App\Models\Game;
 use App\Models\Language;
 use App\Support\Cards\CardTraitDimensions;
-use App\Support\Cards\CardWriteLocks;
-use App\Support\Localization\ContentLanguageUsage;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\UploadedFile;
@@ -62,15 +61,12 @@ class CardDemoSeeder extends Seeder
 
         DB::transaction(function (Connection $connection) use ($manifest): void {
             $languages = Language::query()->whereIn(DB::raw('lower(code)'), ['en', 'fr'])->pluck('code');
-            ContentLanguageUsage::lock(array_values($languages->all()), $connection);
-            $initialBatches = $this->resolveParents($manifest);
-            CardWriteLocks::acquireMany($connection, array_column($initialBatches, 'edition'));
+            CardCopyData::lock($connection, function () use ($manifest): array {
+                $batches = $this->resolveParents($manifest);
+
+                return [...array_column($batches, 'edition'), ...$this->publishedRepairs($batches)];
+            }, [], array_values($languages->all()));
             $batches = $this->resolveParents($manifest);
-            foreach ($batches as $index => $batch) {
-                if ($batch['edition']->id !== $initialBatches[$index]['edition']->id) {
-                    $this->conflict(implode('/', $batch['data']['parent']), 'edition_id');
-                }
-            }
 
             // The catalogue locks keep both passes on the same graph. Resolve all claimed
             // identities and check their compatibility before creating any records or media.
@@ -122,6 +118,33 @@ class CardDemoSeeder extends Seeder
         }
 
         return $batches;
+    }
+
+    /**
+     * @param  list<ResolvedBatch>  $batches
+     * @return list<CardPrinting>
+     */
+    private function publishedRepairs(array $batches): array
+    {
+        $repairs = [];
+        foreach ($batches as ['data' => $data, 'game' => $game]) {
+            $keys = array_map(static fn (string $key): string => 'demo-'.$key, array_keys($data['printings']));
+            $printings = $game->cardPrintings()->whereIn('key', $keys)->where('is_visible', true)->with('sides')->get();
+            foreach ($printings as $printing) {
+                $definition = $data['printings'][substr($printing->key, 5)];
+                if ($this->hasMissingSide($printing, array_keys($definition['faces'] ?? ['front' => []]))) {
+                    $repairs[] = $printing;
+                }
+            }
+        }
+
+        return $repairs;
+    }
+
+    /** @param list<string> $faces */
+    private function hasMissingSide(CardPrinting $printing, array $faces): bool
+    {
+        return array_diff($faces, $printing->sides->pluck('side')->all()) !== [];
     }
 
     /** @param Batch $data */
@@ -200,6 +223,12 @@ class CardDemoSeeder extends Seeder
         $traits = isset($data['rarity']) ? ['rarity' => $data['rarity'], ...($data['traits'] ?? [])] : ($data['traits'] ?? []);
         $this->applyTraits($printing, $traits, $gameId);
 
+        $restoreVisibility = $this->writing && $printing->is_visible && $this->hasMissingSide($printing, array_keys($faces));
+        if ($restoreVisibility) {
+            // A new side has no default state until its children are saved.
+            $printing = $this->saveCatalog->handle($printing, ['is_visible' => false]);
+        }
+
         $placements = [];
         foreach ($faces as $face => $faceParts) {
             $side = $this->ensure(CardPrintingSide::class, ['printing_id' => $printingId, 'side' => $face], [
@@ -232,7 +261,7 @@ class CardDemoSeeder extends Seeder
 
         if (! $this->writing) {
             $this->assertCompatibleGroup($printing, $group, $placements, $key);
-        } elseif ($printing->wasRecentlyCreated) {
+        } elseif ($restoreVisibility || $printing->wasRecentlyCreated) {
             $printing = $this->saveCatalog->handle($printing, ['is_visible' => true]);
         }
 
