@@ -1,6 +1,6 @@
 # Seeder de 50 cartes réelles par TCG, multilingue
 
-Statut : proposition à valider avant implémentation.
+Statut : conception validée par le propriétaire le 1er décembre 2026 (« je valide »).
 Relecture de préparation du plan : agent indépendant `real_card_seed_builder_check`
 (GPT-6.2 Sol), le 1er décembre 2026 ; ambiguïtés levées après clarification des
 langues et des suppressions. Ce contrôle ne remplace pas la revue du futur code.
@@ -43,9 +43,8 @@ Deux approches ont été exposées dans la conversation :
    mais rend le nombre, le choix des cartes et les échecs dépendants des sites
    externes. Ce serait aussi un système de synchronisation à maintenir.
 
-Le propriétaire a répondu sur les langues, sans trancher explicitement le
-mécanisme d'import. **Le lot fixe est le choix technique proposé par l'agent**,
-inclus dans la présente validation ; il n'est pas présenté comme déjà approuvé.
+Le propriétaire a d'abord répondu sur les langues. **Le lot fixe est le choix
+technique proposé par l'agent**, puis approuvé avec la présente conception.
 Il reprend le principe des manifestes du catalogue existant, tout en séparant
 la récupération des médias de l'écriture en base. Pas de synchronisation
 automatique, de scraping à chaque seed ou de tâche planifiée.
