@@ -76,6 +76,9 @@ final class CardSeedWriter
     /** @var array<string, array{id: int, printings: non-empty-array<string, VariantShape>}> */
     private array $variantGroups = [];
 
+    /** @var array<string, CardPrinting> */
+    private array $pendingPublication = [];
+
     private bool $preserved = false;
 
     public function __construct(
@@ -116,6 +119,11 @@ final class CardSeedWriter
                 }
                 $this->assertCompatibleGroups();
 
+                // A repaired variant can gain rules while a visible peer still lacks them.
+                // Hide every affected existing printing before changing any of their graphs.
+                foreach ($this->pendingPublication as $printing) {
+                    $this->saveCatalog->handle($printing, ['is_visible' => false]);
+                }
                 $this->writing = true;
                 $report = [];
                 foreach ($resolved as ['data' => $data, 'game' => $game, 'edition' => $edition]) {
@@ -126,6 +134,9 @@ final class CardSeedWriter
                         $report[$game->slug][$language][$label] += $count;
                     }
                 }
+                foreach ($this->pendingPublication as $printing) {
+                    $this->saveCatalog->handle($printing, ['is_visible' => true]);
+                }
 
                 return $report;
             } finally {
@@ -133,6 +144,7 @@ final class CardSeedWriter
                 $this->preserved = false;
                 $this->languageIds = $this->media = [];
                 $this->definitionSources = $this->variantGroups = [];
+                $this->pendingPublication = [];
             }
         });
     }
@@ -352,6 +364,9 @@ final class CardSeedWriter
 
         if (isset($data['assembly'])) {
             $this->preserved = false;
+            if (! $this->writing) {
+                $this->assertAssemblyMembers($data['assembly'], $data['printings']);
+            }
             $this->applyAssembly($data['assembly'], $cards, $printings, $placements, $game->id, $language);
             if ($this->hasPreservation()) {
                 foreach ($data['assembly']['members'] as [$key]) {
@@ -382,19 +397,15 @@ final class CardSeedWriter
         $language = $edition->language_id;
         $name = $data['name'] ?? $definition['name'];
         $sources = CardSeedData::sources($data['sources'] ?? $definition['sources'], $this->languageIds, $languageCode);
-        $group = $this->ensure(CardVariantGroup::class, ['game_id' => $gameId, 'key' => $this->prefix.($data['group'] ?? $data['card'] ?? $key)], ['name' => $definition['name']]);
+        $group = $this->ensure(CardVariantGroup::class, ['game_id' => $gameId, 'key' => $this->variantGroupKey($key, $data)], ['name' => $definition['name']]);
         $identity = ['game_id' => $gameId, 'key' => $this->prefix.$key];
+        $publicationKey = implode('/', $identity);
         $shape = ['variant_group_id' => $this->id($group), 'object_type' => $data['object_type'] ?? 'card', 'language_mode' => 'known'];
         $printing = $this->ensure(CardPrinting::class, $identity, [
-            ...$shape, 'name' => $name, 'sources' => $sources, 'is_visible' => true,
+            ...$shape, 'name' => $name, 'sources' => $sources, 'is_visible' => ! isset($this->pendingPublication[$publicationKey]),
         ], $shape, ['is_visible' => false]);
         $printingId = $this->id($printing);
         $created = ! $printing->exists || $printing->wasRecentlyCreated;
-        $restoreVisibility = $this->writing && $printing->is_visible && $this->hasMissingSide($printing, array_keys($faces));
-        if ($restoreVisibility) {
-            // A new side has no default state until its children are saved.
-            $printing = $this->saveCatalog->handle($printing, ['is_visible' => false]);
-        }
 
         $primaryLanguage = $printing->languages()->where('is_primary', true)->first();
         $this->preserved = $this->preserved || ($primaryLanguage !== null && $primaryLanguage->language_id !== $language);
@@ -417,10 +428,16 @@ final class CardSeedWriter
             $this->preserved = $this->preserved || ! $usesDefault;
             $state = $this->ensure(CardPrintingState::class, ['side_id' => $sideId, 'key' => $this->prefix.'standard'], ['is_default' => $usesDefault]);
             $order = 0;
+            $placementKeys = [];
             foreach ($faceParts as $partKey => $observation) {
                 [$cardKey, $ruleKey] = explode('/', $partKey, 2);
                 $fragment = $observation['fragment'] ?? null;
-                $placementIdentity = ['state_id' => $this->id($state), 'key' => $this->prefix.$cardKey.'-'.($fragment ?? $ruleKey)];
+                $placementKey = $this->prefix.$cardKey.'-'.($fragment ?? $ruleKey);
+                if (isset($placementKeys[$placementKey])) {
+                    $this->conflict($printing->key.'/'.$face.'/'.$placementKey, 'key');
+                }
+                $placementKeys[$placementKey] = true;
+                $placementIdentity = ['state_id' => $this->id($state), 'key' => $placementKey];
                 $partShape = ['card_part_id' => $this->id($parts[$partKey]), 'role' => 'rules', 'fragment_key' => $fragment];
                 $placements[$face][$partKey] = $this->ensure(CardPrintingPart::class, $placementIdentity, [
                     ...$partShape, 'sort_order' => $order++, 'printed_snapshot' => $this->snapshot($observation, $language),
@@ -440,9 +457,9 @@ final class CardSeedWriter
         }
 
         if (! $this->writing) {
-            $this->projectVariant($printing, $group, $placements, $parts);
-        } elseif ($restoreVisibility || $created) {
-            $printing = $this->saveCatalog->handle($printing, ['is_visible' => true]);
+            $this->projectVariant($printing, $group, $placements, $parts, array_keys($faces));
+        } elseif ($created) {
+            $this->pendingPublication[$publicationKey] = $printing;
         }
 
         return [$printing, $placements, $created];
@@ -456,11 +473,19 @@ final class CardSeedWriter
             'type' => 'collector-number', 'value' => $data['number'],
             'namespace' => $data['namespace'] ?? null, 'denominator' => $data['denominator'] ?? null,
         ];
-        $primary = $printing->references()->where('is_primary', true)->first();
-        if ($primary === null) {
+        $existing = $printing->references()->orderBy('id')->get()->keyBy('id');
+        $primary = $existing->firstWhere('is_primary', true);
+        $collectorMatch = $primary !== null && $this->matches($primary, $collector)
+            ? $primary
+            : $existing->first(fn (CardReference $record): bool => $this->matches($record, $collector));
+        $collectorRecord = $collectorMatch ?? $primary;
+        if ($collectorRecord === null) {
             $this->ensure(CardReference::class, [...$owner, ...$collector], ['is_primary' => true]);
         } else {
-            $this->recordPreservation($primary, [...$owner, ...$collector, 'sort_order' => 0]);
+            $this->recordPreservation($collectorRecord, [...$owner, ...$collector, 'is_primary' => true, 'sort_order' => 0]);
+        }
+        if ($collectorMatch !== null) {
+            $existing->forget($collectorMatch->id);
         }
 
         $references = [];
@@ -492,7 +517,6 @@ final class CardSeedWriter
             $expected[serialize($reference)] = $reference;
         }
 
-        $existing = $printing->references()->where('is_primary', false)->whereNull('placement_id')->orderBy('id')->get()->keyBy('id');
         $missing = [];
         foreach (array_values($expected) as $index => $reference) {
             $order = $index + 1;
@@ -500,7 +524,7 @@ final class CardSeedWriter
             if ($match === null) {
                 $missing[$order] = $reference;
             } else {
-                $this->recordPreservation($match, ['sort_order' => $order]);
+                $this->recordPreservation($match, ['is_primary' => false, 'placement_id' => null, 'sort_order' => $order]);
                 $existing->forget($match->id);
             }
         }
@@ -526,7 +550,7 @@ final class CardSeedWriter
             if (! CardTraitDimensions::all()[$dimension]['multiple']) {
                 $existing = $printing->traits()->whereNull('side_id')->where('dimension', $dimension)->with('term')->first();
                 if ($existing !== null) {
-                    $this->recordPreservation($existing->term, ['key' => $key, 'name' => $name]);
+                    $this->compareBaseline($existing->term, ['game_id' => $gameId, 'dimension' => $dimension, 'key' => $key, 'name' => $name]);
 
                     continue;
                 }
@@ -539,13 +563,14 @@ final class CardSeedWriter
     /**
      * @param  array<string, array<string, CardPrintingPart>>  $placements
      * @param  array<string, CardPart>  $parts
+     * @param  list<string>  $faces
      */
-    private function projectVariant(CardPrinting $printing, CardVariantGroup $group, array $placements, array $parts): void
+    private function projectVariant(CardPrinting $printing, CardVariantGroup $group, array $placements, array $parts, array $faces): void
     {
         if ($printing->exists && ! $printing->is_visible) {
             return;
         }
-        $projected = $this->storedSignature($printing);
+        $stored = $projected = $this->storedSignature($printing);
         foreach ($placements as $face) {
             foreach ($face as $key => $placement) {
                 // New rules parts have no database ID during preflight.
@@ -555,10 +580,33 @@ final class CardSeedWriter
         }
 
         $groupKey = $group->game_id.'/'.$group->key;
+        $signature = $this->signature($projected);
         $this->variantGroups[$groupKey]['id'] = $this->id($group);
         $this->variantGroups[$groupKey]['printings'][$printing->key] = [
-            'type' => $printing->object_type, 'parts' => $this->signature($projected),
+            'type' => $printing->object_type, 'parts' => $signature,
         ];
+        if ($printing->exists && ($signature !== $this->signature($stored) || $this->hasMissingSide($printing, $faces))) {
+            $this->pendingPublication[$printing->game_id.'/'.$printing->key] = $printing;
+        }
+    }
+
+    /** @param Printing $data */
+    private function variantGroupKey(string $key, array $data): string
+    {
+        return $this->prefix.($data['group'] ?? $data['card'] ?? $key);
+    }
+
+    /**
+     * @param  Assembly  $assembly
+     * @param  array<string, Printing>  $printings
+     */
+    private function assertAssemblyMembers(array $assembly, array $printings): void
+    {
+        $members = array_column($assembly['members'], 0);
+        $groups = array_map(fn (string $key): string => $this->variantGroupKey($key, $printings[$key]), $members);
+        if (count($members) < 2 || count(array_unique($members)) !== count($members) || count(array_unique($groups)) !== count($members)) {
+            $this->conflict($this->prefix.$assembly['key'], 'members');
+        }
     }
 
     private function assertCompatibleGroups(): void
@@ -658,9 +706,7 @@ final class CardSeedWriter
                 }
             }
 
-            if ($this->writing && ! $this->preserved) {
-                $this->compareBaseline($existing, [...$identity, ...$data]);
-            }
+            $this->compareBaseline($existing, [...$identity, ...$data]);
 
             return $existing;
         }
@@ -714,6 +760,10 @@ final class CardSeedWriter
     /** @param Attributes $attributes */
     private function compareBaseline(CardRecord $record, array $attributes): void
     {
+        if (! $this->writing || $this->preserved) {
+            return;
+        }
+
         $baseline = $record->newInstance($attributes);
         $expected = [];
         foreach (array_diff($baseline->getFillable(), ['lock_version']) as $field) {

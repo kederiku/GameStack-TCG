@@ -16,6 +16,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\BuildsCatalog;
 use Tests\Concerns\UsesIsolatedSchema;
 use Tests\TestCase;
@@ -148,6 +149,32 @@ class CardSeedWriterTest extends TestCase
         ]], $this->seedBatches($batches));
     }
 
+    public function test_reruns_keep_the_existing_references_when_their_primary_status_or_placement_changes(): void
+    {
+        $batch = $this->batch('fr');
+        $this->seedBatches([$batch]);
+        $printing = $this->printing('fr');
+        $placementId = $printing->placements()->sole()->id;
+        $collector = $printing->references()->where('is_primary', true)->sole();
+        $promoted = $printing->references()->where('type', 'source-identity')->sole();
+        $moved = $printing->references()->where('type', 'publisher-number')->sole();
+        $this->saveCatalog($collector, ['is_primary' => false]);
+        $this->saveCatalog($promoted, ['is_primary' => true]);
+        $this->saveCatalog($moved, ['placement_id' => $placementId]);
+        $ids = $printing->references()->orderBy('id')->pluck('id')->all();
+        $this->assertCount(4, $ids);
+
+        for ($run = 0; $run < 2; $run++) {
+            $this->assertSame(['lorcana' => [
+                'fr' => ['resolved' => 1, 'created' => 0, 'reused' => 1, 'preserved' => 1],
+            ]], $this->seedBatches([$batch]));
+            $this->assertSame($ids, $printing->references()->orderBy('id')->pluck('id')->all());
+            $this->assertSame($promoted->id, $printing->references()->where('is_primary', true)->sole()->id);
+            $this->assertFalse($collector->fresh()->is_primary);
+            $this->assertSame($placementId, $moved->fresh()->placement_id);
+        }
+    }
+
     public function test_missing_back_is_restored_without_replacing_the_front_or_unhiding_the_printing(): void
     {
         $batch = $this->batch('fr');
@@ -180,6 +207,47 @@ class CardSeedWriterTest extends TestCase
         $this->assertSame($frontImage->id, $printed->images()->where('side_id', $front->id)->sole()->id);
         CatalogImages::disk()->assertExists($printed->images()->where('side_id', $restored->id)->sole()->image);
         $this->assertFalse($printed->fresh()->is_visible);
+    }
+
+    public function test_visible_variants_in_different_batches_are_repaired_before_they_are_republished(): void
+    {
+        $batches = [$this->twoSidedBatch('fr'), $this->twoSidedBatch('en')];
+        $this->seedBatches($batches);
+        $printings = [$this->printing('fr'), $this->printing('en')];
+        $frontImageIds = [];
+        foreach ($printings as $printing) {
+            $this->saveCatalog($printing, ['is_visible' => false]);
+        }
+        foreach ($printings as $printing) {
+            $front = $printing->sides()->where('side', 'front')->sole();
+            $frontImageIds[$printing->id] = $printing->images()->where('side_id', $front->id)->sole()->id;
+            $back = $printing->sides()->where('side', 'back')->sole();
+            $backState = $back->states()->sole();
+            $backState->placements()->sole()->delete();
+            if ($printing->key === 'real-synthetic-card-fr') {
+                $printing->images()->where('side_id', $back->id)->sole()->delete();
+                $backState->delete();
+                $back->delete();
+            }
+        }
+        foreach ($printings as $printing) {
+            $this->saveCatalog($printing, ['is_visible' => true]);
+        }
+
+        $this->assertSame(['lorcana' => [
+            'fr' => ['resolved' => 1, 'created' => 0, 'reused' => 1, 'preserved' => 0],
+            'en' => ['resolved' => 1, 'created' => 0, 'reused' => 1, 'preserved' => 0],
+        ]], $this->seedBatches($batches));
+
+        foreach ($printings as $printing) {
+            $this->assertTrue($printing->fresh()->is_visible);
+            $front = $printing->sides()->where('side', 'front')->sole();
+            $back = $printing->sides()->where('side', 'back')->sole();
+            $this->assertSame('real-main', $front->states()->sole()->placements()->sole()->part->key);
+            $this->assertSame('real-reverse', $back->states()->sole()->placements()->sole()->part->key);
+            $this->assertSame($frontImageIds[$printing->id], $printing->images()->where('side_id', $front->id)->sole()->id);
+            CatalogImages::disk()->assertExists($printing->images()->where('side_id', $back->id)->sole()->image);
+        }
     }
 
     public function test_late_reserved_key_conflict_precedes_all_creation_events(): void
@@ -216,6 +284,54 @@ class CardSeedWriterTest extends TestCase
         $this->expectException(ValidationException::class);
         $this->expectExceptionMessage('variant_group_id');
         $this->seedBatches([$french, $english]);
+    }
+
+    public function test_colliding_placement_keys_in_a_new_face_are_rejected_before_creation(): void
+    {
+        $batch = $this->batch('fr');
+        $definition = $batch['definitions']['synthetic-card'];
+        $batch['definitions'] = [
+            'a-b' => [...$definition, 'parts' => ['c' => []]],
+            'a' => [...$definition, 'parts' => ['b-c' => []]],
+        ];
+        $printing = &$batch['printings']['synthetic-card-fr'];
+        $printing['card'] = 'a-b';
+        $printing['faces'] = ['front' => ['a-b/c' => $printing['observation'], 'a/b-c' => $printing['observation']]];
+        unset($printing['observation']);
+        Card::creating(fn () => $this->fail('A colliding placement key must be found in preflight.'));
+
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('real-a-b-c');
+        $this->seedBatches([$batch]);
+    }
+
+    #[DataProvider('invalidAssemblyMembers')]
+    public function test_assembly_members_with_the_same_printing_or_variant_group_are_rejected_before_creation(string $otherPrinting): void
+    {
+        $batch = $this->twoSidedBatch('fr');
+        $batch['printings']['other-printing'] = $batch['printings']['synthetic-card-fr'];
+        $batch['printings']['other-printing']['source_identity']['finish'] = 'matte';
+        $batch['assembly'] = [
+            'key' => 'combined-card', 'name' => 'Combined Card', 'profile' => 'custom', 'result' => 'synthetic-card',
+            'sources' => $batch['definitions']['synthetic-card']['sources'],
+            'members' => [
+                'top' => ['synthetic-card-fr', 'front', 'synthetic-card/main'],
+                'bottom' => [$otherPrinting, 'back', 'synthetic-card/reverse'],
+            ],
+        ];
+        Card::creating(fn () => $this->fail('An incompatible assembly must be found in preflight.'));
+
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('real-combined-card');
+        $this->seedBatches([$batch]);
+    }
+
+    public static function invalidAssemblyMembers(): array
+    {
+        return [
+            'same printing' => ['synthetic-card-fr'],
+            'distinct printing in the same variant group' => ['other-printing'],
+        ];
     }
 
     public function test_a_media_only_retouch_counts_only_for_its_printing(): void
@@ -259,6 +375,33 @@ class CardSeedWriterTest extends TestCase
 
         $this->assertSame('Épreuve', $this->printing('fr')->traits()->sole()->term->name);
         $this->assertSame('Epreuve', $this->printing('en')->traits()->sole()->term->name);
+    }
+
+    #[DataProvider('sharedRarityEdits')]
+    public function test_retouching_a_shared_rarity_counts_as_preservation_for_both_printings(array $edit): void
+    {
+        $batches = [$this->batch('fr'), $this->batch('en')];
+        $batches[0]['printings']['synthetic-card-fr']['rarity'] = 'Rare';
+        $batches[1]['printings']['synthetic-card-en']['rarity'] = 'Rare';
+        $this->seedBatches($batches);
+        $french = $this->printing('fr')->traits()->sole()->term;
+        $this->assertSame($french->id, $this->printing('en')->traits()->sole()->term_id);
+        $edited = $this->saveCatalog($french, $edit);
+
+        $this->assertSame(['lorcana' => [
+            'fr' => ['resolved' => 1, 'created' => 0, 'reused' => 1, 'preserved' => 1],
+            'en' => ['resolved' => 1, 'created' => 0, 'reused' => 1, 'preserved' => 1],
+        ]], $this->seedBatches($batches));
+        $this->assertSame($edited->getTranslations('display_name'), $french->fresh()->getTranslations('display_name'));
+        $this->assertSame($edited->sort_order, $french->fresh()->sort_order);
+    }
+
+    public static function sharedRarityEdits(): array
+    {
+        return [
+            'translation' => [['display_name' => ['fr' => 'Rareté éditée']]],
+            'sort order' => [['sort_order' => 42]],
+        ];
     }
 
     public function test_late_write_failure_rolls_back_only_new_media(): void
@@ -337,6 +480,24 @@ class CardSeedWriterTest extends TestCase
         ];
     }
 
+    private function twoSidedBatch(string $code): array
+    {
+        $batch = $this->batch($code);
+        $definition = &$batch['definitions']['synthetic-card'];
+        $definition['parts'] = ['main' => ['fields' => ['strength' => 0]], 'reverse' => ['fields' => ['strength' => 1]]];
+        $printing = &$batch['printings']['synthetic-card-'.$code];
+        $reverse = $printing['observation'];
+        $reverse['snapshot']['fields']['strength']['value'] = 1;
+        $printing['faces'] = [
+            'front' => ['synthetic-card/main' => $printing['observation']],
+            'back' => ['synthetic-card/reverse' => $reverse],
+        ];
+        $printing['images']['back'] = $code.'-back';
+        unset($printing['observation']);
+
+        return $batch;
+    }
+
     private function seedBatches(array $batches): array
     {
         return app(CardSeedWriter::class)->seed($batches, 'real-', $this->imageResolver());
@@ -345,6 +506,9 @@ class CardSeedWriterTest extends TestCase
     private function imageResolver(): Closure
     {
         return function (?string $asset, string $language): array {
+            if ($asset === null) {
+                return [];
+            }
             $this->assertStringStartsWith($language.'-', $asset);
 
             return [
