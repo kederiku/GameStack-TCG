@@ -78,6 +78,27 @@ visibles change. Une écriture sans rapport avec le catalogue peut provoquer ce
 refus conservateur dans une transaction englobante en `READ COMMITTED`. Les
 deux routes HTTP ordinaires ouvrent leur propre transaction.
 
+La première CI a reçu un 503 sur une extension masquée et deux réponses
+inexploitables par Inertia. Les tests de lecture utilisant `RefreshDatabase`
+ouvrent leur transaction avant la création des fixtures. En `READ COMMITTED`,
+une seconde connexion qui valide un XID, même sans toucher de ligne, peut
+interrompre la lecture. Un test sur `gamestackr_testing` reproduit le 503 lors
+du chargement du jeu. Ces six suites ouvrent désormais leurs fixtures en
+`REPEATABLE READ` avant la première requête. Le même commit concurrent laisse
+alors la réponse 404 pour l’extension masquée et 200 pour l’extension visible.
+Les écritures de la fixture restent lisibles dans sa propre transaction.
+Pour vérifier un changement validé par une autre connexion entre deux
+requêtes HTTP, il faut utiliser une fixture sans transaction englobante,
+comme dans les tests de concurrence sur schéma isolé.
+
+Le contrôle ciblé de ces fixtures et des tests de concurrence a réussi
+avec 46 tests et 1 481 assertions. Le cas positif de concurrence a également
+passé la vérification finale du snapshot après son explicitation en
+`REPEATABLE READ` (3 tests et 135 assertions sur la classe). Une première
+passe locale de `make check` sur ce correctif a atteint le délai Composer de
+300 s après 545 succès affichés. Le résultat de la CI de la PR est rattaché
+au SHA testé.
+
 Les tests Filament exercent les liens sourcés entre impressions depuis leurs
 deux extrémités, les identifiants externes et leur rendu public. Les choix
 d’impression affichent leur clé, leur numéro et leurs traits. La recherche

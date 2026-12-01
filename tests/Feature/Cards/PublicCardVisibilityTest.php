@@ -6,17 +6,17 @@ use App\Actions\Cards\CopyPrintedSnapshot;
 use App\Models\CardPrinting;
 use App\Models\Game;
 use App\Support\Cards\PublicCards;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\BuildsCards;
+use Tests\Concerns\RefreshesPublicCatalogDatabase;
 use Tests\TestCase;
 
 class PublicCardVisibilityTest extends TestCase
 {
-    use BuildsCards, RefreshDatabase;
+    use BuildsCards, RefreshesPublicCatalogDatabase;
 
     private function publicFixture(): CardPrinting
     {

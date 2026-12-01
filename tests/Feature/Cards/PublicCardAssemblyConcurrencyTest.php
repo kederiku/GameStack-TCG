@@ -81,8 +81,11 @@ class PublicCardAssemblyConcurrencyTest extends TestCase
                 }
             }
         }
-        DB::transaction(fn () => $this->get($detail)->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->where('card.image.alt', 'Revision 4')->where('card.catalogEntries.0.distributions.0.product', 'Revision 4')));
+        DB::transaction(function () use ($detail): void {
+            DB::statement('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+            $this->get($detail)->assertOk()->assertInertia(fn (Assert $page) => $page
+                ->where('card.image.alt', 'Revision 4')->where('card.catalogEntries.0.distributions.0.product', 'Revision 4'));
+        });
         // A surrounding READ COMMITTED transaction cannot prove the edit was irrelevant.
         DB::transaction(function () use ($detail, $editor, &$edit): void {
             $edit = fn () => $editor->scalar('SELECT pg_current_xact_id()');

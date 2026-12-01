@@ -5,13 +5,13 @@ namespace Tests\Feature\Cards;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\Game;
 use App\Support\Localization\LocalizedRoutes;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\BuildsCards;
+use Tests\Concerns\RefreshesPublicCatalogDatabase;
 use Tests\TestCase;
 
 class LocalizedCardsTest extends TestCase
 {
-    use BuildsCards, RefreshDatabase;
+    use BuildsCards, RefreshesPublicCatalogDatabase;
 
     public function test_printing_identity_survives_routes_view_parameters_and_locale_switch(): void
     {

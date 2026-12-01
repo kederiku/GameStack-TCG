@@ -3,17 +3,17 @@
 namespace Tests\Feature\Cards;
 
 use App\Models\Game;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Concerns\BuildsCards;
+use Tests\Concerns\RefreshesPublicCatalogDatabase;
 use Tests\TestCase;
 
 class PublicCardsTest extends TestCase
 {
-    use BuildsCards, RefreshDatabase;
+    use BuildsCards, RefreshesPublicCatalogDatabase;
 
     public function test_edition_paginates_physical_printings_and_batches_tile_queries(): void
     {
