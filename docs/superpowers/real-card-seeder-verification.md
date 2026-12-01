@@ -41,6 +41,30 @@ le texte de Bartz. Après correction, la suite
 `make test ARGS='tests/Unit/RealCardManifestTest.php'` a réussi avec
 **47 tests et 200 assertions**.
 
+## Corrections après la revue du lot
+
+Les 397 finitions attestées ont désormais un trait dans le catalogue. Le test
+de la paire française EVO013 filtre séparément Rainbow Foil et Cold Foil et
+retrouve leurs identifiants et jetons source. Au second passage, le filtre
+retrouve aussi la finition ajoutée manuellement au tirage Cold Foil. Les
+identifiants de toutes les affectations et les octets du visuel retouché
+sont conservés. Les 203 impressions sans finition attestée gardent ce champ
+vide. La préparation rejette une dimension de trait inconnue.
+
+Les 51 faces Magic distinguent le coût imprimé de la valeur de mana et de
+l’identité couleur calculées. Les six Magies françaises de _Darkwing Blast_
+reprennent le sous-type indiqué par leur symbole. La définition de _Black
+Feather Whirlwind_ indique « Continuous Spell ». Les deux faces du leader
+Luke 005 FR portent une puissance de 4 et 7 PV.
+
+Les 11 cas de régression ont échoué sur les anciennes données. Après
+correction, `make test ARGS='--filter="RealCardManifestTest|CardRealSeederTest"'`
+a réussi avec **66 tests et 1 090 assertions** en 125,46 s. Un passage ciblé
+a ensuite vérifié les libellés des motifs Inkwash, Illustration Rare et
+Poké Ball Reverse Holo parmi **607 assertions**. La comparaison complète
+avec les douze manifestes au commit `9cf4b98` retrouve exactement les
+changements ci-dessus, avec les mêmes identités physiques et médias.
+
 ## Contrôles de livraison
 
 Le premier `make check` a atteint le délai Composer de 600 s. Le test du
@@ -53,6 +77,13 @@ s’est arrêtée sur le formatage de trois fichiers Markdown, corrigé ensuite
 par un passage ciblé de `vp fmt`. Après correction, `make npm ARGS='run check'`
 a validé les 30 tests frontend, le formatage et le lint.
 `make npm ARGS='run types:check'` a validé TypeScript.
+
+Après les corrections de revue, `make check` a réussi de bout en bout.
+La localisation, Pint (423 fichiers), PHPStan (308 fichiers), **703 tests
+PHP et 72 606 assertions** en 437,91 s, les 30 tests frontend et TypeScript
+ont passé. Le scénario des 600 impressions a duré 112,30 s. Le contrôle
+de formatage a couvert 198 fichiers et le lint a vérifié 110 fichiers sans
+avertissement ni erreur.
 
 Après `make up`, `make test-storage` a réussi avec **3 tests et 51
 assertions** en 1,33 s sur Garage réel.
@@ -80,6 +111,16 @@ rapport compte zéro création et zéro retouche préservée sur ce chargement
 local. Les empreintes des 29 tables et tous les identifiants sont restés
 identiques à la capture prise après le premier passage.
 
+Après la revue, une prévisualisation en lecture seule a isolé les 58
+observations et la définition à corriger parmi les lignes créées par le
+premier chargement. La transaction a vérifié leurs empreintes et les
+anciennes valeurs avant d’appliquer la correction. La relance de
+`make seed-cards-real` a réutilisé les 600 impressions. La comparaison des
+29 tables avec la capture précédant la correction a retrouvé les 59 lignes
+modifiées prévues, 19 nouveaux termes de finition et 397 affectations.
+Toutes les autres lignes ont conservé leur empreinte. Le lot comporte
+toujours 50 impressions par jeu et 602 images.
+
 ## Parcours navigateur public
 
 Le parcours a couvert 19 fiches distinctes, dont une impression française
@@ -102,6 +143,15 @@ transactionnel a vérifié leurs anciens champs et le delta attendu. La fiche
 Bartz a ensuite affiché `EX BURST` dans le texte imprimé et les règles de
 référence, avec le visuel chargé.
 [Bartz 1-080H](http://localhost:8000/fr/final-fantasy-tcg/cartes/versions/real-final-fantasy-tcg-opus-i-fr-4a0616ef)
+
+Après la correction des finitions, les filtres de l’édition française
+_Bright Lights_ ont affiché chacun un seul tirage EVO013, Rainbow Foil
+puis Cold Foil. La fiche de _Bloodfell Caves_ EN a affiché la valeur de
+mana 0 et l’identité couleur B/R dans la référence, avec la mention
+« Non imprimé » pour les deux observations. La fiche française
+DABL-FR052 a affiché « Magie Continue » et sa référence anglaise
+« Continuous Spell ». La navigation entre le recto et le verso du leader
+Luke 005 FR a affiché la puissance de 4 et les 7 PV sur chaque face.
 
 Les codes de pictogrammes graphiques tels que `{d}` dans Flesh and Blood
 et `:rb_might:` ou `:rb_rune_mind:` dans Riftbound restent affichés en texte.

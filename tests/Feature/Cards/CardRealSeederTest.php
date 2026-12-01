@@ -5,7 +5,10 @@ namespace Tests\Feature\Cards;
 use App\Models\Card;
 use App\Models\CardImage;
 use App\Models\CardPrinting;
+use App\Models\CardPrintingTrait;
+use App\Models\CardTraitTerm;
 use App\Models\Game;
+use App\Support\Cards\PublicCards;
 use Database\Seeders\CardRealSeeder;
 use Database\Seeders\Cards\CardSeedWriter;
 use Database\Seeders\Cards\RealCardManifest;
@@ -174,6 +177,21 @@ class CardRealSeederTest extends TestCase
         $this->assertSame($demoImageRows, $demoImages->get()->toArray());
         Storage::disk('public')->assertExists(array_column($demoImageRows, 'image'));
 
+        $rainbow = CardPrinting::where('key', 'real-flesh-and-blood-bright-lights-fr-fr-evo013-rf')->sole();
+        $cold = CardPrinting::where('key', 'real-flesh-and-blood-bright-lights-fr-fr-evo013-cf')->sole();
+        $edition = $rainbow->catalogEntries()->sole()->edition;
+        $public = app(PublicCards::class);
+        $finishes = array_column($public->facets($edition, 'fr')['finishes'], 'key', 'name');
+        foreach ([['Rainbow Foil', 'rainbow-foil', $rainbow], ['Cold Foil', 'cold-foil', $cold]] as [$label, $token, $variant]) {
+            $this->assertArrayHasKey($label, $finishes);
+            $this->assertSame([$variant->id], $public->forEdition($edition, ['finish' => $finishes[$label]])->getCollection()->modelKeys());
+            $this->assertSame($token, $variant->references()->where('type', 'source-finish')->sole()->value);
+        }
+        $manual = $this->saveCatalog(new CardTraitTerm, [
+            'game_id' => $cold->game_id, 'dimension' => 'finish', 'key' => 'custom-finish', 'name' => 'Finition vérifiée en magasin',
+        ]);
+        $assignment = $this->saveCatalog(new CardPrintingTrait, ['printing_id' => $cold->id, 'term_id' => $manual->id]);
+
         $printing = CardPrinting::where('key', 'real-lorcana-first-chapter-fr-1')->sole();
         $this->saveCatalog($printing, ['name' => 'Nom retouché', 'is_visible' => false]);
         $image = $this->saveCatalog($printing->images()->sole(), [
@@ -189,6 +207,9 @@ class CardRealSeederTest extends TestCase
         $expectedSecond['lorcana']['fr']['preserved'] = 1;
         $this->assertEquals($expectedSecond, $seeder->report());
         $this->assertSame($ids, $this->cardGraphIds());
+        $this->assertSame($manual->id, $assignment->fresh()->term_id);
+        $this->assertCount(2, $cold->traits()->where('dimension', 'finish')->get());
+        $this->assertSame([$cold->id], $public->forEdition($edition, ['finish' => $manual->key])->getCollection()->modelKeys());
         $this->assertSame($files, Storage::disk('public')->allFiles());
         $this->assertSame('Nom retouché', $printing->fresh()->name);
         $this->assertFalse($printing->fresh()->is_visible);
@@ -235,6 +256,7 @@ class CardRealSeederTest extends TestCase
         $disk = Storage::disk('public');
         $files = $disk->allFiles();
         $retouchedBytes = $disk->get($image->image);
+        $this->assertIsString($retouchedBytes);
 
         $attempts = [];
         $failingDisk = Mockery::mock($disk)->makePartial();

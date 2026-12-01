@@ -644,6 +644,7 @@ return [
                 'name' => 'Ariel',
                 'artist' => 'Matthew Robert Davies',
                 'card' => 'lorcana-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '1',
@@ -716,6 +717,7 @@ return [
                 'name' => 'Cinderella',
                 'artist' => 'Javier Salas',
                 'card' => 'lorcana-3',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '3',
@@ -806,6 +808,7 @@ return [
                 'name' => 'HeiHei',
                 'artist' => 'Jenna Gray',
                 'card' => 'lorcana-7',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '7',
@@ -888,6 +891,7 @@ return [
                 'name' => 'Dinglehopper',
                 'artist' => 'Eri Welli',
                 'card' => 'lorcana-32',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '32',
@@ -955,6 +959,7 @@ return [
                 'name' => 'Dr. Facilier',
                 'artist' => 'Grace Tran',
                 'card' => 'lorcana-38',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '38',
@@ -1033,6 +1038,7 @@ return [
                 'name' => 'Flotsam',
                 'artist' => 'Luis Huerta',
                 'card' => 'lorcana-43',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '43',
@@ -1125,6 +1131,7 @@ return [
                 'name' => 'Beast',
                 'artist' => 'Jeff Murchie',
                 'card' => 'lorcana-70',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '70',
@@ -1218,6 +1225,7 @@ return [
                 'name' => 'Genie',
                 'artist' => 'Giulia Riva',
                 'card' => 'lorcana-75',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '75',
@@ -1315,6 +1323,7 @@ return [
                 'name' => 'Iago',
                 'artist' => 'Brian Weisz',
                 'card' => 'lorcana-80',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '80',
@@ -1392,6 +1401,7 @@ return [
                 'name' => 'Aladdin',
                 'artist' => 'Peter Brockhammer',
                 'card' => 'lorcana-105',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '105',
@@ -1474,6 +1484,7 @@ return [
                 'name' => 'Gaston',
                 'artist' => 'Matthew Robert Davies',
                 'card' => 'lorcana-110',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '110',
@@ -1551,6 +1562,7 @@ return [
                 'name' => 'Fan the Flames',
                 'artist' => 'Jenna Gray',
                 'card' => 'lorcana-131',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '131',
@@ -1620,6 +1632,7 @@ return [
                 'name' => 'Aurora',
                 'artist' => 'Samanta Erdini',
                 'card' => 'lorcana-140',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '140',
@@ -1684,6 +1697,7 @@ return [
                 'name' => 'Flounder',
                 'artist' => 'Brian Weisz',
                 'card' => 'lorcana-145',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '145',
@@ -1747,6 +1761,7 @@ return [
                 'name' => 'Coconut Basket',
                 'artist' => 'Milica Celikovic',
                 'card' => 'lorcana-166',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '166',
@@ -1819,6 +1834,7 @@ return [
                 'name' => 'Captain Hook',
                 'artist' => 'Adrianne Gumaya',
                 'card' => 'lorcana-173',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '173',
@@ -1906,6 +1922,7 @@ return [
                 'name' => 'Gantu',
                 'artist' => 'Luis Huerta',
                 'card' => 'lorcana-178',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '178',
@@ -1987,6 +2004,7 @@ return [
                 'name' => 'Break',
                 'artist' => 'Grace Tran',
                 'card' => 'lorcana-196',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '196',
@@ -2049,6 +2067,7 @@ return [
                 'name' => 'Hades',
                 'artist' => 'Juan Diego Leon',
                 'card' => 'lorcana-205',
+                'traits' => ['finish' => 'Inkwash Foil'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '205',
@@ -2140,6 +2159,7 @@ return [
                 'name' => 'Belle',
                 'artist' => 'Valerio Buonfantino',
                 'card' => 'lorcana-214',
+                'traits' => ['finish' => 'Inkwash Foil'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '214',
@@ -2288,6 +2308,7 @@ return [
                 'name' => 'Ariel',
                 'artist' => 'Matthew Robert Davies',
                 'card' => 'lorcana-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '1',
@@ -2366,6 +2387,7 @@ return [
                 'name' => 'Hadès',
                 'artist' => 'Randy Bishop',
                 'card' => 'lorcana-6',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '6',
@@ -2452,6 +2474,7 @@ return [
                 'name' => 'Lueur réparatrice',
                 'artist' => 'Philipp Kruse',
                 'card' => 'lorcana-28',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '28',
@@ -2519,6 +2542,7 @@ return [
                 'name' => 'Dr. Facilier',
                 'artist' => 'Grace Tran',
                 'card' => 'lorcana-38',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '38',
@@ -2599,6 +2623,7 @@ return [
                 'name' => 'Flotsam',
                 'artist' => 'Luis Huerta',
                 'card' => 'lorcana-43',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '43',
@@ -2693,6 +2718,7 @@ return [
                 'name' => 'La Bête',
                 'artist' => 'Jeff Murchie',
                 'card' => 'lorcana-70',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '70',
@@ -2786,6 +2812,7 @@ return [
                 'name' => 'Génie',
                 'artist' => 'Giulia Riva',
                 'card' => 'lorcana-75',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '75',
@@ -2883,6 +2910,7 @@ return [
                 'name' => 'Iago',
                 'artist' => 'Brian Weisz',
                 'card' => 'lorcana-80',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '80',
@@ -2960,6 +2988,7 @@ return [
                 'name' => 'Aladdin',
                 'artist' => 'Peter Brockhammer',
                 'card' => 'lorcana-105',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '105',
@@ -3042,6 +3071,7 @@ return [
                 'name' => 'Gaston',
                 'artist' => 'Matthew Robert Davies',
                 'card' => 'lorcana-110',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '110',
@@ -3124,6 +3154,7 @@ return [
                 'name' => 'Attiser les flammes',
                 'artist' => 'Jenna Gray',
                 'card' => 'lorcana-131',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '131',
@@ -3196,6 +3227,7 @@ return [
                 'name' => 'Aurore',
                 'artist' => 'Samanta Erdini',
                 'card' => 'lorcana-140',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '140',
@@ -3260,6 +3292,7 @@ return [
                 'name' => 'Polochon',
                 'artist' => 'Brian Weisz',
                 'card' => 'lorcana-145',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '145',
@@ -3326,6 +3359,7 @@ return [
                 'name' => 'Panier de noix de coco',
                 'artist' => 'Milica Celikovic',
                 'card' => 'lorcana-166',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '166',
@@ -3398,6 +3432,7 @@ return [
                 'name' => 'Capitaine Crochet',
                 'artist' => 'Adrianne Gumaya',
                 'card' => 'lorcana-173',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '173',
@@ -3485,6 +3520,7 @@ return [
                 'name' => 'Gantu',
                 'artist' => 'Luis Huerta',
                 'card' => 'lorcana-178',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '178',
@@ -3571,6 +3607,7 @@ return [
                 'name' => 'Déchiqueté',
                 'artist' => 'Grace Tran',
                 'card' => 'lorcana-196',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '196',
@@ -3633,6 +3670,7 @@ return [
                 'name' => 'Belle',
                 'artist' => 'Valerio Buonfantino',
                 'card' => 'lorcana-214',
+                'traits' => ['finish' => 'Inkwash Foil'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '214',
@@ -3731,6 +3769,7 @@ return [
                 'artist' => 'Nicholas Kole',
                 'card' => 'lorcana-51',
                 'group' => 'tfc-mickey-wayward-sorcerer',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '51',
@@ -3825,6 +3864,7 @@ return [
                 'artist' => 'Cam Kendell',
                 'card' => 'lorcana-51',
                 'group' => 'tfc-mickey-wayward-sorcerer',
+                'traits' => ['finish' => 'Inkwash Foil'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '208',
@@ -3932,6 +3972,7 @@ return [
                 'name' => 'Arielle',
                 'artist' => 'Matthew Robert Davies',
                 'card' => 'lorcana-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '1',
@@ -4010,6 +4051,7 @@ return [
                 'name' => 'Heilendes Leuchten',
                 'artist' => 'Philipp Kruse',
                 'card' => 'lorcana-28',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '28',
@@ -4077,6 +4119,7 @@ return [
                 'name' => 'Kokosnusskorb',
                 'artist' => 'Milica Celikovic',
                 'card' => 'lorcana-166',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '166',
@@ -4236,6 +4279,7 @@ return [
                 'name' => 'Baloo',
                 'artist' => 'Cam Kendell',
                 'card' => 'lorcana-433',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '433',
@@ -4325,6 +4369,7 @@ return [
                 'name' => 'Ordini del Boss',
                 'artist' => 'Zuzana Sokolova / Livio Cacciatore',
                 'card' => 'lorcana-461',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '461',
@@ -4397,6 +4442,7 @@ return [
                 'name' => 'Montagna Proibita',
                 'artist' => 'Jimmy Lo',
                 'card' => 'lorcana-502',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'lorcanajson',
                     'identifier' => '502',
@@ -4492,6 +4538,7 @@ return [
                 'name' => 'ルシファー',
                 'artist' => 'Isabella Ceravolo',
                 'card' => 'lorcana-301',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'takara-tomy',
                     'identifier' => '2-85',
@@ -4604,6 +4651,7 @@ return [
                 'name' => 'ピーター・パン',
                 'artist' => 'Simone Buonfantino',
                 'card' => 'lorcana-556',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'takara-tomy',
                     'identifier' => '3-120',
@@ -4738,6 +4786,7 @@ return [
                 'name' => 'ジョン・シルバー',
                 'artist' => 'Nicholas Kole',
                 'card' => 'lorcana-1542',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'takara-tomy',
                     'identifier' => '7-109',
@@ -4843,6 +4892,7 @@ return [
                 'artist' => 'Cam Kendell',
                 'card' => 'lorcana-51',
                 'group' => 'tfc-mickey-wayward-sorcerer',
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'panda-online',
                     'identifier' => '1-208-ZH',

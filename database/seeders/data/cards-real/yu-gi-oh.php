@@ -1169,6 +1169,7 @@ return [
                 'name' => 'Lady Labrynth of the Silver Castle',
                 'card' => 'yu-gi-oh-030',
                 'group' => 'yu-gi-oh-dabl-lady-labrynth',
+                'traits' => ['finish' => 'Starlight Foil'],
                 'source_identity' => [
                     'provider' => 'tcgplayer',
                     'identifier' => '450220',
@@ -2390,7 +2391,7 @@ return [
             'yu-gi-oh-050' => $sharedDefinitions['yu-gi-oh-050'],
             'yu-gi-oh-052' => [
                 'name' => 'Black Feather Whirlwind',
-                'fields' => ['category' => 'Spell Card'],
+                'fields' => ['category' => 'Continuous Spell'],
                 'abilities' => [
                     'text-1' => [
                         'kind' => 'effect',
@@ -3845,7 +3846,7 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Tourbillon Plume Noire']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Carte Magie']]],
+                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Magie Continue']]],
                         ],
                         'blocks' => [
                             'status' => 'known',
@@ -3912,7 +3913,7 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Regain du Marqué']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Carte Magie']]],
+                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Magie Continue']]],
                         ],
                         'blocks' => [
                             'status' => 'known',
@@ -3982,7 +3983,7 @@ return [
                             ],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Carte Magie']]],
+                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Magie Continue']]],
                         ],
                         'blocks' => [
                             'status' => 'known',
@@ -4052,7 +4053,7 @@ return [
                             ],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Carte Magie']]],
+                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Magie Jeu-Rapide']]],
                         ],
                         'blocks' => [
                             'status' => 'known',
@@ -4122,7 +4123,7 @@ return [
                             ],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Carte Magie']]],
+                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Magie Jeu-Rapide']]],
                         ],
                         'blocks' => [
                             'status' => 'known',
@@ -4189,7 +4190,7 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Pendule Dragonique']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Carte Magie']]],
+                            'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Magie de Terrain']]],
                         ],
                         'blocks' => [
                             'status' => 'known',

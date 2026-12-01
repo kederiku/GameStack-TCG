@@ -895,6 +895,7 @@ return [
                 'name' => 'Arahbo, le premier croc',
                 'artist' => 'Simon Dominic',
                 'card' => 'magic-dfec65a0-6fb6-463d-aa62-e84a427db217',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'e5f2053d-c8e1-4063-81d6-a6e2fa70752f',
@@ -931,7 +932,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -946,7 +947,7 @@ return [
                             ],
                             'supertypes' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'légendaire']]],
                             'power' => ['status' => 'known', 'value' => '2'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'W']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Créature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'W']]],
                         ],
@@ -992,6 +993,7 @@ return [
                 'name' => 'Guide armosaure',
                 'artist' => 'Loïc Canavaggia',
                 'card' => 'magic-1d4e7422-2e26-49ce-beef-08f61583089a',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'e8f649e9-e4ba-4df0-98e9-a8bd748a43c8',
@@ -1025,7 +1027,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -1036,7 +1038,7 @@ return [
                             'toughness' => ['status' => 'known', 'value' => '4'],
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'dinosaure']]],
                             'power' => ['status' => 'known', 'value' => '4'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'W']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Créature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'W']]],
                         ],
@@ -1085,6 +1087,7 @@ return [
                 'name' => 'Armure céleste',
                 'artist' => 'Olena Richards',
                 'card' => 'magic-4f1b68d7-7d16-4bb1-af5f-f1708b23ca73',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '11caba29-ac7c-478d-bffb-8fc90bc66cab',
@@ -1110,8 +1113,8 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Armure céleste']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'W']]],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -1195,6 +1198,7 @@ return [
                 'name' => 'Barricade de cristal',
                 'artist' => 'Rockey Chen',
                 'card' => 'magic-291c7abf-9d64-4ba0-ae21-e3459edc9a95',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '8a834e36-a701-4946-8a00-71a84a5b3562',
@@ -1225,7 +1229,7 @@ return [
                                     ['language_code' => 'fr', 'text' => "« Comme neuve ! »\n—Krek, capitaine de l'escouade diurne"],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '2'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -1236,7 +1240,7 @@ return [
                             'toughness' => ['status' => 'known', 'value' => '4'],
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'mur']]],
                             'power' => ['status' => 'known', 'value' => '0'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'W']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => [
                                 'status' => 'known',
                                 'value' => [
@@ -1303,6 +1307,7 @@ return [
                 'name' => 'Résistance divine',
                 'artist' => 'Svetlin Velinov',
                 'card' => 'magic-4f6e2e47-34df-4bf3-a546-e06b42840167',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '5a5e5dca-6823-416b-8b28-43eef8c00d62',
@@ -1328,8 +1333,8 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Résistance divine']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'W']]],
-                            'mana_value' => ['status' => 'known', 'value' => '1'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [['kind' => 'resource', 'symbol' => 'W', 'quantity' => '1']],
@@ -1382,6 +1387,7 @@ return [
                 'name' => 'Révélation ésotérique',
                 'artist' => 'Andrew Mar',
                 'card' => 'magic-fe1556cc-32d0-4e51-bb15-f3fce669a5e1',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '6090a19b-a5ff-473b-8355-acdf11656c78',
@@ -1415,8 +1421,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'U']]],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -1468,6 +1474,7 @@ return [
                 'name' => 'Archimage des runes',
                 'artist' => 'Kai Carpenter',
                 'card' => 'magic-28045b32-4c1a-40e5-a15d-524d0f8fe6ec',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'c9b408cc-67a8-4f5e-82f7-5b66b88dc6f5',
@@ -1501,7 +1508,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -1519,7 +1526,7 @@ return [
                                 ],
                             ],
                             'power' => ['status' => 'known', 'value' => '3'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'U']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Créature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'U']]],
                         ],
@@ -1568,6 +1575,7 @@ return [
                 'name' => 'Videur à gros aileron',
                 'artist' => 'Brent Hollowell',
                 'card' => 'magic-4e473298-0b67-42b8-90a8-3bcdd73da473',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '6ff224b3-d250-472c-a568-e94bb76ff853',
@@ -1596,7 +1604,7 @@ return [
                                 'status' => 'known',
                                 'value' => [['language_code' => 'fr', 'text' => '« Tu sais nager, menu fretin ? »']],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '4'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -1613,7 +1621,7 @@ return [
                                 ],
                             ],
                             'power' => ['status' => 'known', 'value' => '3'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'U']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Créature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'U']]],
                         ],
@@ -1647,6 +1655,7 @@ return [
                 'name' => 'Moissonneur des abysses',
                 'artist' => 'Diana Franco',
                 'card' => 'magic-68cc5065-0514-4adf-885f-da554e1db00a',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '1a964c49-da7e-443a-a8e9-5f0a6de75e64',
@@ -1683,7 +1692,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -1701,7 +1710,7 @@ return [
                                 ],
                             ],
                             'power' => ['status' => 'known', 'value' => '3'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'B']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Créature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'B']]],
                         ],
@@ -1735,6 +1744,7 @@ return [
                 'name' => 'Édit blasphématoire',
                 'artist' => 'Andrew Mar',
                 'card' => 'magic-6cf50e21-0f60-4e9a-b910-ebe1bad2a29e',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '7a28571b-1708-470d-b9b8-423592dda5c4',
@@ -1768,8 +1778,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'B']]],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -1826,6 +1836,7 @@ return [
                 'name' => 'Conquérant assoiffé de sang',
                 'artist' => 'Dmitry Burmak',
                 'card' => 'magic-fd505c02-c59e-476d-8e88-35da862ddc23',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'c19e0d62-7f19-4592-a99f-dac95deb6526',
@@ -1862,7 +1873,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -1880,7 +1891,7 @@ return [
                                 ],
                             ],
                             'power' => ['status' => 'known', 'value' => '5'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'B']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Créature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'B']]],
                         ],
@@ -1924,6 +1935,7 @@ return [
                 'name' => 'Ondefoudre',
                 'artist' => 'Caio Monteiro',
                 'card' => 'magic-bb8cccc8-e56f-42fa-a0d7-fc889b5e1c7b',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '53bda97e-e32b-4a79-af48-f8356f3d5ce1',
@@ -1957,8 +1969,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'R']]],
-                            'mana_value' => ['status' => 'known', 'value' => '1'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [['kind' => 'resource', 'symbol' => 'R', 'quantity' => '1']],
@@ -1996,6 +2008,7 @@ return [
                 'name' => 'Chandra, forgeflamme',
                 'artist' => 'Mark Winters',
                 'card' => 'magic-818f908c-9af6-4edc-bb0e-193bc830e2e4',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'bf686a2a-3d20-4ae6-be27-66b5e21b44db',
@@ -2021,7 +2034,7 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Chandra, forgeflamme']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'mana_value' => ['status' => 'known', 'value' => '7'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -2033,7 +2046,7 @@ return [
                             'loyalty' => ['status' => 'known', 'value' => '6'],
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Chandra']]],
                             'supertypes' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'légendaire']]],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'R']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Planeswalker']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'R']]],
                         ],
@@ -2097,6 +2110,7 @@ return [
                 'name' => 'Loup embusqué',
                 'artist' => 'Paolo Parente',
                 'card' => 'magic-4c48de92-e053-4af7-b936-d7ec0875e0d3',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '251bc73f-d39e-4b2b-8b52-13585e7550d6',
@@ -2130,7 +2144,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -2141,7 +2155,7 @@ return [
                             'toughness' => ['status' => 'known', 'value' => '2'],
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'loup']]],
                             'power' => ['status' => 'known', 'value' => '4'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'G']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Créature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'G']]],
                         ],
@@ -2190,6 +2204,7 @@ return [
                 'name' => 'Coup d\'abattage',
                 'artist' => 'Miro Petrov',
                 'card' => 'magic-fbfa19ca-98bb-4c7d-a04e-920a8aafb031',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'bdd8698c-83dc-40e9-9e3d-c00a077c0461',
@@ -2218,8 +2233,8 @@ return [
                                 'status' => 'known',
                                 'value' => [['language_code' => 'fr', 'text' => '« Vous n\'êtes pas le bienvenu à Skemfar. »']],
                             ],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'G']]],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -2260,6 +2275,7 @@ return [
                 'name' => 'Antienne des champions',
                 'artist' => 'Chris Rallis',
                 'card' => 'magic-f1d8e9a6-1903-4be5-8609-1009a463f393',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'a8e51f9d-53c7-454a-8642-d780fa93d39f',
@@ -2293,11 +2309,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => [
-                                'status' => 'known',
-                                'value' => [['language_code' => 'fr', 'text' => 'G'], ['language_code' => 'fr', 'text' => 'W']],
-                            ],
-                            'mana_value' => ['status' => 'known', 'value' => '2'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -2338,6 +2351,7 @@ return [
                 'name' => 'Étendard de parenté',
                 'artist' => 'Olena Richards',
                 'card' => 'magic-8c220dbd-6572-4715-aae6-dd09a4252d68',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '16c03d74-77d1-4461-84a2-eedb9bc337fb',
@@ -2364,11 +2378,12 @@ return [
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Artefact']]],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [['kind' => 'resource', 'symbol' => 'Generic', 'quantity' => '5']],
                             ],
+                            'color_identity' => ['status' => 'absent'],
                         ],
                         'blocks' => [
                             'status' => 'known',
@@ -2415,6 +2430,7 @@ return [
                 'name' => 'Fissuration',
                 'artist' => 'Jonas De Ro',
                 'card' => 'magic-f9db72dc-9a5b-48a4-a86e-7464d9a2166a',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '7714823f-fa7d-4a03-8d99-34a9a4020d76',
@@ -2448,8 +2464,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'R']]],
-                            'mana_value' => ['status' => 'known', 'value' => '2'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -2510,6 +2526,7 @@ return [
                 'name' => 'Saison de dédoublement',
                 'artist' => 'Chuck Lukacs',
                 'card' => 'magic-01546b7d-a233-4176-8843-d732074dc5b6',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'aae18e75-9e29-423a-a22f-f97c4f249d18',
@@ -2535,8 +2552,8 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Saison de dédoublement']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'G']]],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -2592,6 +2609,7 @@ return [
                 'name' => 'Cavernes du Sacrifice',
                 'artist' => 'Adam Paquette',
                 'card' => 'magic-64e29bfc-9313-4e8c-808c-bc27f6b018a6',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'eb31bbef-8b93-4051-bb74-e468297e4d36',
@@ -2617,11 +2635,8 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Cavernes du Sacrifice']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'color_identity' => [
-                                'status' => 'known',
-                                'value' => [['language_code' => 'fr', 'text' => 'B'], ['language_code' => 'fr', 'text' => 'R']],
-                            ],
-                            'mana_value' => ['status' => 'known', 'value' => '0'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Terrain']]],
                         ],
                         'blocks' => [
@@ -2727,6 +2742,7 @@ return [
                 'name' => 'Arahbo, the First Fang',
                 'artist' => 'Simon Dominic',
                 'card' => 'magic-dfec65a0-6fb6-463d-aa62-e84a427db217',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '524a5d93-26ed-436d-a437-dc9460acce98',
@@ -2760,7 +2776,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -2775,7 +2791,7 @@ return [
                             ],
                             'supertypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Legendary']]],
                             'power' => ['status' => 'known', 'value' => '2'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'W']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'W']]],
                         ],
@@ -2819,6 +2835,7 @@ return [
                 'name' => 'Armasaur Guide',
                 'artist' => 'Loïc Canavaggia',
                 'card' => 'magic-1d4e7422-2e26-49ce-beef-08f61583089a',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'c80fc380-0499-4499-8a60-c43844c02c9b',
@@ -2852,7 +2869,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -2863,7 +2880,7 @@ return [
                             'toughness' => ['status' => 'known', 'value' => '4'],
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Dinosaur']]],
                             'power' => ['status' => 'known', 'value' => '4'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'W']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'W']]],
                         ],
@@ -2912,6 +2929,7 @@ return [
                 'name' => 'Celestial Armor',
                 'artist' => 'Olena Richards',
                 'card' => 'magic-4f1b68d7-7d16-4bb1-af5f-f1708b23ca73',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '809ee8ad-1573-49e5-9e84-b7cdd29efcae',
@@ -2937,8 +2955,8 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Celestial Armor']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'W']]],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3022,6 +3040,7 @@ return [
                 'name' => 'Crystal Barricade',
                 'artist' => 'Rockey Chen',
                 'card' => 'magic-291c7abf-9d64-4ba0-ae21-e3459edc9a95',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '905d3e02-ea06-45e7-9adb-c8e7583323a2',
@@ -3050,7 +3069,7 @@ return [
                                 'status' => 'known',
                                 'value' => [['language_code' => 'en', 'text' => "\"Good as new!\"\n—Krek, daysquad captain"]],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '2'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3061,7 +3080,7 @@ return [
                             'toughness' => ['status' => 'known', 'value' => '4'],
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Wall']]],
                             'power' => ['status' => 'known', 'value' => '0'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'W']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3126,6 +3145,7 @@ return [
                 'name' => 'Arcane Epiphany',
                 'artist' => 'Andrew Mar',
                 'card' => 'magic-fe1556cc-32d0-4e51-bb15-f3fce669a5e1',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '06431793-5dfe-4cbf-990b-4bcc960d1f31',
@@ -3159,8 +3179,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3212,6 +3232,7 @@ return [
                 'name' => 'Archmage of Runes',
                 'artist' => 'Kai Carpenter',
                 'card' => 'magic-28045b32-4c1a-40e5-a15d-524d0f8fe6ec',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '334b5018-2da9-49f1-9d09-83d312ecfb02',
@@ -3245,7 +3266,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3263,7 +3284,7 @@ return [
                                 ],
                             ],
                             'power' => ['status' => 'known', 'value' => '3'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
                         ],
@@ -3312,6 +3333,7 @@ return [
                 'name' => 'Bigfin Bouncer',
                 'artist' => 'Brent Hollowell',
                 'card' => 'magic-4e473298-0b67-42b8-90a8-3bcdd73da473',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '9b1d5b76-b07e-45c6-800d-4cfce085164f',
@@ -3340,7 +3362,7 @@ return [
                                 'status' => 'known',
                                 'value' => [['language_code' => 'en', 'text' => '"You know how to swim, don\'t ya, chum?"']],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '4'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3357,7 +3379,7 @@ return [
                                 ],
                             ],
                             'power' => ['status' => 'known', 'value' => '3'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
                         ],
@@ -3391,6 +3413,7 @@ return [
                 'name' => 'Abyssal Harvester',
                 'artist' => 'Diana Franco',
                 'card' => 'magic-68cc5065-0514-4adf-885f-da554e1db00a',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'f2e0f538-5825-47e9-883c-3ec6fd5b25ea',
@@ -3424,7 +3447,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3442,7 +3465,7 @@ return [
                                 ],
                             ],
                             'power' => ['status' => 'known', 'value' => '3'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'B']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'B']]],
                         ],
@@ -3476,6 +3499,7 @@ return [
                 'name' => 'Blasphemous Edict',
                 'artist' => 'Andrew Mar',
                 'card' => 'magic-6cf50e21-0f60-4e9a-b910-ebe1bad2a29e',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '11040ecd-3153-4029-b42b-1441bc51ec34',
@@ -3509,8 +3533,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'B']]],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3567,6 +3591,7 @@ return [
                 'name' => 'Bloodthirsty Conqueror',
                 'artist' => 'Dmitry Burmak',
                 'card' => 'magic-fd505c02-c59e-476d-8e88-35da862ddc23',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'ce860ed4-a5bd-4347-9eab-dd716ea84db1',
@@ -3600,7 +3625,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3618,7 +3643,7 @@ return [
                                 ],
                             ],
                             'power' => ['status' => 'known', 'value' => '5'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'B']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'B']]],
                         ],
@@ -3662,6 +3687,7 @@ return [
                 'name' => 'Boltwave',
                 'artist' => 'Caio Monteiro',
                 'card' => 'magic-bb8cccc8-e56f-42fa-a0d7-fc889b5e1c7b',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '8d1ec351-5e70-4eb2-b590-6bff94ef8178',
@@ -3695,8 +3721,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'R']]],
-                            'mana_value' => ['status' => 'known', 'value' => '1'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [['kind' => 'resource', 'symbol' => 'R', 'quantity' => '1']],
@@ -3729,6 +3755,7 @@ return [
                 'name' => 'Chandra, Flameshaper',
                 'artist' => 'Mark Winters',
                 'card' => 'magic-818f908c-9af6-4edc-bb0e-193bc830e2e4',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'a22d21ec-0fb3-4574-a803-6442ec13167e',
@@ -3754,7 +3781,7 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Chandra, Flameshaper']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'mana_value' => ['status' => 'known', 'value' => '7'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3766,7 +3793,7 @@ return [
                             'loyalty' => ['status' => 'known', 'value' => '6'],
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Chandra']]],
                             'supertypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Legendary']]],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'R']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Planeswalker']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'R']]],
                         ],
@@ -3830,6 +3857,7 @@ return [
                 'name' => 'Ambush Wolf',
                 'artist' => 'Paolo Parente',
                 'card' => 'magic-4c48de92-e053-4af7-b936-d7ec0875e0d3',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '2903832c-318e-42ab-bf58-c682ec2f7afd',
@@ -3863,7 +3891,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3874,7 +3902,7 @@ return [
                             'toughness' => ['status' => 'known', 'value' => '2'],
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Wolf']]],
                             'power' => ['status' => 'known', 'value' => '4'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'G']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'G']]],
                         ],
@@ -3923,6 +3951,7 @@ return [
                 'name' => 'Anthem of Champions',
                 'artist' => 'Chris Rallis',
                 'card' => 'magic-f1d8e9a6-1903-4be5-8609-1009a463f393',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '42fe3a40-9cbe-4235-86f9-32576aaebba8',
@@ -3956,11 +3985,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => [
-                                'status' => 'known',
-                                'value' => [['language_code' => 'en', 'text' => 'G'], ['language_code' => 'en', 'text' => 'W']],
-                            ],
-                            'mana_value' => ['status' => 'known', 'value' => '2'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -3999,6 +4025,7 @@ return [
                 'name' => 'Banner of Kinship',
                 'artist' => 'Olena Richards',
                 'card' => 'magic-8c220dbd-6572-4715-aae6-dd09a4252d68',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'a14c16c0-4053-46b0-8fa6-be8b4a7a1c8a',
@@ -4025,11 +4052,12 @@ return [
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Artifact']]],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [['kind' => 'resource', 'symbol' => 'Generic', 'quantity' => '5']],
                             ],
+                            'color_identity' => ['status' => 'absent'],
                         ],
                         'blocks' => [
                             'status' => 'known',
@@ -4076,6 +4104,7 @@ return [
                 'name' => 'Abrade',
                 'artist' => 'Jonas De Ro',
                 'card' => 'magic-f9db72dc-9a5b-48a4-a86e-7464d9a2166a',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '548947dc-a5ca-43b5-9531-bcef20fa4ae5',
@@ -4109,8 +4138,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'R']]],
-                            'mana_value' => ['status' => 'known', 'value' => '2'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -4163,6 +4192,7 @@ return [
                 'name' => 'Bloodfell Caves',
                 'artist' => 'Adam Paquette',
                 'card' => 'magic-64e29bfc-9313-4e8c-808c-bc27f6b018a6',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '8b90dc92-cb66-41d9-89f9-2b6e3cfc8082',
@@ -4188,11 +4218,8 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Bloodfell Caves']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'color_identity' => [
-                                'status' => 'known',
-                                'value' => [['language_code' => 'en', 'text' => 'B'], ['language_code' => 'en', 'text' => 'R']],
-                            ],
-                            'mana_value' => ['status' => 'known', 'value' => '0'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Land']]],
                         ],
                         'blocks' => [
@@ -4241,6 +4268,7 @@ return [
                 'artist' => 'Kev Walker',
                 'card' => 'magic-68954295-54e3-4303-a6bc-fc4547a4e3a3',
                 'group' => 'magic-fdn-llanowar-elves',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '6a0b230b-d391-4998-a3f7-7b158a0ec2cd',
@@ -4274,7 +4302,7 @@ return [
                                     ],
                                 ],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '1'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [['kind' => 'resource', 'symbol' => 'G', 'quantity' => '1']],
@@ -4285,7 +4313,7 @@ return [
                                 'value' => [['language_code' => 'en', 'text' => 'Elf'], ['language_code' => 'en', 'text' => 'Druid']],
                             ],
                             'power' => ['status' => 'known', 'value' => '1'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'G']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'G']]],
                         ],
@@ -4312,6 +4340,7 @@ return [
                 'artist' => 'Hisashi Momose',
                 'card' => 'magic-68954295-54e3-4303-a6bc-fc4547a4e3a3',
                 'group' => 'magic-fdn-llanowar-elves',
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'cd43a84a-cde2-48f8-b6ab-1ec023c9e0c3',
@@ -4337,7 +4366,7 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Llanowar Elves']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'mana_value' => ['status' => 'known', 'value' => '1'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [['kind' => 'resource', 'symbol' => 'G', 'quantity' => '1']],
@@ -4348,7 +4377,7 @@ return [
                                 'value' => [['language_code' => 'en', 'text' => 'Elf'], ['language_code' => 'en', 'text' => 'Druid']],
                             ],
                             'power' => ['status' => 'known', 'value' => '1'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'G']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'G']]],
                         ],
@@ -4439,6 +4468,7 @@ return [
                 'artist' => 'Nils Hamm',
                 'card' => 'magic-edd531b9-f615-4399-8c8c-1c5e18c4acbf',
                 'references' => [['type' => 'collector-number', 'value' => '51b', 'namespace' => 'ISD', 'denominator' => '264']],
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '11bf83bb-c95b-4b4f-9a56-ce7a1816307a',
@@ -4471,7 +4501,7 @@ return [
                                     ],
                                     'subtitle' => ['status' => 'absent'],
                                     'flavor_text' => ['status' => 'absent'],
-                                    'mana_value' => ['status' => 'known', 'value' => '1'],
+                                    'mana_value' => ['status' => 'absent'],
                                     'mana_cost' => [
                                         'status' => 'known',
                                         'value' => [['kind' => 'resource', 'symbol' => 'U', 'quantity' => '1']],
@@ -4485,7 +4515,7 @@ return [
                                         ],
                                     ],
                                     'power' => ['status' => 'known', 'value' => '1'],
-                                    'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
+                                    'color_identity' => ['status' => 'absent'],
                                     'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                                     'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
                                 ],
@@ -4531,7 +4561,7 @@ return [
                                             ],
                                         ],
                                     ],
-                                    'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
+                                    'color_identity' => ['status' => 'absent'],
                                     'power' => ['status' => 'known', 'value' => '3'],
                                     'toughness' => ['status' => 'known', 'value' => '2'],
                                     'subtypes' => [
@@ -4543,6 +4573,7 @@ return [
                                     ],
                                     'types' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'Creature']]],
                                     'colors' => ['status' => 'known', 'value' => [['language_code' => 'en', 'text' => 'U']]],
+                                    'mana_value' => ['status' => 'absent'],
                                 ],
                                 'blocks' => [
                                     'status' => 'known',
@@ -4576,6 +4607,7 @@ return [
                 'name' => 'Himmlischer Harnisch',
                 'artist' => 'Olena Richards',
                 'card' => 'magic-4f1b68d7-7d16-4bb1-af5f-f1708b23ca73',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '94cc3baf-77d3-4a73-bbc0-76f4e27602c0',
@@ -4601,8 +4633,8 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'de', 'text' => 'Himmlischer Harnisch']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'de', 'text' => 'W']]],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -4697,6 +4729,7 @@ return [
                 'name' => 'Epifanía arcana',
                 'artist' => 'Andrew Mar',
                 'card' => 'magic-fe1556cc-32d0-4e51-bb15-f3fce669a5e1',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '8f3cddc4-4556-4b15-99cb-3877ba35fd40',
@@ -4730,8 +4763,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'es', 'text' => 'U']]],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -4791,6 +4824,7 @@ return [
                 'name' => 'Onda Elettrostatica',
                 'artist' => 'Caio Monteiro',
                 'card' => 'magic-bb8cccc8-e56f-42fa-a0d7-fc889b5e1c7b',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'ee237fc0-32e3-494b-bd99-865c80faf4c4',
@@ -4824,8 +4858,8 @@ return [
                                     ],
                                 ],
                             ],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'it', 'text' => 'R']]],
-                            'mana_value' => ['status' => 'known', 'value' => '1'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [['kind' => 'resource', 'symbol' => 'R', 'quantity' => '1']],
@@ -4872,6 +4906,7 @@ return [
                 'name' => '整炎師、チャンドラ',
                 'artist' => 'Mark Winters',
                 'card' => 'magic-818f908c-9af6-4edc-bb0e-193bc830e2e4',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'c912db6f-d4e4-4e34-92a8-881b3a0473aa',
@@ -4897,8 +4932,8 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => '整炎師、チャンドラ']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => 'R']]],
-                            'mana_value' => ['status' => 'known', 'value' => '7'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -4973,6 +5008,7 @@ return [
                 'name' => '血に飢えた征服者',
                 'artist' => 'Dmitry Burmak',
                 'card' => 'magic-fd505c02-c59e-476d-8e88-35da862ddc23',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '10b08f22-82d8-42f3-af4b-6da9d4018713',
@@ -5001,7 +5037,7 @@ return [
                                 'status' => 'known',
                                 'value' => [['language_code' => 'ja', 'text' => '「この街にはかくも絶品の血が溢れている。その雫、一滴たりとも零さず、我が飲み干そう。」']],
                             ],
-                            'mana_value' => ['status' => 'known', 'value' => '5'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -5016,7 +5052,7 @@ return [
                                 'value' => [['language_code' => 'ja', 'text' => '吸血鬼'], ['language_code' => 'ja', 'text' => '騎士']],
                             ],
                             'power' => ['status' => 'known', 'value' => '5'],
-                            'color_identity' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => 'B']]],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => 'クリーチャー']]],
                             'colors' => ['status' => 'known', 'value' => [['language_code' => 'ja', 'text' => 'B']]],
                         ],
@@ -5066,6 +5102,7 @@ return [
                 'name' => '아브잔의 지배력',
                 'artist' => 'Mark Winters',
                 'card' => 'magic-3b7d4206-0d88-407b-ace5-d5d28881bf95',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '112e03d4-ed93-458b-8794-ce9cd7f7b74d',
@@ -5091,15 +5128,8 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'ko', 'text' => '아브잔의 지배력']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'color_identity' => [
-                                'status' => 'known',
-                                'value' => [
-                                    ['language_code' => 'ko', 'text' => 'B'],
-                                    ['language_code' => 'ko', 'text' => 'G'],
-                                    ['language_code' => 'ko', 'text' => 'W'],
-                                ],
-                            ],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -5172,6 +5202,7 @@ return [
                 'name' => 'Abominação de Gudul',
                 'artist' => 'Erica Yang',
                 'card' => 'magic-3d98af5f-7a0b-4a5a-b3e4-f3c9d150c993',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '07716bea-8896-40c3-8da5-3f249f251a36',
@@ -5197,7 +5228,7 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'pt', 'text' => 'Abominação de Gudul']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'mana_value' => ['status' => 'known', 'value' => '6'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -5210,14 +5241,7 @@ return [
                             'toughness' => ['status' => 'known', 'value' => '4'],
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'pt', 'text' => 'Horror']]],
                             'power' => ['status' => 'known', 'value' => '3'],
-                            'color_identity' => [
-                                'status' => 'known',
-                                'value' => [
-                                    ['language_code' => 'pt', 'text' => 'B'],
-                                    ['language_code' => 'pt', 'text' => 'G'],
-                                    ['language_code' => 'pt', 'text' => 'U'],
-                                ],
-                            ],
+                            'color_identity' => ['status' => 'absent'],
                             'types' => ['status' => 'known', 'value' => [['language_code' => 'pt', 'text' => 'Criatura']]],
                             'colors' => [
                                 'status' => 'known',
@@ -5289,6 +5313,7 @@ return [
                 'name' => 'Возвышение Абзана',
                 'artist' => 'Mark Winters',
                 'card' => 'magic-3b7d4206-0d88-407b-ace5-d5d28881bf95',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '9c3911e3-c9f7-4c07-9662-629d39a2bbbb',
@@ -5314,15 +5339,8 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'ru', 'text' => 'Возвышение Абзана']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'color_identity' => [
-                                'status' => 'known',
-                                'value' => [
-                                    ['language_code' => 'ru', 'text' => 'B'],
-                                    ['language_code' => 'ru', 'text' => 'G'],
-                                    ['language_code' => 'ru', 'text' => 'W'],
-                                ],
-                            ],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -5395,6 +5413,7 @@ return [
                 'name' => '谷渡憎恨兽',
                 'artist' => 'Erica Yang',
                 'card' => 'magic-3d98af5f-7a0b-4a5a-b3e4-f3c9d150c993',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => '8de1c511-069b-479a-b03a-fd97998892f2',
@@ -5421,15 +5440,8 @@ return [
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
                             'subtypes' => ['status' => 'known', 'value' => [['language_code' => 'zh-Hans', 'text' => '惊惧兽']]],
-                            'color_identity' => [
-                                'status' => 'known',
-                                'value' => [
-                                    ['language_code' => 'zh-Hans', 'text' => 'B'],
-                                    ['language_code' => 'zh-Hans', 'text' => 'G'],
-                                    ['language_code' => 'zh-Hans', 'text' => 'U'],
-                                ],
-                            ],
-                            'mana_value' => ['status' => 'known', 'value' => '6'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [
@@ -5509,6 +5521,7 @@ return [
                 'name' => '阿布贊霸權',
                 'artist' => 'Mark Winters',
                 'card' => 'magic-3b7d4206-0d88-407b-ace5-d5d28881bf95',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'scryfall',
                     'identifier' => 'f563a566-1d18-4370-bd80-7459a2049a94',
@@ -5534,15 +5547,8 @@ return [
                             'name' => ['status' => 'known', 'value' => [['language_code' => 'zh-Hant', 'text' => '阿布贊霸權']]],
                             'subtitle' => ['status' => 'absent'],
                             'flavor_text' => ['status' => 'absent'],
-                            'color_identity' => [
-                                'status' => 'known',
-                                'value' => [
-                                    ['language_code' => 'zh-Hant', 'text' => 'B'],
-                                    ['language_code' => 'zh-Hant', 'text' => 'G'],
-                                    ['language_code' => 'zh-Hant', 'text' => 'W'],
-                                ],
-                            ],
-                            'mana_value' => ['status' => 'known', 'value' => '3'],
+                            'color_identity' => ['status' => 'absent'],
+                            'mana_value' => ['status' => 'absent'],
                             'mana_cost' => [
                                 'status' => 'known',
                                 'value' => [

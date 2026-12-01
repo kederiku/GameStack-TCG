@@ -223,6 +223,98 @@ class RealCardManifestTest extends TestCase
         $this->assertContains(['type' => 'source-variant', 'value' => 'endfynwn4n10gzq', 'namespace' => 'tcgdex'], $oddish['references'] ?? []);
     }
 
+    public function test_only_source_attested_finishes_have_a_catalogue_trait(): void
+    {
+        $totals = ['attested' => 0, 'unrecorded' => 0];
+        foreach (RealCardManifest::load()['batches'] as $batch) {
+            foreach ($batch['printings'] as $key => $printing) {
+                if (isset($printing['source_identity']['finish'])) {
+                    $this->assertNotEmpty($printing['traits']['finish'] ?? null, $key);
+                    $totals['attested']++;
+                } else {
+                    $this->assertArrayNotHasKey('finish', $printing['traits'] ?? [], $key);
+                    $totals['unrecorded']++;
+                }
+            }
+        }
+        $this->assertSame(['attested' => 397, 'unrecorded' => 203], $totals);
+        $this->assertSame('Poké Ball Reverse Holo', $this->realPrinting('pokemon-japanese-151-ja-tcgdex-sv2a-001')['traits']['finish']);
+        $this->assertSame('Illustration Rare Holo', $this->realPrinting('pokemon-international-obsidian-flames-fr-tcgdex-sv03-202')['traits']['finish']);
+        $this->assertSame('Inkwash Foil', $this->realPrinting('lorcana-first-chapter-fr-208')['traits']['finish']);
+    }
+
+    #[TestWith([52, 'Magie Continue', 'Continuous Spell'])]
+    #[TestWith([53, 'Magie Continue', 'Continuous Spell'])]
+    #[TestWith([54, 'Magie Continue', 'Continuous Spell'])]
+    #[TestWith([57, 'Magie Jeu-Rapide', 'Quick-Play Spell'])]
+    #[TestWith([61, 'Magie Jeu-Rapide', 'Quick-Play Spell'])]
+    #[TestWith([65, 'Magie de Terrain', 'Field Spell'])]
+    public function test_french_spell_symbols_are_transcribed_in_the_face_language(int $number, string $printed, string $reference): void
+    {
+        $key = 'yu-gi-oh-tcg-darkwing-blast-fr-otk-dabl-'.$number;
+        $batch = $this->realBatch($key);
+        $printing = $batch['printings'][$key];
+
+        $this->assertSame(['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => $printed]]], $printing['observation']['snapshot']['fields']['category']);
+        $this->assertSame($reference, $batch['definitions'][$printing['card']]['fields']['category']);
+    }
+
+    public function test_magic_computed_values_stay_in_the_definition_and_costs_stay_on_the_printed_face(): void
+    {
+        $land = 'magic-international-foundations-en-8b90dc92-cb66-41d9-89f9-2b6e3cfc8082';
+        $spell = 'magic-international-foundations-fr-e5f2053d-c8e1-4063-81d6-a6e2fa70752f';
+        foreach ([[$land, '0', ['B', 'R']], [$spell, '3', ['W']]] as [$key, $value, $identity]) {
+            $batch = $this->realBatch($key);
+            $printing = $batch['printings'][$key];
+            $fields = $batch['definitions'][$printing['card']]['fields'];
+            $this->assertSame($value, $fields['mana_value']);
+            $this->assertSame($identity, $fields['color_identity']);
+        }
+        $this->assertArrayNotHasKey('mana_cost', $this->realPrinting($land)['observation']['snapshot']['fields']);
+        $this->assertSame(['status' => 'known', 'value' => [
+            ['kind' => 'resource', 'symbol' => 'Generic', 'quantity' => '2'],
+            ['kind' => 'resource', 'symbol' => 'W', 'quantity' => '1'],
+        ]], $this->realPrinting($spell)['observation']['snapshot']['fields']['mana_cost']);
+
+        $delver = $this->realPrinting('magic-international-innistrad-en-11bf83bb-c95b-4b4f-9a56-ce7a1816307a');
+        $this->assertSame(['status' => 'known', 'value' => [['kind' => 'resource', 'symbol' => 'U', 'quantity' => '1']]], reset($delver['faces']['front'])['snapshot']['fields']['mana_cost']);
+        $this->assertArrayNotHasKey('mana_cost', reset($delver['faces']['back'])['snapshot']['fields']);
+
+        $counts = ['mana_value' => 0, 'color_identity' => 0];
+        foreach (RealCardManifest::load()['batches'] as $batch) {
+            if ($batch['parent'][0] !== 'magic') {
+                continue;
+            }
+            foreach ($batch['printings'] as $key => $printing) {
+                foreach ($printing['faces'] ?? ['front' => [$printing['observation']]] as $face => $placements) {
+                    $fields = reset($placements)['snapshot']['fields'];
+                    foreach (array_keys($counts) as $field) {
+                        $this->assertSame(['status' => 'absent'], $fields[$field] ?? null, "$key/$face/$field");
+                        $counts[$field]++;
+                    }
+                }
+            }
+        }
+        $this->assertSame(['mana_value' => 51, 'color_identity' => 51], $counts);
+    }
+
+    public function test_luke_prints_power_and_hp_on_both_leader_faces(): void
+    {
+        $luke = $this->realPrinting('star-wars-unlimited-spark-of-rebellion-fr-9');
+        foreach (['front', 'back'] as $face) {
+            $fields = reset($luke['faces'][$face])['snapshot']['fields'];
+            $this->assertSame(['status' => 'known', 'value' => '4'], $fields['power'] ?? null, $face);
+            $this->assertSame(['status' => 'known', 'value' => 7], $fields['hp'] ?? null, $face);
+        }
+    }
+
+    public function test_rejects_a_trait_dimension_missing_from_the_catalogue(): void
+    {
+        $manifest = $this->manifest();
+        $manifest['batches'][0]['printings']['synthetic-card-ja']['traits'] = ['finsh' => 'Foil'];
+        $this->assertInvalid(self::PRINTING.'.traits', $manifest);
+    }
+
     public function test_rejects_duplicate_physical_identity_even_when_keys_differ(): void
     {
         $manifest = $this->manifest();

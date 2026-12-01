@@ -874,6 +874,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-04-c',
                 'rarity' => 'Commun',
                 'artist' => 'Zero Wen',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_04_C',
@@ -955,6 +956,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-05-c',
                 'rarity' => 'Commun',
                 'artist' => 'Damian Audino',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_05_C',
@@ -1042,6 +1044,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-06-c',
                 'rarity' => 'Commun',
                 'artist' => 'Edward Cheekokseang',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_06_C',
@@ -1129,6 +1132,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-07-c',
                 'rarity' => 'Commun',
                 'artist' => 'Fahmi Fauzi',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_07_C',
@@ -1216,6 +1220,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-08-c',
                 'rarity' => 'Commun',
                 'artist' => 'Anh Tung',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_08_C',
@@ -1300,6 +1305,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-09-c',
                 'rarity' => 'Commun',
                 'artist' => 'Anh Tung',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_09_C',
@@ -1384,6 +1390,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-10-c',
                 'rarity' => 'Commun',
                 'artist' => 'Khoa Viet',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_10_C',
@@ -1452,6 +1459,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-11-c',
                 'rarity' => 'Commun',
                 'artist' => 'Taras Susak',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_11_C',
@@ -1517,6 +1525,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-12-c',
                 'rarity' => 'Commun',
                 'artist' => 'Anh Tung',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_12_C',
@@ -1593,6 +1602,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-14-c',
                 'rarity' => 'Commun',
                 'artist' => 'Taras Susak',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_14_C',
@@ -1669,6 +1679,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-15-c',
                 'rarity' => 'Commun',
                 'artist' => 'HuoMiao Studio',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_15_C',
@@ -1753,6 +1764,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-16-c',
                 'rarity' => 'Commun',
                 'artist' => 'Anh Tung',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_16_C',
@@ -1837,6 +1849,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-17-c',
                 'rarity' => 'Commun',
                 'artist' => 'Taras Susak',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_17_C',
@@ -1921,6 +1934,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-18-c',
                 'rarity' => 'Commun',
                 'artist' => 'Zero Wen',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_18_C',
@@ -2000,6 +2014,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-19-c',
                 'rarity' => 'Commun',
                 'artist' => 'Taras Susak',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_19_C',
@@ -2079,6 +2094,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-20-c',
                 'rarity' => 'Commun',
                 'artist' => 'HuoMiao Studio',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_20_C',
@@ -2152,6 +2168,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-21-c',
                 'rarity' => 'Commun',
                 'artist' => 'HuoMiao Studio',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_21_C',
@@ -2225,6 +2242,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-22-c',
                 'rarity' => 'Commun',
                 'artist' => 'Damian Audino',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_22_C',
@@ -2306,6 +2324,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-23-c',
                 'rarity' => 'Commun',
                 'artist' => 'HuoMiao Studio',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_23_C',
@@ -2379,6 +2398,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-04-r1',
                 'rarity' => 'Rare',
                 'artist' => 'Zero Wen',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_04_R1',
@@ -2735,6 +2755,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-04-c',
                 'rarity' => 'Common',
                 'artist' => 'Zael',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_04_C',
@@ -2820,6 +2841,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-05-c',
                 'rarity' => 'Common',
                 'artist' => 'HuoMiao Studio',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_05_C',
@@ -2904,6 +2926,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-06-c',
                 'rarity' => 'Common',
                 'artist' => 'Anh Tung',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_06_C',
@@ -2983,6 +3006,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-07-c',
                 'rarity' => 'Common',
                 'artist' => 'Nestor Papatriantafyllou',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_07_C',
@@ -3073,6 +3097,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-08-c',
                 'rarity' => 'Common',
                 'artist' => 'HuoMiao Studio',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_08_C',
@@ -3144,6 +3169,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-09-c',
                 'rarity' => 'Common',
                 'artist' => 'Nestor Papatriantafyllou',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_09_C',
@@ -3215,6 +3241,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-10-c',
                 'rarity' => 'Common',
                 'artist' => 'Zero Wen',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_10_C',
@@ -3296,6 +3323,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-11-c',
                 'rarity' => 'Common',
                 'artist' => 'Atanas Lozanski',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_11_C',
@@ -3370,6 +3398,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-12-c',
                 'rarity' => 'Common',
                 'artist' => 'Edward Cheekokseang',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_12_C',
@@ -3454,6 +3483,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-13-c',
                 'rarity' => 'Common',
                 'artist' => 'Taras Susak',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_13_C',
@@ -3533,6 +3563,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-14-c',
                 'rarity' => 'Common',
                 'artist' => 'Nestor Papatriantafyllou',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_14_C',
@@ -3632,6 +3663,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-15-c',
                 'rarity' => 'Common',
                 'artist' => 'Ba Vo',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_15_C',
@@ -3711,6 +3743,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-16-c',
                 'rarity' => 'Common',
                 'artist' => 'Taras Susak',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_16_C',
@@ -3787,6 +3820,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-17-c',
                 'rarity' => 'Common',
                 'artist' => 'Fahmi Fauzi',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_17_C',
@@ -3863,6 +3897,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-18-c',
                 'rarity' => 'Common',
                 'artist' => 'Gael Giudicelli',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_18_C',
@@ -3947,6 +3982,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-19-c',
                 'rarity' => 'Common',
                 'artist' => 'Zero Wen',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_19_C',
@@ -4020,6 +4056,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-20-c',
                 'rarity' => 'Common',
                 'artist' => 'Fahmi Fauzi',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_20_C',
@@ -4101,6 +4138,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-21-c',
                 'rarity' => 'Common',
                 'artist' => 'HuoMiao Studio',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_21_C',
@@ -4177,6 +4215,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-22-c',
                 'rarity' => 'Common',
                 'artist' => 'Nestor Papatriantafyllou',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_22_C',
@@ -4253,6 +4292,7 @@ return [
                 'card' => 'altered-alt-core-b-ax-04-c',
                 'rarity' => 'Common',
                 'artist' => 'Zero Wen',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_AX_04_C',
@@ -4343,6 +4383,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-04-c',
                 'rarity' => 'Common',
                 'artist' => 'Zael',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_04_C',
@@ -4428,6 +4469,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-05-c',
                 'rarity' => 'Common',
                 'artist' => 'HuoMiao Studio',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_05_C',
@@ -4512,6 +4554,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-06-c',
                 'rarity' => 'Common',
                 'artist' => 'Anh Tung',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_06_C',
@@ -4591,6 +4634,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-07-c',
                 'rarity' => 'Common',
                 'artist' => 'Nestor Papatriantafyllou',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_07_C',
@@ -4683,6 +4727,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-08-c',
                 'rarity' => 'Common',
                 'artist' => 'HuoMiao Studio',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_08_C',
@@ -4752,6 +4797,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-09-c',
                 'rarity' => 'Common',
                 'artist' => 'Nestor Papatriantafyllou',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_09_C',
@@ -4823,6 +4869,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-10-c',
                 'rarity' => 'Common',
                 'artist' => 'Zero Wen',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_10_C',
@@ -4917,6 +4964,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-11-c',
                 'rarity' => 'Common',
                 'artist' => 'Atanas Lozanski',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_11_C',
@@ -4991,6 +5039,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-12-c',
                 'rarity' => 'Common',
                 'artist' => 'Edward Cheekokseang',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_12_C',
@@ -5075,6 +5124,7 @@ return [
                 'card' => 'altered-alt-core-b-yz-13-c',
                 'rarity' => 'Common',
                 'artist' => 'Taras Susak',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'altered',
                     'identifier' => 'ALT_CORE_B_YZ_13_C',

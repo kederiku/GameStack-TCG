@@ -9,6 +9,7 @@ use App\Support\Cards\CardProfile;
 use App\Support\Cards\CardProfileRegistry;
 use App\Support\Cards\CardProfileRules;
 use App\Support\Cards\CardStructuredData;
+use App\Support\Cards\CardTraitDimensions;
 use App\Support\Catalog\CatalogRules;
 use Closure;
 use Illuminate\Support\Facades\Validator;
@@ -271,7 +272,7 @@ final class RealCardManifest
             'card' => ['sometimes', 'required', ...self::KEY],
             'group' => ['sometimes', 'required', ...self::KEY],
             'object_type' => ['sometimes', 'required', 'string', Rule::in(CardPrinting::OBJECT_TYPES)],
-            'traits' => ['sometimes', 'array'],
+            'traits' => ['sometimes', 'array:'.implode(',', array_keys(CardTraitDimensions::all()))],
             'traits.*' => ['required', ...self::TEXT],
             'source_identity' => ['required', 'array:provider,identifier,language_code,release,illustration,finish'],
             'source_identity.provider' => ['required', ...self::KEY],

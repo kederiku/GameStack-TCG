@@ -710,6 +710,7 @@ return [
                 'name' => 'Mystherbe',
                 'artist' => 'Midori Harada',
                 'card' => 'pokemon-obsidian-flames-001',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-001',
@@ -817,6 +818,7 @@ return [
                 'name' => 'Joliflor',
                 'artist' => 'sui',
                 'card' => 'pokemon-obsidian-flames-003',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-003',
@@ -941,6 +943,7 @@ return [
                 'name' => 'Caratroc',
                 'artist' => 'Kurata So',
                 'card' => 'pokemon-obsidian-flames-005',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-005',
@@ -1070,6 +1073,7 @@ return [
                 'name' => 'Maskadra',
                 'artist' => 'Haru Akasaka',
                 'card' => 'pokemon-obsidian-flames-007',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-007',
@@ -1189,6 +1193,7 @@ return [
                 'name' => 'Trompignon',
                 'artist' => 'You Iribi',
                 'card' => 'pokemon-obsidian-flames-009',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-009',
@@ -1307,6 +1312,7 @@ return [
                 'name' => 'Desséliande',
                 'artist' => 'Anesaki Dynamic',
                 'card' => 'pokemon-obsidian-flames-012',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-012',
@@ -1432,6 +1438,7 @@ return [
                 'name' => 'Archéduc-ex',
                 'artist' => 'PLANETA Mochizuki',
                 'card' => 'pokemon-obsidian-flames-015',
+                'traits' => ['finish' => 'Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-015',
@@ -1569,6 +1576,7 @@ return [
                 'name' => 'Pimito',
                 'artist' => 'Shin Nagasawa',
                 'card' => 'pokemon-obsidian-flames-023',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-023',
@@ -1669,6 +1677,7 @@ return [
                 'name' => 'Salamèche',
                 'artist' => 'DOM',
                 'card' => 'pokemon-obsidian-flames-026',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-026',
@@ -1769,6 +1778,7 @@ return [
                 'name' => 'Funécire',
                 'artist' => 'Nagomi Nijo',
                 'card' => 'pokemon-obsidian-flames-036',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-036',
@@ -1871,6 +1881,7 @@ return [
                 'name' => 'Grenousse',
                 'artist' => 'Atsuya Uki',
                 'card' => 'pokemon-obsidian-flames-056',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-056',
@@ -1973,6 +1984,7 @@ return [
                 'name' => 'Anchwatt',
                 'artist' => 'Kagemaru Himeno',
                 'card' => 'pokemon-obsidian-flames-067',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-067',
@@ -2084,6 +2096,7 @@ return [
                 'artist' => 'kurumitsu',
                 'card' => 'pokemon-obsidian-flames-080',
                 'group' => 'pokemon-obf-cleffa',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-080',
@@ -2183,6 +2196,7 @@ return [
                 'name' => 'Mentali',
                 'artist' => 'Cona Nitanda',
                 'card' => 'pokemon-obsidian-flames-086',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-086',
@@ -2311,6 +2325,7 @@ return [
                 'name' => 'Airmure',
                 'artist' => 'Takeshi Nakamura',
                 'card' => 'pokemon-obsidian-flames-142',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-142',
@@ -2431,6 +2446,7 @@ return [
                 'name' => 'Pepper',
                 'artist' => 'GIDORA',
                 'card' => 'pokemon-obsidian-flames-186',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-186',
@@ -2534,6 +2550,7 @@ return [
                 'artist' => 'HYOGONOSUKE',
                 'card' => 'pokemon-obsidian-flames-080',
                 'group' => 'pokemon-obf-cleffa',
+                'traits' => ['finish' => 'Illustration Rare Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-202',
@@ -2634,6 +2651,7 @@ return [
                 'name' => 'Dracaufeu-ex',
                 'artist' => 'AKIRA EGAWA',
                 'card' => 'pokemon-obsidian-flames-223',
+                'traits' => ['finish' => 'Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-223',
@@ -2810,6 +2828,7 @@ return [
                 'name' => 'Oddish',
                 'artist' => 'Midori Harada',
                 'card' => 'pokemon-obsidian-flames-001',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-001',
@@ -2914,6 +2933,7 @@ return [
                 'name' => 'Bellossom',
                 'artist' => 'sui',
                 'card' => 'pokemon-obsidian-flames-003',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-003',
@@ -3035,6 +3055,7 @@ return [
                 'name' => 'Shuckle',
                 'artist' => 'Kurata So',
                 'card' => 'pokemon-obsidian-flames-005',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-005',
@@ -3158,6 +3179,7 @@ return [
                 'name' => 'Masquerain',
                 'artist' => 'Haru Akasaka',
                 'card' => 'pokemon-obsidian-flames-007',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-007',
@@ -3277,6 +3299,7 @@ return [
                 'name' => 'Foongus',
                 'artist' => 'You Iribi',
                 'card' => 'pokemon-obsidian-flames-009',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-009',
@@ -3395,6 +3418,7 @@ return [
                 'name' => 'Trevenant',
                 'artist' => 'Anesaki Dynamic',
                 'card' => 'pokemon-obsidian-flames-012',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-012',
@@ -3517,6 +3541,7 @@ return [
                 'name' => 'Decidueye ex',
                 'artist' => 'PLANETA Mochizuki',
                 'card' => 'pokemon-obsidian-flames-015',
+                'traits' => ['finish' => 'Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-015',
@@ -3648,6 +3673,7 @@ return [
                 'name' => 'Capsakid',
                 'artist' => 'Shin Nagasawa',
                 'card' => 'pokemon-obsidian-flames-023',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-023',
@@ -3748,6 +3774,7 @@ return [
                 'name' => 'Charmander',
                 'artist' => 'DOM',
                 'card' => 'pokemon-obsidian-flames-026',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-026',
@@ -3845,6 +3872,7 @@ return [
                 'name' => 'Litwick',
                 'artist' => 'Nagomi Nijo',
                 'card' => 'pokemon-obsidian-flames-036',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-036',
@@ -3947,6 +3975,7 @@ return [
                 'name' => 'Froakie',
                 'artist' => 'Atsuya Uki',
                 'card' => 'pokemon-obsidian-flames-056',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-056',
@@ -4046,6 +4075,7 @@ return [
                 'name' => 'Tynamo',
                 'artist' => 'Kagemaru Himeno',
                 'card' => 'pokemon-obsidian-flames-067',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-067',
@@ -4154,6 +4184,7 @@ return [
                 'artist' => 'kurumitsu',
                 'card' => 'pokemon-obsidian-flames-080',
                 'group' => 'pokemon-obf-cleffa',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-080',
@@ -4250,6 +4281,7 @@ return [
                 'name' => 'Espeon',
                 'artist' => 'Cona Nitanda',
                 'card' => 'pokemon-obsidian-flames-086',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-086',
@@ -4378,6 +4410,7 @@ return [
                 'name' => 'Skarmory',
                 'artist' => 'Takeshi Nakamura',
                 'card' => 'pokemon-obsidian-flames-142',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-142',
@@ -4498,6 +4531,7 @@ return [
                 'name' => 'Arven',
                 'artist' => 'GIDORA',
                 'card' => 'pokemon-obsidian-flames-186',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-186',
@@ -4598,6 +4632,7 @@ return [
                 'artist' => 'HYOGONOSUKE',
                 'card' => 'pokemon-obsidian-flames-080',
                 'group' => 'pokemon-obf-cleffa',
+                'traits' => ['finish' => 'Illustration Rare Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-202',
@@ -4695,6 +4730,7 @@ return [
                 'name' => 'Charizard ex',
                 'artist' => 'AKIRA EGAWA',
                 'card' => 'pokemon-obsidian-flames-223',
+                'traits' => ['finish' => 'Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-223',
@@ -4855,6 +4891,7 @@ return [
                 'name' => 'Myrapla',
                 'artist' => 'Midori Harada',
                 'card' => 'pokemon-obsidian-flames-001',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-001',
@@ -4953,6 +4990,7 @@ return [
                 'name' => 'Oddish',
                 'artist' => 'Midori Harada',
                 'card' => 'pokemon-obsidian-flames-001',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-001',
@@ -5051,6 +5089,7 @@ return [
                 'name' => 'Oddish',
                 'artist' => 'Midori Harada',
                 'card' => 'pokemon-obsidian-flames-001',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-001',
@@ -5152,6 +5191,7 @@ return [
                 'name' => 'Oddish',
                 'artist' => 'Midori Harada',
                 'card' => 'pokemon-obsidian-flames-001',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv03-001',
@@ -5283,6 +5323,7 @@ return [
                 'name' => 'Caterpie',
                 'artist' => 'Shimaris Yukichi',
                 'card' => 'pokemon-journey-together-001',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:sv09-001',
@@ -5371,6 +5412,7 @@ return [
                 'name' => 'フシギダネ',
                 'artist' => 'Yuu Nishida',
                 'card' => 'pokemon-151-001',
+                'traits' => ['finish' => 'Poké Ball Reverse Holo'],
                 'source_identity' => [
                     'provider' => 'tcgdex',
                     'identifier' => 'tcgdex:SV2a-001',
@@ -5453,6 +5495,7 @@ return [
                 'name' => '이상해씨',
                 'artist' => 'Yuu Nishida',
                 'card' => 'pokemon-151-001',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'cardcorpus',
                     'identifier' => 'cardcorpus:korean/pokemon-card-151:001:plain',
@@ -5548,6 +5591,7 @@ return [
                 'name' => '妙蛙種子',
                 'artist' => 'Yuu Nishida',
                 'card' => 'pokemon-151-001',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'cardcorpus',
                     'identifier' => 'cardcorpus:zh-hant/pokemon-card-151:001:plain',
@@ -5643,6 +5687,7 @@ return [
                 'name' => '妙蛙种子',
                 'artist' => 'Yuu Nishida',
                 'card' => 'pokemon-151-001',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'cardcorpus',
                     'identifier' => 'cardcorpus:zh-hans/collect-151:001:non-holo',
@@ -5764,6 +5809,7 @@ return [
                 'name' => 'สแนชอาร์ม',
                 'artist' => 'inose yukie',
                 'card' => 'pokemon-151-153',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'cardcorpus',
                     'identifier' => 'cardcorpus:thai/pokemon-card-151:153:plain',
@@ -5860,6 +5906,7 @@ return [
                 'name' => 'Bulbasaur',
                 'artist' => 'Yuu Nishida',
                 'card' => 'pokemon-151-001',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'cardcorpus',
                     'identifier' => 'cardcorpus:indonesian/pokemon-card-151:001:plain',
@@ -5976,6 +6023,7 @@ return [
                 'name' => 'Drankje',
                 'artist' => 'Keiji Kinebuchi',
                 'card' => 'pokemon-base-set-94',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'cardcorpus',
                     'identifier' => 'cardcorpus:dutch/base-set:94:unlimited-non-holo',
@@ -6073,6 +6121,7 @@ return [
                 'name' => 'Szybka piłka',
                 'artist' => 'Ryo Ueda',
                 'card' => 'pokemon-mysterious-treasures-114',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'cardcorpus',
                     'identifier' => 'cardcorpus:polish/mysterious-treasures:114:non-holo',
@@ -6176,6 +6225,7 @@ return [
                 'name' => 'Переработка Энергии',
                 'artist' => 'Toyste Beach',
                 'card' => 'pokemon-ancient-origins-72',
+                'traits' => ['finish' => 'Non-Holo'],
                 'source_identity' => [
                     'provider' => 'cardcorpus',
                     'identifier' => 'cardcorpus:russian/ancient-origins:72:non-holo',

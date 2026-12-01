@@ -495,6 +495,7 @@ return [
                 'name' => 'Cell Block Guard',
                 'artist' => 'French Carlomagno',
                 'card' => 'star-wars-unlimited-229',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '15',
@@ -566,6 +567,7 @@ return [
                 'name' => 'Fleet Lieutenant',
                 'artist' => 'Hoan Nguyen',
                 'card' => 'star-wars-unlimited-240',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '20',
@@ -637,6 +639,7 @@ return [
                 'name' => 'Grand Moff Tarkin',
                 'artist' => 'Steve Morris',
                 'card' => 'star-wars-unlimited-084',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '25',
@@ -717,6 +720,7 @@ return [
                 'name' => 'Leia Organa',
                 'artist' => 'Robynn Frauhn',
                 'card' => 'star-wars-unlimited-189',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '30',
@@ -794,6 +798,7 @@ return [
                 'name' => 'TIE/ln Fighter',
                 'artist' => 'French Carlomagno',
                 'card' => 'star-wars-unlimited-225',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '35',
@@ -847,6 +852,7 @@ return [
                 'name' => 'Galactic Ambition',
                 'artist' => 'André Mealha',
                 'card' => 'star-wars-unlimited-235',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '40',
@@ -909,6 +915,7 @@ return [
                 'name' => 'Alliance X-Wing',
                 'artist' => 'Francois Cannels',
                 'card' => 'star-wars-unlimited-237',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '45',
@@ -962,6 +969,7 @@ return [
                 'name' => 'You\'re My Only Hope',
                 'artist' => 'Gretel Lusky',
                 'card' => 'star-wars-unlimited-246',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '50',
@@ -1024,6 +1032,7 @@ return [
                 'name' => 'Administrator\'s Tower',
                 'artist' => 'Tyler Edlin',
                 'card' => 'star-wars-unlimited-029',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '55',
@@ -1063,6 +1072,7 @@ return [
                 'name' => 'Lieutenant Childsen',
                 'artist' => 'Yvette Chua',
                 'card' => 'star-wars-unlimited-035',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '70',
@@ -1158,6 +1168,7 @@ return [
                 'name' => 'Vigilance',
                 'artist' => 'Cristina Laviña',
                 'card' => 'star-wars-unlimited-058',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '80',
@@ -1255,6 +1266,7 @@ return [
                 'name' => 'Repair',
                 'artist' => 'Joshua Carson',
                 'card' => 'star-wars-unlimited-074',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '85',
@@ -1312,6 +1324,7 @@ return [
                 'name' => 'Vanquish',
                 'artist' => 'Eslam AboShady',
                 'card' => 'star-wars-unlimited-078',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '90',
@@ -1369,6 +1382,7 @@ return [
                 'name' => 'Command Center',
                 'artist' => 'Stephen Zavala',
                 'card' => 'star-wars-unlimited-023',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '95',
@@ -1408,6 +1422,7 @@ return [
                 'name' => 'Luke\'s Lightsaber',
                 'artist' => 'French Carlomagno',
                 'card' => 'star-wars-unlimited-053',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '100',
@@ -1495,6 +1510,7 @@ return [
                 'name' => 'Superlaser Technician',
                 'artist' => 'Denis Medri',
                 'card' => 'star-wars-unlimited-083',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '105',
@@ -1566,6 +1582,7 @@ return [
                 'name' => 'Admiral Ozzel',
                 'artist' => 'Yvette Chua',
                 'card' => 'star-wars-unlimited-129',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '115',
@@ -1643,6 +1660,7 @@ return [
                 'name' => 'Vader\'s Lightsaber',
                 'artist' => 'Arthur Mougne',
                 'card' => 'star-wars-unlimited-136',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '125',
@@ -1731,6 +1749,7 @@ return [
                 'artist' => 'Eric Hibbeler',
                 'card' => 'star-wars-unlimited-051',
                 'group' => 'sor-luke-jedi-knight',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'swu-db',
                     'identifier' => 'SOR-051',
@@ -1822,6 +1841,7 @@ return [
                 'artist' => 'Eric Hibbeler',
                 'card' => 'star-wars-unlimited-051',
                 'group' => 'sor-luke-jedi-knight',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'swu-db',
                     'identifier' => 'SOR-317',
@@ -2037,6 +2057,7 @@ return [
                 'name' => 'Luke Skywalker',
                 'artist' => 'Borja Pindado',
                 'card' => 'star-wars-unlimited-005',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '9',
@@ -2080,6 +2101,8 @@ return [
                                             ['language_code' => 'fr', 'text' => 'Héroïsme'],
                                         ],
                                     ],
+                                    'hp' => ['status' => 'known', 'value' => 7],
+                                    'power' => ['status' => 'known', 'value' => '4'],
                                     'category' => ['status' => 'known', 'value' => [['language_code' => 'fr', 'text' => 'Leader']]],
                                 ],
                                 'blocks' => [
@@ -2186,6 +2209,7 @@ return [
                 'name' => 'Garde du Bloc de Détention',
                 'artist' => 'French Carlomagno',
                 'card' => 'star-wars-unlimited-229',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '17',
@@ -2260,6 +2284,7 @@ return [
                 'name' => 'Lieutenant de Flotte',
                 'artist' => 'Hoan Nguyen',
                 'card' => 'star-wars-unlimited-240',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '22',
@@ -2331,6 +2356,7 @@ return [
                 'name' => 'Grand Moff Tarkin',
                 'artist' => 'Steve Morris',
                 'card' => 'star-wars-unlimited-084',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '27',
@@ -2411,6 +2437,7 @@ return [
                 'name' => 'Leia Organa',
                 'artist' => 'Robynn Frauhn',
                 'card' => 'star-wars-unlimited-189',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '32',
@@ -2491,6 +2518,7 @@ return [
                 'name' => 'Chasseur TIE/ln',
                 'artist' => 'French Carlomagno',
                 'card' => 'star-wars-unlimited-225',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '37',
@@ -2544,6 +2572,7 @@ return [
                 'name' => 'Ambition Galactique',
                 'artist' => 'André Mealha',
                 'card' => 'star-wars-unlimited-235',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '42',
@@ -2606,6 +2635,7 @@ return [
                 'name' => 'X-Wing de l\'Alliance',
                 'artist' => 'Francois Cannels',
                 'card' => 'star-wars-unlimited-237',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '47',
@@ -2659,6 +2689,7 @@ return [
                 'name' => 'Vous Êtes Mon Seul Espoir',
                 'artist' => 'Gretel Lusky',
                 'card' => 'star-wars-unlimited-246',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '52',
@@ -2724,6 +2755,7 @@ return [
                 'name' => 'Tour de l\'Administrateur',
                 'artist' => 'Tyler Edlin',
                 'card' => 'star-wars-unlimited-029',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '57',
@@ -2766,6 +2798,7 @@ return [
                 'name' => 'Lieutenant Childsen',
                 'artist' => 'Yvette Chua',
                 'card' => 'star-wars-unlimited-035',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '72',
@@ -2861,6 +2894,7 @@ return [
                 'name' => 'Vigilance',
                 'artist' => 'Cristina Laviña',
                 'card' => 'star-wars-unlimited-058',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '82',
@@ -2967,6 +3001,7 @@ return [
                 'name' => 'Réparation',
                 'artist' => 'Joshua Carson',
                 'card' => 'star-wars-unlimited-074',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '87',
@@ -3026,6 +3061,7 @@ return [
                 'name' => 'Triompher',
                 'artist' => 'Eslam AboShady',
                 'card' => 'star-wars-unlimited-078',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '92',
@@ -3083,6 +3119,7 @@ return [
                 'name' => 'Centre de Commandement',
                 'artist' => 'Stephen Zavala',
                 'card' => 'star-wars-unlimited-023',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '97',
@@ -3122,6 +3159,7 @@ return [
                 'name' => 'Sabre Laser de Luke',
                 'artist' => 'French Carlomagno',
                 'card' => 'star-wars-unlimited-053',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '102',
@@ -3209,6 +3247,7 @@ return [
                 'name' => 'Technicien du Superlaser',
                 'artist' => 'Denis Medri',
                 'card' => 'star-wars-unlimited-083',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '107',
@@ -3283,6 +3322,7 @@ return [
                 'name' => 'Réapprovisionnement',
                 'artist' => 'Robynn Frauhn',
                 'card' => 'star-wars-unlimited-126',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '112',
@@ -3342,6 +3382,7 @@ return [
                 'name' => 'Amiral Ozzel',
                 'artist' => 'Yvette Chua',
                 'card' => 'star-wars-unlimited-129',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '117',
@@ -3419,6 +3460,7 @@ return [
                 'name' => 'Intercepteur Impérial',
                 'artist' => 'Francois Cannels',
                 'card' => 'star-wars-unlimited-132',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '122',
@@ -3508,6 +3550,7 @@ return [
                 'name' => 'Inhaftierungsblock-Wache',
                 'artist' => 'French Carlomagno',
                 'card' => 'star-wars-unlimited-229',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '16',
@@ -3582,6 +3625,7 @@ return [
                 'name' => 'Großmoff Tarkin',
                 'artist' => 'Steve Morris',
                 'card' => 'star-wars-unlimited-084',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '26',
@@ -3662,6 +3706,7 @@ return [
                 'name' => 'Galaktischer Ehrgeiz',
                 'artist' => 'André Mealha',
                 'card' => 'star-wars-unlimited-235',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '41',
@@ -3724,6 +3769,7 @@ return [
                 'name' => 'Turm des Administrators',
                 'artist' => 'Tyler Edlin',
                 'card' => 'star-wars-unlimited-029',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '56',
@@ -3776,6 +3822,7 @@ return [
                 'name' => 'Tenente di Flotta',
                 'artist' => 'Hoan Nguyen',
                 'card' => 'star-wars-unlimited-240',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '24',
@@ -3847,6 +3894,7 @@ return [
                 'name' => 'Caccia TIE/ln',
                 'artist' => 'French Carlomagno',
                 'card' => 'star-wars-unlimited-225',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '39',
@@ -3900,6 +3948,7 @@ return [
                 'name' => 'Spada Laser di Luke',
                 'artist' => 'French Carlomagno',
                 'card' => 'star-wars-unlimited-053',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '104',
@@ -3997,6 +4046,7 @@ return [
                 'name' => 'Ala-X de la Alianza',
                 'artist' => 'Francois Cannels',
                 'card' => 'star-wars-unlimited-237',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '48',
@@ -4050,6 +4100,7 @@ return [
                 'name' => 'Eres mi única esperanza',
                 'artist' => 'Gretel Lusky',
                 'card' => 'star-wars-unlimited-246',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '53',
@@ -4115,6 +4166,7 @@ return [
                 'name' => 'Sable de luz de Vader',
                 'artist' => 'Arthur Mougne',
                 'card' => 'star-wars-unlimited-136',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'fantasy-flight-games',
                     'identifier' => '128',

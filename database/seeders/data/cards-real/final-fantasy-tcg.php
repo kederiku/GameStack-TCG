@@ -543,6 +543,7 @@ return [
                 'name' => 'Bartz',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-080h',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '4a0616ef',
@@ -607,6 +608,7 @@ return [
                 'rarity' => 'Commune',
                 'name' => 'Mage noir',
                 'card' => 'final-fantasy-tcg-1-130c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => 'c63346c4',
@@ -668,6 +670,7 @@ return [
                 'name' => 'Brynhildr',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-023r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '1b193ea4',
@@ -727,6 +730,7 @@ return [
                 'rarity' => 'Commune',
                 'name' => 'Apothicaire',
                 'card' => 'final-fantasy-tcg-1-032c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '66e48e95',
@@ -788,6 +792,7 @@ return [
                 'name' => 'Nuage de Ténèbres',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-158h',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => 'a5af9019',
@@ -853,6 +858,7 @@ return [
                 'name' => 'Dévot',
                 'artist' => 'Akihiko Yoshida',
                 'card' => 'final-fantasy-tcg-1-048c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => 'f02c2444',
@@ -913,6 +919,7 @@ return [
                 'rarity' => 'Rare',
                 'name' => 'Larg',
                 'card' => 'final-fantasy-tcg-1-057r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '6d4ff1c7',
@@ -974,6 +981,7 @@ return [
                 'name' => 'Enna Kros',
                 'artist' => 'Tetsuya Nomura / Yasuhisa Izumisawa',
                 'card' => 'final-fantasy-tcg-1-095r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '9c1a83da',
@@ -1035,6 +1043,7 @@ return [
                 'name' => 'Fang',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-020r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '52be034b',
@@ -1112,6 +1121,7 @@ return [
                 'name' => 'Firion',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-022r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '43354012',
@@ -1221,6 +1231,7 @@ return [
                 'rarity' => 'Commune',
                 'name' => 'Géomancien',
                 'card' => 'final-fantasy-tcg-1-168c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => 'c0d123c5',
@@ -1283,6 +1294,7 @@ return [
                 'name' => 'Hécatonchire',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-117r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '18eeff7e',
@@ -1342,6 +1354,7 @@ return [
                 'rarity' => 'Commune',
                 'name' => 'Ifrit',
                 'card' => 'final-fantasy-tcg-1-004c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '30a32f48',
@@ -1402,6 +1415,7 @@ return [
                 'name' => 'Laguna',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-059r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '8d1ac61c',
@@ -1482,6 +1496,7 @@ return [
                 'name' => 'Lebreau',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-030r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '47edd65a',
@@ -1543,6 +1558,7 @@ return [
                 'name' => 'Rouge XIII',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-029c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '46f9c1b3',
@@ -1605,6 +1621,7 @@ return [
                 'name' => 'Rikku',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-090r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => 'e84c7c77',
@@ -1667,6 +1684,7 @@ return [
                 'name' => 'Séphiroth',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-186l',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '97e4813b',
@@ -1775,6 +1793,7 @@ return [
                 'artist' => 'Ryoma Ito',
                 'card' => 'final-fantasy-tcg-25-083h',
                 'group' => 'opus-xxv-adrammelech',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '72ef6ac9',
@@ -1855,6 +1874,7 @@ return [
                 'artist' => 'Ryoma Ito',
                 'card' => 'final-fantasy-tcg-25-083h',
                 'group' => 'opus-xxv-adrammelech',
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '462e1cca',
@@ -2038,6 +2058,7 @@ return [
                 'rarity' => 'common',
                 'name' => 'Archer',
                 'card' => 'final-fantasy-tcg-1-087c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '3997986b',
@@ -2100,6 +2121,7 @@ return [
                 'name' => 'Bartz',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-080h',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '4a0616ef',
@@ -2164,6 +2186,7 @@ return [
                 'rarity' => 'common',
                 'name' => 'Black Mage',
                 'card' => 'final-fantasy-tcg-1-130c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => 'c63346c4',
@@ -2225,6 +2248,7 @@ return [
                 'name' => 'Brynhildr',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-023r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '1b193ea4',
@@ -2284,6 +2308,7 @@ return [
                 'rarity' => 'common',
                 'name' => 'Chemist',
                 'card' => 'final-fantasy-tcg-1-032c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '66e48e95',
@@ -2345,6 +2370,7 @@ return [
                 'name' => 'Cloud of Darkness',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-158h',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => 'a5af9019',
@@ -2410,6 +2436,7 @@ return [
                 'name' => 'Devout',
                 'artist' => 'Akihiko Yoshida',
                 'card' => 'final-fantasy-tcg-1-048c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => 'f02c2444',
@@ -2470,6 +2497,7 @@ return [
                 'rarity' => 'rare',
                 'name' => 'Duke Larg',
                 'card' => 'final-fantasy-tcg-1-057r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '6d4ff1c7',
@@ -2528,6 +2556,7 @@ return [
                 'name' => 'Fang',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-020r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '52be034b',
@@ -2605,6 +2634,7 @@ return [
                 'name' => 'Firion',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-022r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '43354012',
@@ -2707,6 +2737,7 @@ return [
                 'name' => 'Hecatoncheir',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-117r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '18eeff7e',
@@ -2763,6 +2794,7 @@ return [
                 'rarity' => 'common',
                 'name' => 'Ifrit',
                 'card' => 'final-fantasy-tcg-1-004c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '30a32f48',
@@ -2823,6 +2855,7 @@ return [
                 'name' => 'Laguna',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-059r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '8d1ac61c',
@@ -2903,6 +2936,7 @@ return [
                 'name' => 'Lebreau',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-030r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '47edd65a',
@@ -2961,6 +2995,7 @@ return [
                 'name' => 'Magus',
                 'artist' => 'Akihiko Yoshida',
                 'card' => 'final-fantasy-tcg-1-024c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '9870c657',
@@ -3022,6 +3057,7 @@ return [
                 'name' => 'Sephiroth',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-186l',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '97e4813b',
@@ -3094,6 +3130,7 @@ return [
                 'name' => 'Auron',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-001h',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '53e19144',
@@ -3156,6 +3193,7 @@ return [
                 'name' => 'Warrior of Light',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-005r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '9e422191',
@@ -3221,6 +3259,7 @@ return [
                 'name' => 'Gadot',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-007r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '3a5dae22',
@@ -3298,6 +3337,7 @@ return [
                 'name' => 'Cloud',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-009c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => 'f73b1c03',
@@ -3384,6 +3424,7 @@ return [
                 'name' => 'Auron',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-001h',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '53e19144',
@@ -3446,6 +3487,7 @@ return [
                 'name' => 'Brynhildur',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-023r',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '1b193ea4',
@@ -3515,6 +3557,7 @@ return [
                 'name' => 'Auron',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-001h',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '53e19144',
@@ -3577,6 +3620,7 @@ return [
                 'name' => 'Bartz',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-080h',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '4a0616ef',
@@ -3651,6 +3695,7 @@ return [
                 'name' => 'Auron',
                 'artist' => 'Tetsuya Nomura',
                 'card' => 'final-fantasy-tcg-1-001h',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => '53e19144',
@@ -3712,6 +3757,7 @@ return [
                 'rarity' => 'Común',
                 'name' => 'Mago negro',
                 'card' => 'final-fantasy-tcg-1-130c',
+                'traits' => ['finish' => 'Non-Foil'],
                 'source_identity' => [
                     'provider' => 'kupodb',
                     'identifier' => 'c63346c4',

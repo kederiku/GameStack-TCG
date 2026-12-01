@@ -31,6 +31,22 @@ Toutes les 16 langues du référentiel sont représentées. Les éditions suivan
 - **Naruto Mythos** La promotion italienne du manga est attestée. Le visuel documente la carte avec la couverture du manga et la galerie officielle IT sert des faces EN. Les deux promotions ES retenues ont des visuels en espagnol et des identifiants distincts malgré le même numéro. [Produit italien](https://dnacards.it/prodotto/naruto-color-new-edition-vol-20-carta-promo-naruto-mythos-tcg-it/) · [Galerie Cicaboom ES](https://www.narutotcgmythos.com/es/galeria)
 - **Magic** La matrice indique les promotions isolées en arabe, grec ancien, hébreu, latin et sanskrit, hors des éditions commerciales de ce lot. L’alphabet phyrexian est fictionnel. [Historique des langues imprimées de Wizards](https://magic.wizards.com/en/news/making-magic/25-more-random-things-about-magic-2016-06-20)
 
+## Finitions du catalogue
+
+Les 397 impressions dont la finition est attestée ont un trait de finition filtrable. La référence `source-finish` conserve le jeton du fournisseur. Les 203 autres impressions n’ont aucune finition renseignée.
+
+| Fournisseur                                        | Jeton source et libellé de la facette                                                                                                      |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Altered, Fantasy Flight Games, SWU-DB, Takara Tomy | `regular` → Standard                                                                                                                       |
+| Card Vault                                         | `regular` → Standard, `rainbow-foil` → Rainbow Foil, `cold-foil` → Cold Foil                                                               |
+| LorcanaJSON                                        | `regular` → Standard, `foil` → Inkwash Foil pour les quatre Enchantées du Premier Chapitre sélectionnées                                   |
+| Panda Online                                       | `foil` → Foil                                                                                                                              |
+| KupoDB, Scryfall                                   | `nonfoil` → Non-Foil, `foil` → Foil                                                                                                        |
+| TCGdex                                             | `non_holo` → Non-Holo, `holo` → Holo, `illustration-rare-holo` → Illustration Rare Holo, `poke-ball-reverse-holo` → Poké Ball Reverse Holo |
+| CardCorpus                                         | `non_holo` → Non-Holo                                                                                                                      |
+| OpenRift                                           | `normal` → Standard, `foil` → Foil                                                                                                         |
+| TCGplayer                                          | `starlight-foil` → Starlight Foil                                                                                                          |
+
 ## Sources des impressions et des faces
 
 | Jeu                  | Provenance                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |

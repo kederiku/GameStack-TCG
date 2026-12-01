@@ -598,6 +598,7 @@ return [
                 'name' => 'Adaptive Plating',
                 'artist' => 'Carlos Cruchaga',
                 'card' => 'flesh-and-blood-adaptive-plating',
+                'traits' => ['finish' => 'Rainbow Foil'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO013-RF',
@@ -701,6 +702,7 @@ return [
                 'name' => 'Already Dead',
                 'artist' => 'Alexander Mokhov',
                 'card' => 'flesh-and-blood-already-dead-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO236',
@@ -783,6 +785,7 @@ return [
                 'name' => 'Annihilator Engine',
                 'artist' => 'Isuardi Therianto',
                 'card' => 'flesh-and-blood-annihilator-engine-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO054',
@@ -882,6 +885,7 @@ return [
                 'name' => 'Autosave Script',
                 'artist' => 'Mariusz Gandzel',
                 'card' => 'flesh-and-blood-autosave-script-3',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO098',
@@ -977,6 +981,7 @@ return [
                 'name' => 'Backup Protocol: BLU',
                 'artist' => 'Rachel Alderson',
                 'card' => 'flesh-and-blood-backup-protocol-blu-3',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO083',
@@ -1072,6 +1077,7 @@ return [
                 'name' => 'Backup Protocol: RED',
                 'artist' => 'Rachel Alderson',
                 'card' => 'flesh-and-blood-backup-protocol-red-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO081',
@@ -1167,6 +1173,7 @@ return [
                 'name' => 'Backup Protocol: YEL',
                 'artist' => 'Rachel Alderson',
                 'card' => 'flesh-and-blood-backup-protocol-yel-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO082',
@@ -1262,6 +1269,7 @@ return [
                 'name' => 'Big Bertha',
                 'artist' => 'Ausonia',
                 'card' => 'flesh-and-blood-big-bertha-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO177',
@@ -1336,6 +1344,7 @@ return [
                 'name' => 'Big Bertha',
                 'artist' => 'Ausonia',
                 'card' => 'flesh-and-blood-big-bertha-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO178',
@@ -1410,6 +1419,7 @@ return [
                 'name' => 'Big Bertha',
                 'artist' => 'Ausonia',
                 'card' => 'flesh-and-blood-big-bertha-3',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO179',
@@ -1484,6 +1494,7 @@ return [
                 'name' => 'Big Shot',
                 'artist' => 'Sandeep Karunakaran',
                 'card' => 'flesh-and-blood-big-shot-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO153',
@@ -1551,6 +1562,7 @@ return [
                 'name' => 'Boom Grenade',
                 'artist' => 'Sebastian Szmyd',
                 'card' => 'flesh-and-blood-boom-grenade-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO084',
@@ -1646,6 +1658,7 @@ return [
                 'name' => 'Boom Grenade',
                 'artist' => 'Sebastian Szmyd',
                 'card' => 'flesh-and-blood-boom-grenade-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO085',
@@ -1741,6 +1754,7 @@ return [
                 'name' => 'Burn Rubber',
                 'artist' => 'Maerel Hibadita',
                 'card' => 'flesh-and-blood-burn-rubber-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO154',
@@ -1808,6 +1822,7 @@ return [
                 'name' => 'Cognition Field',
                 'artist' => 'Rio Sabda',
                 'card' => 'flesh-and-blood-cognition-field-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO117',
@@ -1867,6 +1882,7 @@ return [
                 'name' => 'Cognition Field',
                 'artist' => 'Rio Sabda',
                 'card' => 'flesh-and-blood-cognition-field-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO118',
@@ -1926,6 +1942,7 @@ return [
                 'name' => 'Cogwerx Base Arms',
                 'artist' => 'Elizaveta Alipatova',
                 'card' => 'flesh-and-blood-cogwerx-base-arms',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO016',
@@ -1998,6 +2015,7 @@ return [
                 'name' => 'Cogwerx Base Legs',
                 'artist' => 'Irina Si',
                 'card' => 'flesh-and-blood-cogwerx-base-legs',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO017',
@@ -2070,6 +2088,7 @@ return [
                 'name' => 'Data Link',
                 'artist' => 'Samuel Perin',
                 'card' => 'flesh-and-blood-data-link-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO186',
@@ -2144,6 +2163,7 @@ return [
                 'name' => 'Data Link',
                 'artist' => 'Samuel Perin',
                 'card' => 'flesh-and-blood-data-link-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'EVO187',
@@ -2269,6 +2289,7 @@ return [
                 'artist' => 'Carlos Cruchaga',
                 'card' => 'flesh-and-blood-adaptive-plating',
                 'group' => 'evo-adaptive-plating',
+                'traits' => ['finish' => 'Rainbow Foil'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO013-RF',
@@ -2375,6 +2396,7 @@ return [
                 'name' => 'Moteur d’annihilation',
                 'artist' => 'Isuardi Therianto',
                 'card' => 'flesh-and-blood-annihilator-engine-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO054',
@@ -2474,6 +2496,7 @@ return [
                 'name' => 'Script de sauvegarde automatique',
                 'artist' => 'Mariusz Gandzel',
                 'card' => 'flesh-and-blood-autosave-script-3',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO098',
@@ -2572,6 +2595,7 @@ return [
                 'name' => 'Protocole de sauvegarde : BLE',
                 'artist' => 'Rachel Alderson',
                 'card' => 'flesh-and-blood-backup-protocol-blu-3',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO083',
@@ -2670,6 +2694,7 @@ return [
                 'name' => 'Protocole de sauvegarde : ROU',
                 'artist' => 'Rachel Alderson',
                 'card' => 'flesh-and-blood-backup-protocol-red-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO081',
@@ -2768,6 +2793,7 @@ return [
                 'name' => 'Protocole de sauvegarde : JAU',
                 'artist' => 'Rachel Alderson',
                 'card' => 'flesh-and-blood-backup-protocol-yel-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO082',
@@ -2866,6 +2892,7 @@ return [
                 'name' => 'Grosse Bertha',
                 'artist' => 'Ausonia',
                 'card' => 'flesh-and-blood-big-bertha-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO177',
@@ -2940,6 +2967,7 @@ return [
                 'name' => 'Grosse Bertha',
                 'artist' => 'Ausonia',
                 'card' => 'flesh-and-blood-big-bertha-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO178',
@@ -3014,6 +3042,7 @@ return [
                 'name' => 'Grosse Bertha',
                 'artist' => 'Ausonia',
                 'card' => 'flesh-and-blood-big-bertha-3',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO179',
@@ -3088,6 +3117,7 @@ return [
                 'name' => 'Gros bonnet',
                 'artist' => 'Sandeep Karunakaran',
                 'card' => 'flesh-and-blood-big-shot-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO153',
@@ -3163,6 +3193,7 @@ return [
                 'name' => 'Grenade boom',
                 'artist' => 'Sebastian Szmyd',
                 'card' => 'flesh-and-blood-boom-grenade-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO084',
@@ -3258,6 +3289,7 @@ return [
                 'name' => 'Grenade boom',
                 'artist' => 'Sebastian Szmyd',
                 'card' => 'flesh-and-blood-boom-grenade-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO085',
@@ -3353,6 +3385,7 @@ return [
                 'name' => 'Pare-buffle',
                 'artist' => 'Faizal Fikri',
                 'card' => 'flesh-and-blood-bull-bar-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO147',
@@ -3427,6 +3460,7 @@ return [
                 'name' => 'Pare-buffle',
                 'artist' => 'Faizal Fikri',
                 'card' => 'flesh-and-blood-bull-bar-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO148',
@@ -3501,6 +3535,7 @@ return [
                 'name' => 'Dévorer l’asphalte',
                 'artist' => 'Maerel Hibadita',
                 'card' => 'flesh-and-blood-burn-rubber-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO154',
@@ -3568,6 +3603,7 @@ return [
                 'name' => 'Champ de cognition',
                 'artist' => 'Rio Sabda',
                 'card' => 'flesh-and-blood-cognition-field-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO117',
@@ -3635,6 +3671,7 @@ return [
                 'name' => 'Champ de cognition',
                 'artist' => 'Rio Sabda',
                 'card' => 'flesh-and-blood-cognition-field-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO118',
@@ -3702,6 +3739,7 @@ return [
                 'name' => 'Bras de base Cogwerx',
                 'artist' => 'Elizaveta Alipatova',
                 'card' => 'flesh-and-blood-cogwerx-base-arms',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO016',
@@ -3777,6 +3815,7 @@ return [
                 'name' => 'Jambes de base Cogwerx',
                 'artist' => 'Irina Si',
                 'card' => 'flesh-and-blood-cogwerx-base-legs',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO017',
@@ -3853,6 +3892,7 @@ return [
                 'artist' => 'Carlos Cruchaga',
                 'card' => 'flesh-and-blood-adaptive-plating',
                 'group' => 'evo-adaptive-plating',
+                'traits' => ['finish' => 'Cold Foil'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'FR_EVO013-CF',
@@ -3998,6 +4038,7 @@ return [
                 'name' => 'Sicherungsautomatik-Skript',
                 'artist' => 'Mariusz Gandzel',
                 'card' => 'flesh-and-blood-autosave-script-3',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'DE_EVO098',
@@ -4096,6 +4137,7 @@ return [
                 'name' => 'Bummgranate',
                 'artist' => 'Sebastian Szmyd',
                 'card' => 'flesh-and-blood-boom-grenade-3',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'DE_EVO086',
@@ -4191,6 +4233,7 @@ return [
                 'name' => 'Kuhfänger',
                 'artist' => 'Faizal Fikri',
                 'card' => 'flesh-and-blood-bull-bar-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'DE_EVO148',
@@ -4275,6 +4318,7 @@ return [
                 'name' => 'Protocollo di Backup: BLU',
                 'artist' => 'Rachel Alderson',
                 'card' => 'flesh-and-blood-backup-protocol-blu-3',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'IT_EVO083',
@@ -4373,6 +4417,7 @@ return [
                 'name' => 'Grande Berta',
                 'artist' => 'Ausonia',
                 'card' => 'flesh-and-blood-big-bertha-2',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'IT_EVO178',
@@ -4447,6 +4492,7 @@ return [
                 'name' => 'Bruciare le Gomme',
                 'artist' => 'Maerel Hibadita',
                 'card' => 'flesh-and-blood-burn-rubber-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'IT_EVO154',
@@ -4523,6 +4569,7 @@ return [
                 'name' => 'Protocolo de seguridad: ROJ',
                 'artist' => 'Rachel Alderson',
                 'card' => 'flesh-and-blood-backup-protocol-red-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'ES_EVO081',
@@ -4621,6 +4668,7 @@ return [
                 'name' => 'Gran Berta',
                 'artist' => 'Ausonia',
                 'card' => 'flesh-and-blood-big-bertha-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'ES_EVO177',
@@ -4755,6 +4803,7 @@ return [
                 'name' => '一万年の再結成',
                 'artist' => 'Faizal Fikri',
                 'card' => 'flesh-and-blood-10000-year-reunion-1',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'JA_MST131',
@@ -4830,6 +4879,7 @@ return [
                 'name' => '水の覆い',
                 'artist' => 'Nailsen Ivanderlie',
                 'card' => 'flesh-and-blood-aqua-laps',
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'card-vault',
                     'identifier' => 'JA_MST070',

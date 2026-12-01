@@ -652,6 +652,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d6-7646-8e9a-339e6e7df6c7',
@@ -740,6 +741,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d6-769d-9ed1-eaa6db463f4a',
@@ -819,6 +821,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d6-76c3-ad91-277794a09aec',
@@ -906,6 +909,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d6-76e7-be47-f9ab301edd57',
@@ -993,6 +997,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d6-770c-81ea-66665e61cb0d',
@@ -1070,6 +1075,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d2-7596-9120-fa60b8ff1968',
@@ -1125,6 +1131,7 @@ return [
                         'blocks' => ['status' => 'absent'],
                     ],
                 ],
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d2-75a9-b281-305c0ec46c9c',
@@ -1216,6 +1223,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d6-7720-8723-081d1176d140',
@@ -1301,6 +1309,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d6-7746-a200-62c918abe9dd',
@@ -1384,6 +1393,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d6-776b-b55a-69d8410af582',
@@ -1459,6 +1469,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d2-75dc-afd8-c1f813fa524e',
@@ -1542,6 +1553,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d2-75ff-ac9f-ca6aa3eee1c3',
@@ -1619,6 +1631,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d2-76b4-925a-b5bd41375ef4',
@@ -1719,6 +1732,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d2-76dc-aa01-17f4d6d86d8a',
@@ -1805,6 +1819,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d2-7705-94e1-11715e68a561',
@@ -1885,6 +1900,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d2-7734-8bab-777444472d5f',
@@ -1970,6 +1986,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d2-775c-a285-2ed4b3cf4a55',
@@ -2050,6 +2067,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d2-7783-812c-7f4023f81281',
@@ -2130,6 +2148,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d6-778f-896e-2814439deda1',
@@ -2185,6 +2204,7 @@ return [
                         'blocks' => ['status' => 'absent'],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019cfc3b-03d1-7eb9-b5d5-588deb7bd4a7',
@@ -2744,6 +2764,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7ca-7917-88f6-a6668dfcdbfe',
@@ -2842,6 +2863,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e2-7091-9d91-0fa3585b5e05',
@@ -2933,6 +2955,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e2-75d2-9fd1-335b24553a64',
@@ -3028,6 +3051,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e2-77e1-b80b-d2a903a0a1aa',
@@ -3123,6 +3147,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e2-7859-9ffb-efe549f12b62',
@@ -3203,6 +3228,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7ea-7a39-a0f1-1f2390170c2c',
@@ -3282,6 +3308,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7dd-73f8-94d5-b910e7732345',
@@ -3381,6 +3408,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e6-730a-8e44-27a35b95dddd',
@@ -3493,6 +3521,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7ea-7fda-93d8-015036ee69de',
@@ -3584,6 +3613,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e2-7d38-bb04-bd1321383554',
@@ -3668,6 +3698,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e6-7648-ba70-59ae438053ab',
@@ -3753,6 +3784,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e3-7861-88ab-ae5e8e1b561a',
@@ -3838,6 +3870,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e3-7dcb-b2e5-f23d506fd19a',
@@ -3914,6 +3947,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e6-7dcc-91ac-64b04bf82110',
@@ -3991,6 +4025,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e6-7df6-8e35-712c3b00181c',
@@ -4071,6 +4106,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e3-7220-a298-b5a789ad26df',
@@ -4167,6 +4203,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7cf-7ed5-9513-5ba00b7b61a3',
@@ -4259,6 +4296,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e2-7624-b1a7-5bebd018b583',
@@ -4354,6 +4392,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e2-7828-a200-ea4e165851f1',
@@ -4449,6 +4488,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Standard'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019fa471-a7e2-78a8-9a48-19356c8ad531',
@@ -4543,6 +4583,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019d69a0-3fdf-7a8f-bb69-56df79cfe204',
@@ -4623,6 +4664,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019d69a1-2f4c-7b56-ad2f-30c00144c674',
@@ -4702,6 +4744,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019d69a1-b4bb-760a-b991-bb2414b9265f',
@@ -4786,6 +4829,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019d69a2-6c5e-729f-aac6-bd98c24dd18e',
@@ -4873,6 +4917,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019ffab1-c073-70ed-8b7b-93b7ff062468',
@@ -4955,6 +5000,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019ffab1-c476-7f84-b5b5-bb2c54a6a41c',
@@ -5036,6 +5082,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '019ffab1-ccf0-7c73-91ee-0eabe5717582',
@@ -5128,6 +5175,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '01a0ce7c-6b05-7062-8cd8-17d0766ec6d8',
@@ -5210,6 +5258,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '01a0ce7c-7790-7797-af37-e8d2995b55f8',
@@ -5291,6 +5340,7 @@ return [
                         ],
                     ],
                 ],
+                'traits' => ['finish' => 'Foil'],
                 'source_identity' => [
                     'provider' => 'openrift',
                     'identifier' => '01a0ce7c-8d92-7179-b2f3-5ee0b1119c47',
