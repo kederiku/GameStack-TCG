@@ -149,7 +149,8 @@ class CardSeedWriterTest extends TestCase
         ]], $this->seedBatches($batches));
     }
 
-    public function test_reruns_keep_the_existing_references_when_their_primary_status_or_placement_changes(): void
+    #[DataProvider('collectorDemotions')]
+    public function test_reruns_keep_the_existing_references_when_their_primary_status_or_placement_changes(string $collectorValue): void
     {
         $batch = $this->batch('fr');
         $this->seedBatches([$batch]);
@@ -158,7 +159,7 @@ class CardSeedWriterTest extends TestCase
         $collector = $printing->references()->where('is_primary', true)->sole();
         $promoted = $printing->references()->where('type', 'source-identity')->sole();
         $moved = $printing->references()->where('type', 'publisher-number')->sole();
-        $this->saveCatalog($collector, ['is_primary' => false]);
+        $this->saveCatalog($collector, ['is_primary' => false, 'value' => $collectorValue]);
         $this->saveCatalog($promoted, ['is_primary' => true]);
         $this->saveCatalog($moved, ['placement_id' => $placementId]);
         $ids = $printing->references()->orderBy('id')->pluck('id')->all();
@@ -171,7 +172,50 @@ class CardSeedWriterTest extends TestCase
             $this->assertSame($ids, $printing->references()->orderBy('id')->pluck('id')->all());
             $this->assertSame($promoted->id, $printing->references()->where('is_primary', true)->sole()->id);
             $this->assertFalse($collector->fresh()->is_primary);
+            $this->assertSame($collectorValue, $collector->fresh()->value);
             $this->assertSame($placementId, $moved->fresh()->placement_id);
+        }
+    }
+
+    public static function collectorDemotions(): array
+    {
+        return [
+            'original collector value' => ['007a'],
+            'edited collector value' => ['N° édité'],
+        ];
+    }
+
+    public function test_reordered_primary_does_not_prevent_recreating_a_deleted_secondary_reference(): void
+    {
+        $batch = $this->batch('fr');
+        $this->seedBatches([$batch]);
+        $printing = $this->printing('fr');
+        $primary = $printing->references()->where('is_primary', true)->sole();
+        $deleted = $printing->references()->where('type', 'source-finish')->sole();
+        $this->assertSame(2, $deleted->sort_order);
+        $this->saveCatalog($primary, ['value' => 'N° édité', 'sort_order' => 2]);
+        $deleted->delete();
+        $ids = $printing->references()->orderBy('id')->pluck('id')->all();
+        $this->assertCount(3, $ids);
+
+        for ($run = 0; $run < 2; $run++) {
+            $this->assertSame(['lorcana' => [
+                'fr' => ['resolved' => 1, 'created' => 0, 'reused' => 1, 'preserved' => 1],
+            ]], $this->seedBatches([$batch]));
+            $this->assertSame(4, $printing->references()->count());
+            $restored = $printing->references()->where('type', 'source-finish')->sole();
+            $this->assertNotSame($deleted->id, $restored->id);
+            $this->assertSame('foil', $restored->value);
+            $this->assertSame(2, $restored->sort_order);
+            $this->assertFalse($restored->is_primary);
+            if ($run === 0) {
+                $ids[] = $restored->id;
+            }
+            $this->assertSame($ids, $printing->references()->orderBy('id')->pluck('id')->all());
+            $currentPrimary = $printing->references()->where('is_primary', true)->sole();
+            $this->assertSame($primary->id, $currentPrimary->id);
+            $this->assertSame('N° édité', $currentPrimary->value);
+            $this->assertSame(2, $currentPrimary->sort_order);
         }
     }
 

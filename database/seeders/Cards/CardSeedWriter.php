@@ -529,6 +529,12 @@ final class CardSeedWriter
             }
         }
 
+        // A promoted secondary can match by content above. Reserve the collector
+        // before any remaining references are matched by rank.
+        if ($collectorRecord !== null) {
+            $existing->forget($collectorRecord->id);
+        }
+
         foreach ($missing as $order => $reference) {
             // Secondary references have no separate key. Claim exact matches first, then
             // reserve the original slot of a reference that an editor changed.
