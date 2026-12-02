@@ -33,7 +33,7 @@
 - [x] 4. P2 activation : accueil et dashboard centrés sur le catalogue ; collections annoncées clairement comme à venir, sans grand panneau bloquant l’accès aux jeux.
 - [x] 5. P2 médias : repli commun sur erreur, espace réservé, intégration grille/galerie/zoom. Tests de rendu puis contrôle visuel.
 - [x] 6. Vérification technique : `make check`, `make assets`, `make up`, `make test-storage`, FR/EN, mobile/desktop, état vide, erreur et clavier. Revue indépendante et état de publication suivis dans la PR.
-- 7. Publication : la PR consigne le dernier SHA revu, les conclusions, les preuves et la CI `tests / ci`. Elle reste ouverte pour accord explicite de fusion.
+-   7. Publication : la PR consigne le dernier SHA revu, les conclusions, les preuves et la CI `tests / ci`. Elle reste ouverte pour accord explicite de fusion.
 
 ## Suivi
 
@@ -49,7 +49,6 @@
 - Connexion invalide : `aria-invalid=true`, `aria-describedby=email-error`, message `role=alert`. Inscription : aide de 8 caractères issue de la règle locale ; règles de production à 12 caractères avec catégories vérifiées dans les tests et sur fixture de sécurité.
 - Dashboard et sécurité contrôlés visuellement sur données fictives, sans créer/modifier un compte. Parcours authentifiés et admin couverts par les tests serveur/rendu ; pas de session administrateur réelle utilisée.
 - La compilation de production a réussi. Le premier `make check` a validé PHPStan et 705 tests PHP, puis révélé trois attentes de rendu à mettre à jour pour les URL contextualisées ; assertions renforcées et fixture complétée, sans neutraliser les contrôles.
-
 
 ## Résultat des contrôles finaux
 
