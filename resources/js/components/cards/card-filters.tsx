@@ -1,8 +1,9 @@
+import { cn } from '@/lib/utils';
 import { createFilterNavigation } from '@/lib/filter-navigation';
 import { registerPendingNavigation } from '@/lib/localized-navigation';
 import { router } from '@inertiajs/react';
-import { Search, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { ChevronDown, Search, X } from 'lucide-react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { cardFilterQuery } from '@/components/cards/card-view-selection';
 import { FilterSelect } from '@/components/filter-select';
 import { Button } from '@/components/ui/button';
@@ -40,6 +41,15 @@ export function CardFilters({
     const { t, languageName } = useLocale();
     const { filters, facets } = cards;
     const [draft, setDraft] = useState(filters);
+    const [filtersOpen, setFiltersOpen] = useState(
+        Boolean(
+            filters.cardLanguage ||
+            filters.rarity ||
+            filters.finish ||
+            filters.cardSort !== 'catalog',
+        ),
+    );
+    const facetsId = useId();
     const navigation = useMemo(
         () =>
             createFilterNavigation(filters, (next, replace) => {
@@ -80,11 +90,34 @@ export function CardFilters({
         draft.cardSort !== 'catalog',
     );
 
+    // Keep the focused search mounted while a cleared draft is debouncing.
+    const serverFiltered = Boolean(
+        filters.q ||
+        filters.cardLanguage ||
+        filters.rarity ||
+        filters.finish ||
+        filters.cardSort !== 'catalog',
+    );
+    if (cards.total === 0 && !serverFiltered) return null;
+    const showLanguage =
+        (facets.filterable?.language ?? facets.languages.length > 0) ||
+        Boolean(draft.cardLanguage);
+    const showRarity =
+        (facets.filterable?.rarity ?? facets.rarities.length > 0) ||
+        Boolean(draft.rarity);
+    const showFinish =
+        (facets.filterable?.finish ?? facets.finishes.length > 0) ||
+        Boolean(draft.finish);
+    const facetCount = [showLanguage, showRarity, showFinish].filter(
+        Boolean,
+    ).length;
+
     return (
         <form
             role="search"
             aria-label={t('catalog.public-cards.search')}
-            className="grid grid-cols-2 items-end gap-3 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]"
+            className="grid grid-cols-2 items-end gap-3 lg:grid-cols-[minmax(0,1.5fr)_repeat(var(--facet-columns),minmax(0,1fr))]"
+            style={{ '--facet-columns': facetCount + 1 } as React.CSSProperties}
             onSubmit={(event) => {
                 event.preventDefault();
                 update({});
@@ -131,79 +164,108 @@ export function CardFilters({
                     )}
                 </div>
             </div>
-            <FilterSelect
-                label={t('catalog.public-cards.printed-language')}
-                value={draft.cardLanguage ?? '*'}
-                onValueChange={(cardLanguage) =>
-                    update({
-                        cardLanguage:
-                            cardLanguage === '*' ? null : cardLanguage,
-                    })
-                }
-                options={facetOptions(
-                    facets.languages.map(({ code, name }) => ({
-                        value: code,
-                        label: languageName(code, name),
-                    })),
-                    draft.cardLanguage,
-                    t('catalog.catalog-filters.all-languages'),
-                    draft.cardLanguage && languageName(draft.cardLanguage),
+            <Button
+                type="button"
+                variant="outline"
+                className="col-span-full min-h-11 justify-between lg:hidden"
+                aria-expanded={filtersOpen}
+                aria-controls={facetsId}
+                onClick={() => setFiltersOpen(!filtersOpen)}
+            >
+                {t('catalog.public-cards.filters-and-sort')}
+                <ChevronDown
+                    className={cn('size-4', filtersOpen && 'rotate-180')}
+                    aria-hidden="true"
+                />
+            </Button>
+            <div
+                id={facetsId}
+                className={cn(
+                    'col-span-full grid-cols-2 items-end gap-3 lg:contents',
+                    filtersOpen ? 'grid' : 'hidden',
                 )}
-            />
-            <FilterSelect
-                label={t('catalog.public-cards.traits.rarity')}
-                value={draft.rarity ?? '*'}
-                onValueChange={(rarity) =>
-                    update({ rarity: rarity === '*' ? null : rarity })
-                }
-                options={facetOptions(
-                    facets.rarities.map(({ key, name }) => ({
-                        value: key,
-                        label: name,
-                    })),
-                    draft.rarity,
-                    t('catalog.public-cards.all-rarities'),
+            >
+                {showLanguage && (
+                    <FilterSelect
+                        label={t('catalog.public-cards.printed-language')}
+                        value={draft.cardLanguage ?? '*'}
+                        onValueChange={(cardLanguage) =>
+                            update({
+                                cardLanguage:
+                                    cardLanguage === '*' ? null : cardLanguage,
+                            })
+                        }
+                        options={facetOptions(
+                            facets.languages.map(({ code, name }) => ({
+                                value: code,
+                                label: languageName(code, name),
+                            })),
+                            draft.cardLanguage,
+                            t('catalog.catalog-filters.all-languages'),
+                            draft.cardLanguage &&
+                                languageName(draft.cardLanguage),
+                        )}
+                    />
                 )}
-            />
-            <FilterSelect
-                label={t('catalog.public-cards.traits.finish')}
-                value={draft.finish ?? '*'}
-                onValueChange={(finish) =>
-                    update({ finish: finish === '*' ? null : finish })
-                }
-                options={facetOptions(
-                    facets.finishes.map(({ key, name }) => ({
-                        value: key,
-                        label: name,
-                    })),
-                    draft.finish,
-                    t('catalog.public-cards.all-finishes'),
+                {showRarity && (
+                    <FilterSelect
+                        label={t('catalog.public-cards.traits.rarity')}
+                        value={draft.rarity ?? '*'}
+                        onValueChange={(rarity) =>
+                            update({ rarity: rarity === '*' ? null : rarity })
+                        }
+                        options={facetOptions(
+                            facets.rarities.map(({ key, name }) => ({
+                                value: key,
+                                label: name,
+                            })),
+                            draft.rarity,
+                            t('catalog.public-cards.all-rarities'),
+                        )}
+                    />
                 )}
-            />
-            <FilterSelect
-                label={t('catalog.catalog-filters.sort')}
-                value={draft.cardSort}
-                onValueChange={(cardSort) =>
-                    update({
-                        cardSort: cardSort === 'name' ? 'name' : 'catalog',
-                    })
-                }
-                options={[
-                    {
-                        value: 'catalog',
-                        label: t('catalog.public-cards.catalog-order'),
-                    },
-                    {
-                        value: 'name',
-                        label: t('catalog.catalog-filters.name-az'),
-                    },
-                ]}
-            />
+                {showFinish && (
+                    <FilterSelect
+                        label={t('catalog.public-cards.traits.finish')}
+                        value={draft.finish ?? '*'}
+                        onValueChange={(finish) =>
+                            update({ finish: finish === '*' ? null : finish })
+                        }
+                        options={facetOptions(
+                            facets.finishes.map(({ key, name }) => ({
+                                value: key,
+                                label: name,
+                            })),
+                            draft.finish,
+                            t('catalog.public-cards.all-finishes'),
+                        )}
+                    />
+                )}
+                <FilterSelect
+                    label={t('catalog.catalog-filters.sort')}
+                    value={draft.cardSort}
+                    onValueChange={(cardSort) =>
+                        update({
+                            cardSort: cardSort === 'name' ? 'name' : 'catalog',
+                        })
+                    }
+                    options={[
+                        {
+                            value: 'catalog',
+                            label: t('catalog.public-cards.catalog-order'),
+                        },
+                        {
+                            value: 'name',
+                            label: t('catalog.catalog-filters.name-az'),
+                        },
+                    ]}
+                />
+            </div>
             {filtered && (
                 <Button
                     type="button"
                     variant="ghost"
-                    className="col-span-2 justify-self-start lg:col-span-5"
+                    className="col-span-full justify-self-start"
                     onClick={() =>
                         update({
                             q: '',

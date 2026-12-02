@@ -102,7 +102,7 @@ final class PublicCards
     }
 
     /**
-     * @return array{languages: list<array{code: string, name: string}>, rarities: list<array{key: string, name: string}>, finishes: list<array{key: string, name: string}>}
+     * @return array{languages: list<array{code: string, name: string}>, rarities: list<array{key: string, name: string}>, finishes: list<array{key: string, name: string}>, filterable: array{language: bool, rarity: bool, finish: bool}}
      */
     public function facets(ExpansionEdition $edition, string $locale): array
     {
@@ -115,8 +115,20 @@ final class PublicCards
                 ->orWhere('card_printing_traits.dimension', 'finish'));
         $terms = CardTraitTerm::query()->whereIn('id', $assignments->toBase())->orderBy('sort_order')->orderBy('key')->get();
         $facet = static fn (CardTraitTerm $term): array => ['key' => $term->key, 'name' => CatalogPresentation::displayName($term, $locale)['name']];
+        // A sole value is still useful if it excludes unspecified printings.
+        $filterable = [
+            'language' => $languages->count() > 1 || ($languages->count() === 1
+                && $this->editionPrintings($edition)->whereDoesntHave('languages')->exists()),
+        ];
+        foreach (['rarity', 'finish'] as $dimension) {
+            $count = $terms->where('dimension', $dimension)->count();
+            $filterable[$dimension] = $count > 1 || ($count === 1 && $this->editionPrintings($edition)
+                ->whereDoesntHave('traits', fn (Builder $traits) => $this->effectiveTraits($traits, $dimension))->exists());
+        }
+
 
         return [
+            'filterable' => $filterable,
             'languages' => array_values($languages->map(PublicCatalogPresentation::language(...))->all()),
             'rarities' => array_values($terms->where('dimension', 'rarity')->map($facet)->all()),
             'finishes' => array_values($terms->where('dimension', 'finish')->map($facet)->all()),
@@ -290,7 +302,17 @@ final class PublicCards
     {
         $entryOrder = CardCatalogEntry::query()->select('sort_order')->where('edition_id', $edition->id)
             ->whereColumn('printing_id', 'card_printings.id');
-        $reference = CardReference::query()->select('value')->whereColumn('printing_id', 'card_printings.id')
+        // Numeric runs compare by significant length then digits, avoiding integer
+        // overflow. Equal numbers (2 / 02) retain the printing-key tie breaker.
+        $reference = CardReference::query()->selectRaw(<<<'SQL'
+            (SELECT array_agg(
+                CASE WHEN chunk[1] ~ '^[0-9]+$'
+                    THEN '0' || lpad(length(ltrim(chunk[1], '0'))::text, 10, '0') || ltrim(chunk[1], '0')
+                    ELSE '1' || lower(chunk[1]) END
+                ORDER BY position)
+             FROM regexp_matches(card_references.value, '([0-9]+|[^0-9]+)', 'g')
+                WITH ORDINALITY AS parts(chunk, position))
+            SQL)->whereColumn('printing_id', 'card_printings.id')
             ->orderByDesc('is_primary')->orderBy('sort_order')->orderBy('id')->limit(1);
         $query->orderBy($entryOrder)->orderBy('card_printings.sort_order')->orderBy($reference);
     }

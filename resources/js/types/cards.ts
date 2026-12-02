@@ -233,6 +233,7 @@ export type CardPage = {
         cardSort: 'catalog' | 'name';
     };
     facets: {
+        filterable?: { language: boolean; rarity: boolean; finish: boolean };
         languages: CatalogLanguage[];
         rarities: { key: string; name: string }[];
         finishes: { key: string; name: string }[];

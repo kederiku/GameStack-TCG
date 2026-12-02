@@ -153,3 +153,19 @@ void test('the locale POST follows only the selected assembly anchor', () => {
         ]);
     }
 });
+
+void test('changing a view keeps a valid section anchor and drops unavailable sections', () => {
+    const selected = selectCardView(card, { side: 'back' });
+    assert.ok(
+        cardViewUrl(card.url, selected, '#card-art').endsWith('#card-art'),
+    );
+    assert.ok(
+        cardViewUrl(
+            card.url,
+            { ...selected, placementKey: 'main' },
+            '#card-rules',
+        ).endsWith('#card-rules'),
+    );
+    assert.ok(!cardViewUrl(card.url, selected, '#card-rules').includes('#'));
+    assert.ok(!cardViewUrl(card.url, selected, '#unknown').includes('#'));
+});

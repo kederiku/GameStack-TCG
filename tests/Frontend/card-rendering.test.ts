@@ -307,6 +307,7 @@ async function renderCard(
     locale: 'fr' | 'en',
     side: 'front' | 'back' = 'front',
     returnTo?: string,
+    transform?: (card: CardDetail) => void,
 ) {
     const server = await createSsrTestServer(context);
     try {
@@ -318,6 +319,7 @@ async function renderCard(
         );
         const card = fixture(locale);
         card.selected.sideKey = side;
+        transform?.(card);
         const response = await createInertiaApp({
             page: {
                 component: 'games/card',
@@ -374,6 +376,57 @@ void test('French reference rules preserve provenance, zero lore, unknowns, and 
     assert.match(htmlWithZeroLore, />X</);
     assert.match(htmlWithZeroLore, /Effet Pendule/);
     assert.match(htmlWithZeroLore, /Déclenchement/);
+});
+
+void test('the selected printed name and subtitle lead while reference provenance remains available', async (context) => {
+    const html = await renderCard(context, 'fr', 'front', undefined, (card) => {
+        const snapshot =
+            card.surfaces[0].states[0].placements[0].printedSnapshot!;
+        snapshot.fields.name = {
+            status: 'known',
+            value: [{ language: 'fr', text: 'Mickey Mouse' }],
+        };
+        snapshot.fields.subtitle = {
+            status: 'known',
+            value: [{ language: 'fr', text: 'Sorcier renégat' }],
+        };
+    });
+    assert.match(html, /<h1[^>]*lang="fr"[^>]*>Mickey Mouse<\/h1>/);
+    assert.match(html, /lang="fr"[^>]*>Sorcier renégat/);
+    assert.match(html, /lang="ja"[^>]*>表側の名前/);
+    assert.ok(
+        html.indexOf('Transcription imprimée') <
+            html.indexOf('Reference pendulum rules'),
+    );
+    for (const id of [
+        'card-art',
+        'card-rules',
+        'card-variants',
+        'card-printing-details',
+    ]) {
+        assert.ok(html.includes('href="#' + id + '"'));
+        assert.ok(html.includes('id="' + id + '"'));
+    }
+});
+
+void test('an explicitly absent printed subtitle is not promoted from reference data', async (context) => {
+    for (const status of ['absent', 'unknown'] as const) {
+        const html = await renderCard(
+            context,
+            'fr',
+            'front',
+            undefined,
+            (card) => {
+                card.surfaces[0].states[0].placements[0].printedSnapshot!.fields.subtitle =
+                    { status };
+            },
+        );
+        const header = html.match(/<header[\s\S]*?<\/header>/)?.[0];
+        assert.ok(header);
+        if (status === 'absent') assert.doesNotMatch(header, /副題/);
+        else assert.match(header, /副題/);
+        assert.match(html, /副題/);
+    }
 });
 
 void test('the original transcription is escaped and unknown printed rules stay unknown', async (context) => {
@@ -446,6 +499,15 @@ void test('variant extension, state, and part captions visibly identify their fa
         assert.match(caption, /lang="ja"/);
         assert.match(caption, /Text shown in Japanese/);
     }
+});
+
+void test('assembled rules do not duplicate the main card section anchor', async (context) => {
+    const html = await renderCard(context, 'en', 'front', undefined, (card) => {
+        card.assemblies[0].result = [
+            card.surfaces[0].states[0].placements[0].reference,
+        ];
+    });
+    assert.equal((html.match(/id="card-rules"/g) ?? []).length, 1);
 });
 
 void test('the assembly links to the member placement and depicts its exact view', async (context) => {

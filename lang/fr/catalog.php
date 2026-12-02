@@ -4,6 +4,10 @@ $cardProfiles = (require __DIR__.'/validation.php')['card_profiles'];
 
 return [
     'public-cards' => [
+        'filters-and-sort' => 'Filtres et tri',
+        'on-this-card' => 'Dans cette fiche',
+        'art' => 'Carte',
+        'text-and-rules' => 'Texte et règles',
         'image-unavailable' => 'Image indisponible',
         'front' => 'Recto',
         'back' => 'Verso',
@@ -230,6 +234,8 @@ return [
         'date-not-listed' => 'Date non renseignée',
     ],
     'expansion-card' => [
+        'first-known-release' => 'Première sortie connue',
+        'edition-viewed' => 'Édition consultée',
         'editions-coming-soon' => 'Éditions à venir',
         'available-languages' => 'Langues disponibles',
     ],
@@ -268,6 +274,7 @@ return [
         'all-games' => 'Tous les jeux',
     ],
     'expansion' => [
+        'details-and-releases' => 'Détails de l’édition et sorties',
         'games' => 'Jeux',
         'all-expansions' => 'Toutes les extensions',
         'no-edition' => 'L’édition demandée n’est plus disponible. Aucune autre édition n’est disponible pour le moment.',

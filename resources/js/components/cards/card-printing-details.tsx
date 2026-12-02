@@ -89,7 +89,10 @@ export function CardPrintingDetails({
     const { printingDetails: details } = card;
 
     return (
-        <details className="group rounded-xl border border-border bg-card [overflow-wrap:anywhere]">
+        <details
+            id="card-printing-details"
+            className="group scroll-mt-6 rounded-xl border border-border bg-card [overflow-wrap:anywhere]"
+        >
             <summary className="flex cursor-pointer list-none items-center gap-2 rounded-xl p-4 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden [&::-webkit-details-marker]:hidden">
                 <Printer
                     className="size-4 shrink-0 text-brand-highlight"

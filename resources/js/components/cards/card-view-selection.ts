@@ -63,7 +63,11 @@ export function cardFilterQuery(
     };
 }
 
-export function cardViewUrl(url: string, selection: CardSelection): string {
+export function cardViewUrl(
+    url: string,
+    selection: CardSelection,
+    section = '',
+): string {
     const query = new URLSearchParams(cardViewQuery(selection));
     // Inertia keeps the fragment when the GET URL matches Laravel's normalized query.
     query.sort();
@@ -72,8 +76,13 @@ export function cardViewUrl(url: string, selection: CardSelection): string {
         url +
         '?' +
         query +
-        (selection.assemblyKey === null
-            ? ''
-            : '#assembly-' + selection.assemblyKey)
+        (['#card-art', '#card-printing-details', '#card-variants'].includes(
+            section,
+        ) ||
+        (section === '#card-rules' && selection.placementKey !== null)
+            ? section
+            : selection.assemblyKey === null
+              ? ''
+              : '#assembly-' + selection.assemblyKey)
     );
 }

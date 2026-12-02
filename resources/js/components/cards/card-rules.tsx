@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { CardCost } from '@/components/cards/card-cost';
 import { CardTextFallback } from '@/components/cards/card-tile';
 import { Badge } from '@/components/ui/badge';
@@ -217,9 +218,11 @@ function CardTranscription({ snapshot }: { snapshot: PrintedSnapshot }) {
 }
 
 export function CardRules({
+    id,
     reference,
     printedSnapshot,
 }: {
+    id?: string;
     reference: CardReferenceView;
     printedSnapshot: PrintedSnapshot | null;
 }) {
@@ -227,137 +230,181 @@ export function CardRules({
     const label = useCardLabel();
 
     return (
-        <div className="space-y-5 [overflow-wrap:anywhere]">
-            {reference.description.value !== null && (
-                <section>
-                    <h2 className="mb-2 font-display text-xl font-bold">
-                        {t('catalog.public-cards.description')}
-                    </h2>
-                    <p className="max-w-prose text-sm leading-6 whitespace-pre-wrap text-muted-foreground">
-                        <CardText text={reference.description} />
-                    </p>
-                </section>
-            )}
-            {(reference.fields.length > 0 ||
-                reference.abilities.length > 0 ||
-                reference.verifiedOn) && (
-                <section className="space-y-4 rounded-xl border border-border bg-card p-5">
-                    <h2 className="font-display text-2xl font-bold">
-                        {t('catalog.public-cards.rules')}
-                    </h2>
-                    {reference.fields.length > 0 && (
-                        <dl className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3">
-                            {reference.fields.map((field) => (
-                                <div key={field.key} className="min-w-0">
-                                    <dt className="text-xs text-muted-foreground">
-                                        {field.key === 'lore'
-                                            ? label('fields', field.key)
-                                            : field.label}
-                                    </dt>
-                                    <dd
-                                        lang={field.language ?? undefined}
-                                        className="mt-1 text-sm font-semibold tabular-nums"
-                                    >
-                                        {field.cost !== null ? (
-                                            <CardCost components={field.cost} />
-                                        ) : field.value === '' ? (
-                                            t(
-                                                'catalog.public-cards.empty-value',
-                                            )
-                                        ) : (
-                                            (field.value ??
-                                            t('catalog.public-cards.unknown'))
-                                        )}
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                    )}
-                    {reference.abilities.length > 0 && (
-                        <ol className="divide-y divide-border">
-                            {reference.abilities.map((ability) => (
-                                <li
-                                    key={ability.key}
-                                    className="space-y-2 py-3"
-                                >
-                                    <div className="flex flex-wrap items-baseline gap-2">
-                                        <Badge variant="secondary">
-                                            {label('blocks', ability.kind)}
-                                        </Badge>
-                                        {ability.title.value !== null && (
-                                            <h3 className="font-semibold">
-                                                <CardText
-                                                    text={ability.title}
-                                                />
-                                            </h3>
-                                        )}
-                                        {ability.value !== null && (
-                                            <span className="ml-auto font-semibold tabular-nums">
-                                                {ability.value}
-                                            </span>
-                                        )}
-                                    </div>
-                                    {ability.cost.length > 0 && (
-                                        <CardCost components={ability.cost} />
-                                    )}
-                                    {ability.text.value !== null && (
-                                        <p className="max-w-prose text-sm leading-6 whitespace-pre-wrap">
-                                            <CardText text={ability.text} />
-                                        </p>
-                                    )}
-                                </li>
-                            ))}
-                        </ol>
-                    )}
-                    {reference.verifiedOn && (
-                        <p className="text-xs text-muted-foreground">
-                            {t('catalog.cards.verified_on')}{' '}
-                            <time dateTime={reference.verifiedOn}>
-                                {date(reference.verifiedOn)}
-                            </time>
-                        </p>
-                    )}
-                </section>
-            )}
+        <div id={id} className="scroll-mt-6 space-y-5 [overflow-wrap:anywhere]">
             {printedSnapshot && (
                 <CardTranscription snapshot={printedSnapshot} />
             )}
-            {reference.flavorText.value !== null && (
-                <section>
-                    <h2 className="mb-2 font-display text-xl font-bold">
-                        {t('catalog.public-cards.flavor')}
-                    </h2>
-                    <blockquote className="max-w-prose border-l-2 border-border pl-4 text-sm leading-6 whitespace-pre-wrap text-muted-foreground italic">
-                        <CardText text={reference.flavorText} />
-                    </blockquote>
-                </section>
-            )}
-            {reference.externalReferences.length > 0 && (
-                <section>
-                    <h2 className="mb-2 font-display text-xl font-bold">
-                        {t('catalog.public-cards.external-references')}
-                    </h2>
-                    <ul className="space-y-2 text-sm text-muted-foreground">
-                        {reference.externalReferences.map(
-                            ({ kind, identifier, url }, index) => (
-                                <li key={index}>
-                                    {kind} ·{' '}
-                                    {url ? (
-                                        <a
-                                            className="text-brand-highlight hover:underline"
-                                            href={url}
+            <details
+                className="group rounded-xl border border-border bg-card"
+                open={
+                    !printedSnapshot ||
+                    (!Object.values(printedSnapshot.fields).some(
+                        (field) => field?.status === 'known',
+                    ) &&
+                        printedSnapshot.blocks.status !== 'known')
+                }
+            >
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-xl p-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                    {t('catalog.public-cards.rules')}
+                    <ChevronDown
+                        className="ml-auto size-4 shrink-0 group-open:rotate-180"
+                        aria-hidden="true"
+                    />
+                </summary>
+                <div className="space-y-5 border-t border-border p-5">
+                    {reference.name.value && (
+                        <p className="font-semibold">
+                            <CardText text={reference.name} />
+                        </p>
+                    )}
+                    {reference.subtitle.value && (
+                        <p className="text-sm text-muted-foreground">
+                            <CardText text={reference.subtitle} />
+                        </p>
+                    )}
+                    {reference.description.value !== null && (
+                        <section>
+                            <h2 className="mb-2 font-display text-xl font-bold">
+                                {t('catalog.public-cards.description')}
+                            </h2>
+                            <p className="max-w-prose text-sm leading-6 whitespace-pre-wrap text-muted-foreground">
+                                <CardText text={reference.description} />
+                            </p>
+                        </section>
+                    )}
+                    {(reference.fields.length > 0 ||
+                        reference.abilities.length > 0 ||
+                        reference.verifiedOn) && (
+                        <section className="space-y-4">
+                            {reference.fields.length > 0 && (
+                                <dl className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3">
+                                    {reference.fields.map((field) => (
+                                        <div
+                                            key={field.key}
+                                            className="min-w-0"
                                         >
-                                            {identifier}
-                                        </a>
-                                    ) : (
-                                        identifier
-                                    )}
-                                </li>
-                            ),
-                        )}
-                    </ul>
-                </section>
-            )}
+                                            <dt className="text-xs text-muted-foreground">
+                                                {field.key === 'lore'
+                                                    ? label('fields', field.key)
+                                                    : field.label}
+                                            </dt>
+                                            <dd
+                                                lang={
+                                                    field.language ?? undefined
+                                                }
+                                                className="mt-1 text-sm font-semibold tabular-nums"
+                                            >
+                                                {field.cost !== null ? (
+                                                    <CardCost
+                                                        components={field.cost}
+                                                    />
+                                                ) : field.value === '' ? (
+                                                    t(
+                                                        'catalog.public-cards.empty-value',
+                                                    )
+                                                ) : (
+                                                    (field.value ??
+                                                    t(
+                                                        'catalog.public-cards.unknown',
+                                                    ))
+                                                )}
+                                            </dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                            )}
+                            {reference.abilities.length > 0 && (
+                                <ol className="divide-y divide-border">
+                                    {reference.abilities.map((ability) => (
+                                        <li
+                                            key={ability.key}
+                                            className="space-y-2 py-3"
+                                        >
+                                            <div className="flex flex-wrap items-baseline gap-2">
+                                                <Badge variant="secondary">
+                                                    {label(
+                                                        'blocks',
+                                                        ability.kind,
+                                                    )}
+                                                </Badge>
+                                                {ability.title.value !==
+                                                    null && (
+                                                    <h3 className="font-semibold">
+                                                        <CardText
+                                                            text={ability.title}
+                                                        />
+                                                    </h3>
+                                                )}
+                                                {ability.value !== null && (
+                                                    <span className="ml-auto font-semibold tabular-nums">
+                                                        {ability.value}
+                                                    </span>
+                                                )}
+                                            </div>
+                                            {ability.cost.length > 0 && (
+                                                <CardCost
+                                                    components={ability.cost}
+                                                />
+                                            )}
+                                            {ability.text.value !== null && (
+                                                <p className="max-w-prose text-sm leading-6 whitespace-pre-wrap">
+                                                    <CardText
+                                                        text={ability.text}
+                                                    />
+                                                </p>
+                                            )}
+                                        </li>
+                                    ))}
+                                </ol>
+                            )}
+                            {reference.verifiedOn && (
+                                <p className="text-xs text-muted-foreground">
+                                    {t('catalog.cards.verified_on')}{' '}
+                                    <time dateTime={reference.verifiedOn}>
+                                        {date(reference.verifiedOn)}
+                                    </time>
+                                </p>
+                            )}
+                        </section>
+                    )}
+                    {reference.flavorText.value !== null && (
+                        <section>
+                            <h2 className="mb-2 font-display text-xl font-bold">
+                                {t('catalog.public-cards.flavor')}
+                            </h2>
+                            <blockquote className="max-w-prose border-l-2 border-border pl-4 text-sm leading-6 whitespace-pre-wrap text-muted-foreground italic">
+                                <CardText text={reference.flavorText} />
+                            </blockquote>
+                        </section>
+                    )}
+                    {reference.externalReferences.length > 0 && (
+                        <section>
+                            <h2 className="mb-2 font-display text-xl font-bold">
+                                {t('catalog.public-cards.external-references')}
+                            </h2>
+                            <ul className="space-y-2 text-sm text-muted-foreground">
+                                {reference.externalReferences.map(
+                                    ({ kind, identifier, url }, index) => (
+                                        <li key={index}>
+                                            {kind} ·{' '}
+                                            {url ? (
+                                                <a
+                                                    className="text-brand-highlight hover:underline"
+                                                    href={url}
+                                                >
+                                                    {identifier}
+                                                </a>
+                                            ) : (
+                                                identifier
+                                            )}
+                                        </li>
+                                    ),
+                                )}
+                            </ul>
+                        </section>
+                    )}
+                </div>
+            </details>
         </div>
     );
 }

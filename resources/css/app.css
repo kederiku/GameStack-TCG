@@ -46,9 +46,12 @@
 
     --color-destructive: var(--destructive);
     --color-destructive-foreground: var(--destructive-foreground);
+    --color-error-text: var(--error-text);
 
     --color-border: var(--border);
     --color-input: var(--input);
+    --color-control: var(--control);
+    --color-control-hover: var(--control-hover);
     --color-ring: var(--ring);
 
     --color-chart-1: var(--chart-1);
@@ -304,8 +307,11 @@
     --accent-foreground: #172131;
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.577 0.245 27.325);
+    --error-text: #b91c1c;
     --border: #d9e0eb;
     --input: #6b7890;
+    --control: #ffffff;
+    --control-hover: #e4ebf8;
     --ring: #3767ef;
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.704);
@@ -341,8 +347,11 @@
     --accent-foreground: #f3f6fb;
     --destructive: oklch(0.396 0.141 25.723);
     --destructive-foreground: oklch(0.637 0.237 25.331);
+    --error-text: #fca5a5;
     --border: #344056;
     --input: #71829f;
+    --control: #212937;
+    --control-hover: #2d3c56;
     --ring: #86b9ff;
     --chart-1: oklch(0.488 0.243 264.376);
     --chart-2: oklch(0.696 0.17 162.48);
@@ -397,4 +406,10 @@
         animation: none;
         transition: none;
     }
+}
+
+/* Search fields expose one explicit, keyboard-accessible clear command. */
+[data-slot='input'][type='search']::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
 }

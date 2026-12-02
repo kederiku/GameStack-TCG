@@ -15,14 +15,11 @@ export function GameCatalogHeading({
 }) {
     const { t, tChoice } = useLocale();
     return (
-        <section className="flex flex-col justify-between gap-4 py-5 sm:gap-8 sm:py-12 lg:flex-row lg:items-center">
+        <section className="flex flex-col justify-between gap-4 py-5 lg:flex-row lg:items-center lg:gap-8 lg:py-8">
             <div className="min-w-0 lg:max-w-[60%]">
-                <p className="mb-2 text-[11px] font-semibold tracking-[0.16em] text-brand-highlight uppercase">
-                    {t('catalog.game-catalog-heading.the-catalog')}
-                </p>
                 <h1
                     lang={game.nameLanguage ?? ''}
-                    className="font-display text-4xl leading-none font-black tracking-tight [overflow-wrap:anywhere] uppercase sm:text-7xl lg:text-8xl"
+                    className="font-display text-4xl leading-none font-black tracking-tight [overflow-wrap:anywhere] uppercase lg:text-6xl"
                 >
                     {game.name}
                     <span className="text-primary">.</span>
@@ -39,14 +36,15 @@ export function GameCatalogHeading({
                     </p>
                 )}
             </div>
-            <div className="flex max-w-full shrink-0 items-center justify-between gap-4 sm:ml-auto sm:block">
+            <div className="flex max-w-full shrink-0 items-center justify-between gap-4 lg:ml-auto lg:block">
                 <div className="flex items-center justify-end gap-3 sm:gap-7">
                     <GameImage
                         game={game}
-                        className="h-12 w-16 bg-transparent p-1 sm:h-25 sm:w-40"
+                        className="h-12 w-16 bg-transparent p-1 lg:h-16 lg:w-24"
+                        fallbackClassName="hidden"
                     />
                     <div className="border-l border-border pl-3 sm:pl-7">
-                        <strong className="font-display text-2xl leading-none font-bold sm:text-[42px]">
+                        <strong className="font-display text-2xl leading-none font-bold lg:text-4xl">
                             {total}
                         </strong>
                         <span className="mt-1 block text-[11px] text-muted-foreground sm:mt-2">

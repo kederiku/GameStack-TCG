@@ -11,10 +11,12 @@ export function CardGrid({
     cards,
     returnTo,
     resetUrl,
+    catalogUrl,
 }: {
     cards: CardPage;
     returnTo?: string;
     resetUrl?: string;
+    catalogUrl?: string;
 }) {
     const { t } = useLocale();
     const { filters } = cards;
@@ -41,6 +43,13 @@ export function CardGrid({
                     <Button asChild variant="outline">
                         <Link href={resetUrl} preserveScroll>
                             {t('catalog.show.reset-filters')}
+                        </Link>
+                    </Button>
+                )}
+                {!filtered && catalogUrl && (
+                    <Button asChild variant="outline">
+                        <Link href={catalogUrl}>
+                            {t('catalog.expansion.all-expansions')}
                         </Link>
                     </Button>
                 )}

@@ -80,7 +80,7 @@ export function CardVariants({
     return (
         <>
             {byEdition.size > 0 && (
-                <section className="space-y-4">
+                <section id="card-variants" className="scroll-mt-6 space-y-4">
                     <h2 className="font-display text-2xl font-bold">
                         {t('catalog.public-cards.variants')}
                     </h2>

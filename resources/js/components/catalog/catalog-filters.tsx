@@ -81,9 +81,16 @@ export function CatalogFilters({
     ];
     return (
         <div className="space-y-4 sm:space-y-6">
-            {data.catalogs.length > 0 && (
+            {(data.catalogs.length > 1 ||
+                Boolean(
+                    data.filters.catalog &&
+                    data.filters.catalog !== '*' &&
+                    !data.catalogs.some(
+                        (catalog) => catalog.key === data.filters.catalog,
+                    ),
+                )) && (
                 <>
-                    <div className="sm:hidden">
+                    <div className="lg:hidden">
                         <FilterSelect
                             label={t('catalog.catalog-filters.catalogs')}
                             value={data.filters.catalog}
@@ -96,7 +103,7 @@ export function CatalogFilters({
                             }))}
                         />
                     </div>
-                    <div className="hidden sm:block">
+                    <div className="hidden lg:block">
                         <SegmentedPicker
                             label={t('catalog.catalog-filters.catalogs')}
                             value={data.filters.catalog}
@@ -109,14 +116,14 @@ export function CatalogFilters({
                 </>
             )}
             <form
-                className="grid grid-cols-2 items-end gap-3 md:grid-cols-[minmax(0,1fr)_10rem_9rem_9rem]"
+                className="grid grid-cols-2 items-end gap-3 lg:grid-cols-[minmax(0,1fr)_10rem_9rem_9rem]"
                 role="search"
                 onSubmit={(event) => {
                     event.preventDefault();
                     update({ q: query });
                 }}
             >
-                <div className="relative col-span-2 md:col-span-1">
+                <div className="relative col-span-2 lg:col-span-1">
                     <Label htmlFor="catalog-search" className="sr-only">
                         {t('catalog.catalog-filters.search-expansions')}
                     </Label>
