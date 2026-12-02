@@ -1,3 +1,4 @@
+import { withReturnTo } from '@/lib/catalog-return';
 import { Link } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import {
@@ -7,12 +8,18 @@ import {
 import { useLocale } from '@/hooks/use-locale';
 import type { CardDetail, CardEditionLink, CardSummary } from '@/types/cards';
 
-function PrintingLink({ printing }: { printing: CardSummary }) {
+function PrintingLink({
+    printing,
+    returnTo,
+}: {
+    printing: CardSummary;
+    returnTo?: string;
+}) {
     const { languageName } = useLocale();
 
     return (
         <Link
-            href={printing.url}
+            href={withReturnTo(printing.url, returnTo)}
             className="group block h-full min-w-0 space-y-2 rounded-xl border border-border bg-card p-4 [overflow-wrap:anywhere] hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
         >
             <div className="flex items-start gap-3">
@@ -49,9 +56,10 @@ function PrintingLink({ printing }: { printing: CardSummary }) {
 }
 
 export function CardVariants({
+    returnTo,
     variants,
     mechanicalFamily,
-}: Pick<CardDetail, 'variants' | 'mechanicalFamily'>) {
+}: Pick<CardDetail, 'variants' | 'mechanicalFamily'> & { returnTo?: string }) {
     const { t, languageName } = useLocale();
     const byEdition = new Map<
         string,
@@ -109,7 +117,10 @@ export function CardVariants({
                             <ul className="grid gap-3 sm:grid-cols-2">
                                 {printings.map((printing) => (
                                     <li key={printing.key} className="min-w-0">
-                                        <PrintingLink printing={printing} />
+                                        <PrintingLink
+                                            printing={printing}
+                                            returnTo={returnTo}
+                                        />
                                     </li>
                                 ))}
                             </ul>
@@ -125,7 +136,10 @@ export function CardVariants({
                     <ul className="grid gap-3 sm:grid-cols-2">
                         {mechanicalFamily.map((printing) => (
                             <li key={printing.key} className="min-w-0">
-                                <PrintingLink printing={printing} />
+                                <PrintingLink
+                                    printing={printing}
+                                    returnTo={returnTo}
+                                />
                             </li>
                         ))}
                     </ul>

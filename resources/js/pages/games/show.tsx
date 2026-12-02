@@ -1,5 +1,5 @@
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { ChevronDown, Layers2, Search, X } from 'lucide-react';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { CatalogFilters } from '@/components/catalog/catalog-filters';
@@ -34,6 +34,7 @@ export default function GameShow({
     gameDetails: GameDetails;
     catalogData: CatalogData;
 }) {
+    const { url } = usePage();
     const routes = useLocalizedRoutes();
     const { t, tChoice, languageName } = useLocale();
     const groups: PublicExpansion[][] = [];
@@ -180,6 +181,7 @@ export default function GameShow({
                                 <div className="grid gap-4 md:grid-cols-2">
                                     {expansions.map((expansion) => (
                                         <ExpansionCard
+                                            returnTo={url}
                                             key={expansion.id}
                                             expansion={expansion}
                                         />

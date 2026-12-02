@@ -186,6 +186,15 @@ function TwoFactorVerificationStep({
                         <div className="flex w-full flex-col items-center space-y-3 py-2">
                             <InputOTP
                                 id="otp"
+                                aria-invalid={Boolean(
+                                    errors?.confirmTwoFactorAuthentication
+                                        ?.code,
+                                )}
+                                aria-describedby={
+                                    errors?.confirmTwoFactorAuthentication?.code
+                                        ? 'otp-error'
+                                        : undefined
+                                }
                                 aria-label={t(
                                     'auth.two-factor-setup-modal.sixdigit-authentication-code',
                                 )}
@@ -210,6 +219,8 @@ function TwoFactorVerificationStep({
                                 </InputOTPGroup>
                             </InputOTP>
                             <InputError
+                                id="otp-error"
+                                role="alert"
                                 message={
                                     errors?.confirmTwoFactorAuthentication?.code
                                 }

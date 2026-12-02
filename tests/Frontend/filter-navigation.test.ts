@@ -75,3 +75,24 @@ void test('typing a newer query cancels the old response before debounce expires
     assert.deepEqual(visits, [{ q: '1' }, { q: '151' }]);
     navigation.cancel();
 });
+
+void test('resetting card facets cancels a queued search and removes nullable selections', async () => {
+    const visits: object[] = [];
+    const navigation = createFilterNavigation<{
+        q: string;
+        rarity: string | null;
+        cardLanguage: string | null;
+    }>(
+        { q: '', rarity: 'rare', cardLanguage: 'ja' },
+        (filters) => {
+            visits.push(filters);
+            return () => {};
+        },
+        15,
+    );
+    navigation.change({ q: 'Nami' }, true);
+    navigation.change({ q: '', rarity: null, cardLanguage: null });
+    await wait(35);
+    assert.deepEqual(visits, [{ q: '', rarity: null, cardLanguage: null }]);
+    navigation.cancel();
+});

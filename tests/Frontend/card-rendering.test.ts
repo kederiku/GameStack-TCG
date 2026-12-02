@@ -399,7 +399,17 @@ void test('the selected back supplies its own image, name, traits, stats and cre
 
 void test('variants link to their own printing and identify edition, language and finish', async (context) => {
     const html = await renderCard(context, 'en');
-    assert.match(html, /href="\/en\/tcg\/cards\/printings\/foil"/);
+    const variantHref = html.match(/href="([^" ]*\/foil[^" ]*)"/)?.[1];
+    assert.ok(variantHref);
+    const variantUrl = new URL(
+        variantHref.replaceAll('&amp;', '&'),
+        'https://example.test',
+    );
+    assert.equal(variantUrl.pathname, '/en/tcg/cards/printings/foil');
+    assert.equal(
+        variantUrl.searchParams.get('returnTo'),
+        '/en/tcg/intl/base?edition=ja',
+    );
     assert.match(html, /Official Edition/);
     assert.match(html, /Japanese/);
     assert.match(html, /Holographic/);
@@ -433,9 +443,19 @@ void test('variant extension, state, and part captions visibly identify their fa
 void test('the assembly links to the member placement and depicts its exact view', async (context) => {
     const html = await renderCard(context, 'en');
     const panel = html.slice(html.indexOf('id="assembly-panorama"'));
-    assert.match(
-        panel,
-        /href="\/en\/tcg\/cards\/printings\/sample\?part=01&amp;side=back&amp;state=01"/,
+    const memberHref = panel.match(/href="([^" ]*\/sample\?[^" ]*)"/)?.[1];
+    assert.ok(memberHref);
+    const memberUrl = new URL(
+        memberHref.replaceAll('&amp;', '&'),
+        'https://example.test',
+    );
+    assert.equal(memberUrl.pathname, '/en/tcg/cards/printings/sample');
+    assert.equal(memberUrl.searchParams.get('part'), '01');
+    assert.equal(memberUrl.searchParams.get('side'), 'back');
+    assert.equal(memberUrl.searchParams.get('state'), '01');
+    assert.equal(
+        memberUrl.searchParams.get('returnTo'),
+        '/en/tcg/intl/base?edition=ja',
     );
     assert.match(panel, /src="\/exact-member.avif"/);
     assert.doesNotMatch(panel, /default-member.avif/);

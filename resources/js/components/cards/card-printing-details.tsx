@@ -1,3 +1,4 @@
+import { withReturnTo } from '@/lib/catalog-return';
 import { Link } from '@inertiajs/react';
 import { ChevronDown, Printer } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -76,10 +77,12 @@ export function CardPrintingDetails({
     card,
     selection,
     surface,
+    returnTo,
 }: {
     card: CardDetail;
     selection: CardSelection;
     surface: CardSurface;
+    returnTo?: string;
 }) {
     const { t, languageName } = useLocale();
     const label = useCardLabel();
@@ -206,12 +209,12 @@ export function CardPrintingDetails({
                                                 <Link
                                                     preserveScroll
                                                     preserveState
-                                                    href={cardViewUrl(
-                                                        card.url,
-                                                        {
+                                                    href={withReturnTo(
+                                                        cardViewUrl(card.url, {
                                                             ...selection,
                                                             ...placement,
-                                                        },
+                                                        }),
+                                                        returnTo,
                                                     )}
                                                     className="text-brand-highlight hover:underline"
                                                 >
@@ -277,7 +280,12 @@ export function CardPrintingDetails({
 export function CardEditions({
     catalogEntries,
     printingRelations,
-}: Pick<CardDetail, 'catalogEntries' | 'printingRelations'>) {
+    returnTo,
+    catalogReturnTo,
+}: Pick<CardDetail, 'catalogEntries' | 'printingRelations'> & {
+    returnTo?: string;
+    catalogReturnTo?: string;
+}) {
     const { t, date, languageName } = useLocale();
     const { channels, statuses } = useCatalogLabels();
 
@@ -300,7 +308,10 @@ export function CardEditions({
                                 <li key={url} className="space-y-3 p-4">
                                     <h3 className="font-semibold">
                                         <Link
-                                            href={url}
+                                            href={withReturnTo(
+                                                url,
+                                                catalogReturnTo,
+                                            )}
                                             className="text-brand-highlight hover:underline"
                                         >
                                             <span
@@ -447,7 +458,10 @@ export function CardEditions({
                                     </Badge>
                                     <p>
                                         <Link
-                                            href={printing.url}
+                                            href={withReturnTo(
+                                                printing.url,
+                                                returnTo,
+                                            )}
                                             lang={
                                                 printing.title.language ??
                                                 undefined

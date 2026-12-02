@@ -1,10 +1,9 @@
+import { createFilterNavigation } from '@/lib/filter-navigation';
+import { registerPendingNavigation } from '@/lib/localized-navigation';
 import { router } from '@inertiajs/react';
-import { Search } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import {
-    cardFilterQuery,
-    cardFiltersAfterResponse,
-} from '@/components/cards/card-view-selection';
+import { Search, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { cardFilterQuery } from '@/components/cards/card-view-selection';
 import { FilterSelect } from '@/components/filter-select';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -40,30 +39,46 @@ export function CardFilters({
 }) {
     const { t, languageName } = useLocale();
     const { filters, facets } = cards;
-    const [{ draft }, setDraft] = useState<{
-        draft: CardPage['filters'];
-        submittedQuery: string | null;
-    }>({ draft: filters, submittedQuery: null });
-
+    const [draft, setDraft] = useState(filters);
+    const navigation = useMemo(
+        () =>
+            createFilterNavigation(filters, (next, replace) => {
+                let cancel = () => {};
+                router.get(url, cardFilterQuery(next, edition), {
+                    preserveScroll: true,
+                    preserveState: true,
+                    replace,
+                    onCancelToken: (token) => {
+                        cancel = () => token.cancel();
+                    },
+                });
+                return () => cancel();
+            }),
+        [filters, edition, url],
+    );
     useEffect(() => {
-        setDraft((current) => ({
-            draft: cardFiltersAfterResponse(
-                filters,
-                current.submittedQuery,
-                current.draft.q,
-            ),
-            submittedQuery: null,
-        }));
-    }, [filters]);
-
-    function update(values: Partial<CardPage['filters']>) {
-        const next = { ...draft, ...values };
-        setDraft({ draft: next, submittedQuery: next.q });
-        router.get(url, cardFilterQuery(next, edition), {
-            preserveScroll: true,
-            preserveState: true,
-        });
+        setDraft(filters);
+        const unregister = registerPendingNavigation(navigation.cancel);
+        const unsubscribe = router.on('before', navigation.cancel);
+        window.addEventListener('popstate', navigation.cancel);
+        return () => {
+            unregister();
+            unsubscribe();
+            navigation.cancel();
+            window.removeEventListener('popstate', navigation.cancel);
+        };
+    }, [filters, navigation]);
+    function update(values: Partial<CardPage['filters']>, debounce = false) {
+        setDraft((current) => ({ ...current, ...values }));
+        navigation.change(values, debounce);
     }
+    const filtered = Boolean(
+        draft.q ||
+        draft.cardLanguage ||
+        draft.rarity ||
+        draft.finish ||
+        draft.cardSort !== 'catalog',
+    );
 
     return (
         <form
@@ -82,33 +97,38 @@ export function CardFilters({
                 >
                     {t('catalog.public-cards.search')}
                 </Label>
-                <div className="flex gap-2">
+                <div className="relative">
+                    <Search
+                        className="pointer-events-none absolute top-3.5 left-3.5 size-4 text-muted-foreground"
+                        aria-hidden="true"
+                    />
                     <Input
                         id="card-search"
                         type="search"
                         maxLength={150}
                         value={draft.q}
-                        className="h-11 min-w-0 bg-card"
+                        className="h-11 min-w-0 bg-card px-10 text-base md:text-sm"
                         placeholder={t(
                             'catalog.public-cards.search-placeholder',
                         )}
                         onChange={(event) => {
-                            const q = event.target.value;
-                            setDraft((current) => ({
-                                ...current,
-                                draft: { ...current.draft, q },
-                            }));
+                            update({ q: event.target.value }, true);
                         }}
                     />
-                    <Button
-                        type="submit"
-                        variant="secondary"
-                        size="icon"
-                        className="size-11 shrink-0"
-                        aria-label={t('catalog.public-cards.search-action')}
-                    >
-                        <Search aria-hidden="true" />
-                    </Button>
+                    {draft.q && (
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="absolute top-0.5 right-1 size-10"
+                            aria-label={t(
+                                'catalog.catalog-filters.clear-search',
+                            )}
+                            onClick={() => update({ q: '' })}
+                        >
+                            <X className="size-4" aria-hidden="true" />
+                        </Button>
+                    )}
                 </div>
             </div>
             <FilterSelect
@@ -179,6 +199,25 @@ export function CardFilters({
                     },
                 ]}
             />
+            {filtered && (
+                <Button
+                    type="button"
+                    variant="ghost"
+                    className="col-span-2 justify-self-start lg:col-span-5"
+                    onClick={() =>
+                        update({
+                            q: '',
+                            cardLanguage: null,
+                            rarity: null,
+                            finish: null,
+                            cardSort: 'catalog',
+                        })
+                    }
+                >
+                    <X className="size-4" aria-hidden="true" />
+                    {t('catalog.show.reset-filters')}
+                </Button>
+            )}
         </form>
     );
 }

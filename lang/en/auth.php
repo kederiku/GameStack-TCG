@@ -1,6 +1,13 @@
 <?php
 
 return [
+    'password-requirements' => [
+        'minimum' => 'At least :count characters.',
+        'lower' => 'One lowercase letter.',
+        'upper' => 'One uppercase letter.',
+        'digit' => 'One number.',
+        'special' => 'One symbol.',
+    ],
     'failed' => 'These credentials do not match our records.',
     'password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',

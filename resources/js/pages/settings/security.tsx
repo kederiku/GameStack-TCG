@@ -1,3 +1,4 @@
+import { PasswordRequirements } from '@/components/password-requirements';
 import { useLocale } from '@/hooks/use-locale';
 import { Form, Head } from '@inertiajs/react';
 import { LockKeyhole, Save } from 'lucide-react';
@@ -5,7 +6,7 @@ import { useRef } from 'react';
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
 import SettingsSection from '@/components/settings-section';
 import { Spinner } from '@/components/ui/spinner';
-import InputError from '@/components/input-error';
+import { FormField } from '@/components/form-field';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -60,7 +61,10 @@ export default function Security(props: Props) {
                 >
                     {({ errors, processing }) => (
                         <>
-                            <div className="grid gap-2">
+                            <FormField
+                                id="current_password"
+                                error={errors.current_password}
+                            >
                                 <Label htmlFor="current_password">
                                     {t('account.security.current-password')}
                                 </Label>
@@ -75,11 +79,17 @@ export default function Security(props: Props) {
                                         'account.security.current-password',
                                     )}
                                 />
+                            </FormField>
 
-                                <InputError message={errors.current_password} />
-                            </div>
-
-                            <div className="grid gap-2">
+                            <FormField
+                                id="password"
+                                error={errors.password}
+                                hint={
+                                    <PasswordRequirements
+                                        rules={props.passwordRules}
+                                    />
+                                }
+                            >
                                 <Label htmlFor="password">
                                     {t('account.security.new-password')}
                                 </Label>
@@ -95,11 +105,12 @@ export default function Security(props: Props) {
                                     )}
                                     passwordrules={props.passwordRules}
                                 />
+                            </FormField>
 
-                                <InputError message={errors.password} />
-                            </div>
-
-                            <div className="grid gap-2">
+                            <FormField
+                                id="password_confirmation"
+                                error={errors.password_confirmation}
+                            >
                                 <Label htmlFor="password_confirmation">
                                     {t('account.security.confirm-password')}
                                 </Label>
@@ -114,11 +125,7 @@ export default function Security(props: Props) {
                                     )}
                                     passwordrules={props.passwordRules}
                                 />
-
-                                <InputError
-                                    message={errors.password_confirmation}
-                                />
-                            </div>
+                            </FormField>
 
                             <div className="flex flex-wrap items-center gap-4 border-t border-border pt-5">
                                 <Button

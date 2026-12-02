@@ -1,8 +1,10 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { useFieldControl } from "@/components/form-field"
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+  const field = useFieldControl()
   return (
     <input
       type={type}
@@ -14,6 +16,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
         className
       )}
       {...props}
+      {...field}
     />
   )
 }

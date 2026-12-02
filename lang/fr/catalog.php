@@ -4,6 +4,7 @@ $cardProfiles = (require __DIR__.'/validation.php')['card_profiles'];
 
 return [
     'public-cards' => [
+        'image-unavailable' => 'Image indisponible',
         'front' => 'Recto',
         'back' => 'Verso',
         'title' => 'Cartes',

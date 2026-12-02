@@ -1,5 +1,6 @@
+import { getReturnTo, withReturnTo } from '@/lib/catalog-return';
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { CardFilters } from '@/components/cards/card-filters';
@@ -27,7 +28,14 @@ export default function ExpansionShow({
     const { types, statuses } = useCatalogLabels();
     const edition = expansion.selectedEdition;
     const { cards } = expansion;
-    const catalogUrl = `${currentGame.url}?catalog=${encodeURIComponent(expansion.catalog.key)}`;
+    const { url } = usePage();
+    const fallbackUrl = `${currentGame.url}?catalog=${encodeURIComponent(expansion.catalog.key)}`;
+    const catalogUrl = getReturnTo(url, [currentGame.url], fallbackUrl);
+    const contextualUrl = withReturnTo(expansion.url, catalogUrl);
+    const resetUrl = withReturnTo(
+        `${expansion.url}?edition=${encodeURIComponent(edition?.language.code ?? '')}`,
+        catalogUrl,
+    );
     return (
         <>
             <Head title={`${expansion.name} — ${currentGame.name}`}>
@@ -137,7 +145,7 @@ export default function ExpansionShow({
                                         value={edition.language.code}
                                         onValueChange={(language) =>
                                             router.get(
-                                                expansion.url,
+                                                contextualUrl,
                                                 {
                                                     edition: language,
                                                 },
@@ -254,10 +262,14 @@ export default function ExpansionShow({
                             key={expansion.url + ':' + edition.language.code}
                             cards={cards}
                             edition={edition.language.code}
-                            url={expansion.url}
+                            url={contextualUrl}
                         />
                     )}
-                    <CardGrid cards={cards} />
+                    <CardGrid
+                        cards={cards}
+                        returnTo={url}
+                        resetUrl={resetUrl}
+                    />
                 </section>
                 {expansion.related.length > 0 && (
                     <section className="mt-10">
@@ -269,7 +281,11 @@ export default function ExpansionShow({
                         </p>
                         <div className="grid gap-4 md:grid-cols-2">
                             {expansion.related.map((item) => (
-                                <ExpansionCard key={item.id} expansion={item} />
+                                <ExpansionCard
+                                    key={item.id}
+                                    expansion={item}
+                                    returnTo={catalogUrl}
+                                />
                             ))}
                         </div>
                     </section>

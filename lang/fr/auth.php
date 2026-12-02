@@ -1,6 +1,13 @@
 <?php
 
 return [
+    'password-requirements' => [
+        'minimum' => 'Au moins :count caractères.',
+        'lower' => 'Une lettre minuscule.',
+        'upper' => 'Une lettre majuscule.',
+        'digit' => 'Un chiffre.',
+        'special' => 'Un symbole.',
+    ],
     'failed' => 'Les identifiants fournis ne correspondent à aucun compte.',
     'password' => 'Le mot de passe fourni est incorrect.',
     'throttle' => 'Trop de tentatives de connexion. Réessayez dans :seconds secondes.',

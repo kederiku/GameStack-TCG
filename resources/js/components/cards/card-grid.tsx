@@ -1,3 +1,5 @@
+import { Link } from '@inertiajs/react';
+import { Button } from '@/components/ui/button';
 import { Layers2 } from 'lucide-react';
 import { CardTile } from '@/components/cards/card-tile';
 import { EmptyState } from '@/components/empty-state';
@@ -5,7 +7,15 @@ import { CatalogPagination } from '@/components/catalog/catalog-pagination';
 import { useLocale } from '@/hooks/use-locale';
 import type { CardPage } from '@/types/cards';
 
-export function CardGrid({ cards }: { cards: CardPage }) {
+export function CardGrid({
+    cards,
+    returnTo,
+    resetUrl,
+}: {
+    cards: CardPage;
+    returnTo?: string;
+    resetUrl?: string;
+}) {
     const { t } = useLocale();
     const { filters } = cards;
     const filtered = Boolean(
@@ -26,7 +36,15 @@ export function CardGrid({ cards }: { cards: CardPage }) {
                         ? 'catalog.public-cards.filter-help'
                         : 'catalog.public-cards.empty-edition',
                 )}
-            />
+            >
+                {filtered && resetUrl && (
+                    <Button asChild variant="outline">
+                        <Link href={resetUrl} preserveScroll>
+                            {t('catalog.show.reset-filters')}
+                        </Link>
+                    </Button>
+                )}
+            </EmptyState>
         );
     }
 
@@ -35,7 +53,7 @@ export function CardGrid({ cards }: { cards: CardPage }) {
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 xl:grid-cols-6">
                 {cards.data.map((printing) => (
                     <li key={printing.key} className="min-w-0">
-                        <CardTile printing={printing} />
+                        <CardTile printing={printing} returnTo={returnTo} />
                     </li>
                 ))}
             </ul>

@@ -1,4 +1,5 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { getReturnTo, withReturnTo } from '@/lib/catalog-return';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { CardAssembly } from '@/components/cards/card-assembly';
@@ -50,7 +51,22 @@ export default function CardShow({
     const title = reference?.name.value ? reference.name : card.title;
     const distinctPrintingTitle =
         card.title.value !== null && card.title.value !== title.value;
-    const edition = card.catalogEntries[0];
+    const { url } = usePage();
+    const returnTo = getReturnTo(
+        url,
+        card.catalogEntries.map((entry) => entry.url),
+        card.catalogEntries[0]?.url ?? currentGame.url,
+    );
+    const returnedEdition = new URL(
+        returnTo,
+        'https://catalog.invalid',
+    ).searchParams.get('edition');
+    const edition =
+        card.catalogEntries.find(
+            (entry) =>
+                entry.url.split('?')[0] === returnTo.split('?')[0] &&
+                (!returnedEdition || entry.language.code === returnedEdition),
+        ) ?? card.catalogEntries[0];
     const assembly = card.assemblies.find(
         (item) => item.key === selection.assemblyKey,
     );
@@ -58,7 +74,7 @@ export default function CardShow({
     function showView(requested: CardSelection) {
         const next = selectCardView(card, cardViewQuery(requested));
         router.get(
-            cardViewUrl(card.url, next),
+            withReturnTo(cardViewUrl(card.url, next), returnTo),
             {},
             {
                 preserveScroll: true,
@@ -93,7 +109,7 @@ export default function CardShow({
                                       lang:
                                           edition.expansionTitle.language ??
                                           edition.language.code,
-                                      href: edition.url,
+                                      href: returnTo,
                                   },
                               ]
                             : []),
@@ -107,7 +123,7 @@ export default function CardShow({
             </div>
             {edition && (
                 <Button asChild variant="ghost" className="mt-5 -ml-3">
-                    <Link href={edition.url}>
+                    <Link href={returnTo}>
                         <ArrowLeft className="size-4" aria-hidden="true" />
                         {t('catalog.public-cards.back-to-edition')}
                     </Link>
@@ -219,6 +235,7 @@ export default function CardShow({
                         onSelect={showView}
                     />
                     <CardPrintingDetails
+                        returnTo={returnTo}
                         card={card}
                         selection={selection}
                         surface={surface}
@@ -232,6 +249,7 @@ export default function CardShow({
                         />
                     )}
                     <CardVariants
+                        returnTo={returnTo}
                         variants={card.variants}
                         mechanicalFamily={card.mechanicalFamily}
                     />
@@ -256,10 +274,13 @@ export default function CardShow({
                                             className="h-auto min-h-9 max-w-full whitespace-normal"
                                         >
                                             <Link
-                                                href={cardViewUrl(card.url, {
-                                                    ...selection,
-                                                    assemblyKey: item.key,
-                                                })}
+                                                href={withReturnTo(
+                                                    cardViewUrl(card.url, {
+                                                        ...selection,
+                                                        assemblyKey: item.key,
+                                                    }),
+                                                    returnTo,
+                                                )}
                                                 aria-current={
                                                     item.key === assembly?.key
                                                         ? 'location'
@@ -276,10 +297,21 @@ export default function CardShow({
                                     </li>
                                 ))}
                             </ul>
-                            {assembly && <CardAssembly assembly={assembly} />}
+                            {assembly && (
+                                <CardAssembly
+                                    assembly={assembly}
+                                    returnTo={returnTo}
+                                />
+                            )}
                         </section>
                     )}
                     <CardEditions
+                        returnTo={returnTo}
+                        catalogReturnTo={getReturnTo(
+                            returnTo,
+                            [currentGame.url],
+                            currentGame.url,
+                        )}
                         catalogEntries={card.catalogEntries}
                         printingRelations={card.printingRelations}
                     />

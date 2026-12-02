@@ -65,6 +65,11 @@ export default function TwoFactorChallenge() {
                                         aria-invalid={Boolean(
                                             errors.recovery_code,
                                         )}
+                                        aria-describedby={
+                                            errors.recovery_code
+                                                ? 'recovery-code-error'
+                                                : undefined
+                                        }
                                         name="recovery_code"
                                         type="text"
                                         placeholder={t(
@@ -76,6 +81,7 @@ export default function TwoFactorChallenge() {
                                     />
                                     <InputError
                                         role="alert"
+                                        id="recovery-code-error"
                                         message={errors.recovery_code}
                                     />
                                 </>
@@ -90,6 +96,11 @@ export default function TwoFactorChallenge() {
                                         <InputOTP
                                             id="code"
                                             aria-invalid={Boolean(errors.code)}
+                                            aria-describedby={
+                                                errors.code
+                                                    ? 'code-error'
+                                                    : undefined
+                                            }
                                             name="code"
                                             maxLength={OTP_MAX_LENGTH}
                                             value={code}
@@ -114,6 +125,7 @@ export default function TwoFactorChallenge() {
                                     </div>
                                     <InputError
                                         role="alert"
+                                        id="code-error"
                                         message={errors.code}
                                     />
                                 </div>

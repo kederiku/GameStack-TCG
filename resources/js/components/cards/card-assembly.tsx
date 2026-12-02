@@ -1,3 +1,5 @@
+import { CardImage } from '@/components/cards/card-image';
+import { withReturnTo } from '@/lib/catalog-return';
 import { Link } from '@inertiajs/react';
 import { CardImages } from '@/components/cards/card-gallery';
 import { CardRules, useCardLabel } from '@/components/cards/card-rules';
@@ -6,7 +8,13 @@ import { Badge } from '@/components/ui/badge';
 import { useLocale } from '@/hooks/use-locale';
 import type { CardAssemblyView } from '@/types/cards';
 
-export function CardAssembly({ assembly }: { assembly: CardAssemblyView }) {
+export function CardAssembly({
+    assembly,
+    returnTo,
+}: {
+    assembly: CardAssemblyView;
+    returnTo?: string;
+}) {
     const { t } = useLocale();
     const label = useCardLabel();
     const id = `assembly-${assembly.key}`;
@@ -42,16 +50,19 @@ export function CardAssembly({ assembly }: { assembly: CardAssemblyView }) {
                         ({ slot, orientation, printing, placement }) => (
                             <li key={slot} className="min-w-0">
                                 <Link
-                                    href={placement?.url ?? printing.url}
+                                    href={withReturnTo(
+                                        placement?.url ?? printing.url,
+                                        returnTo,
+                                    )}
                                     className="flex h-full min-w-0 items-center gap-3 rounded-lg border border-border p-3 hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
                                 >
                                     {assembly.images.length === 0 &&
                                         placement?.image && (
-                                            <img
-                                                src={placement.image.url}
-                                                alt={placement.image.alt}
+                                            <CardImage
+                                                image={placement.image}
                                                 loading="lazy"
-                                                className="size-14 shrink-0 object-contain"
+                                                compact
+                                                className="size-14 shrink-0"
                                             />
                                         )}
                                     <div className="min-w-0 space-y-1">

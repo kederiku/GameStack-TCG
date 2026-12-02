@@ -68,9 +68,12 @@ final class LocalizedRoutes
             default => null,
         };
         $query = $effectiveQuery ?? self::query($request);
+        unset($query['returnTo']);
         $urls = [];
         foreach (array_keys(Locales::all()) as $locale) {
-            $urls[$locale] = self::url($key, [...$parameters, ...$query], $locale);
+            $return = in_array($key, ['games.expansions.show', 'games.cards.show'], true)
+                ? CatalogReturn::normalize($request->query('returnTo'), $locale) : null;
+            $urls[$locale] = self::url($key, [...$parameters, ...$query, ...($return === null ? [] : ['returnTo' => $return])], $locale);
         }
 
         return $urls;
@@ -115,6 +118,15 @@ final class LocalizedRoutes
                     'cardLanguage' => CatalogRules::languageCode($value),
                     default => $value,
                 };
+            }
+        }
+
+        if (in_array($routeKey, ['games.expansions.show', 'games.cards.show'], true)) {
+            $locale = preg_match('/\Asite\.([^.]+)\./', $name, $matches) === 1
+                ? $matches[1] : self::locale($request);
+            $return = CatalogReturn::normalize($request->query('returnTo'), $locale);
+            if ($return !== null) {
+                $query['returnTo'] = $return;
             }
         }
 

@@ -312,7 +312,7 @@ return [
         'catalog_help' => 'Version du jeu, par exemple Pokémon — International. Rattachement définitif après création.',
         'series_help' => 'Facultatif. Une série ou un bloc du même catalogue.',
         'advanced_help' => 'Identifiant et classement : les valeurs proposées conviennent dans la plupart des cas.',
-        'publication_help' => 'Affichage public en préparation. Réglages conservés.',
+        'publication_help' => 'Les fiches visibles sont publiées sur le site si leurs parents sont également visibles.',
     ],
     'localizations' => [
         'language_help' => 'Langue dans laquelle présenter la fiche. Une traduction par langue ; ce choix est définitif après création.',
@@ -354,7 +354,7 @@ return [
         'series_suffix' => 'si le jeu en utilise.',
         'releases_title' => 'Préciser les éditions et sorties',
         'releases_help' => 'Depuis l’extension, ajoutez les langues imprimées, puis les marchés et dates de sortie.',
-        'footnote' => 'Les chiffres incluent les fiches masquées. L’affichage public des extensions est encore en préparation.',
+        'footnote' => 'Les chiffres incluent les fiches masquées. Les extensions visibles et leurs éditions sont consultables sur le site.',
     ],
     'image-help' => 'JPEG, PNG, WebP, AVIF ou SVG. Taille maximale de 5 Mio et 4096 × 4096 px hors SVG.',
     'initializing' => ' · Initialisation',

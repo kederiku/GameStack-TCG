@@ -4,7 +4,7 @@ import { Trash2 } from 'lucide-react';
 import { useRef } from 'react';
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
 import SettingsSection from '@/components/settings-section';
-import InputError from '@/components/input-error';
+import { FormField } from '@/components/form-field';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import {
@@ -71,7 +71,10 @@ export default function DeleteUser() {
                         >
                             {({ resetAndClearErrors, processing, errors }) => (
                                 <>
-                                    <div className="grid gap-2">
+                                    <FormField
+                                        id="password"
+                                        error={errors.password}
+                                    >
                                         <Label htmlFor="password">
                                             {t('account.delete-user.password')}
                                         </Label>
@@ -85,9 +88,7 @@ export default function DeleteUser() {
                                             )}
                                             autoComplete="current-password"
                                         />
-
-                                        <InputError message={errors.password} />
-                                    </div>
+                                    </FormField>
 
                                     <DialogFooter className="gap-2">
                                         <DialogClose asChild>

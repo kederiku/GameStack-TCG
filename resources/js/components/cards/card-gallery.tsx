@@ -1,3 +1,4 @@
+import { CardImage } from '@/components/cards/card-image';
 import { ImageOff, ZoomIn } from 'lucide-react';
 import { useState } from 'react';
 import { CardTextFallback } from '@/components/cards/card-tile';
@@ -20,6 +21,7 @@ import type {
 export function CardImages({ images }: { images: PublicCardImage[] }) {
     const { t } = useLocale();
     const [imageIndex, setImageIndex] = useState(0);
+    const [failedSource, setFailedSource] = useState<string>();
     const image = images[imageIndex] ?? images[0];
 
     if (!image) {
@@ -34,6 +36,7 @@ export function CardImages({ images }: { images: PublicCardImage[] }) {
         );
     }
 
+    const failed = failedSource === image.url;
     const zoomLabel = t('catalog.public-cards.zoom');
 
     return (
@@ -43,21 +46,27 @@ export function CardImages({ images }: { images: PublicCardImage[] }) {
                     <Button
                         type="button"
                         variant="outline"
+                        disabled={failed}
                         aria-label={
-                            image.alt
-                                ? t('catalog.public-cards.zoom-alt', {
-                                      name: image.alt,
-                                  })
-                                : zoomLabel
+                            failed
+                                ? t('catalog.public-cards.image-unavailable')
+                                : image.alt
+                                  ? t('catalog.public-cards.zoom-alt', {
+                                        name: image.alt,
+                                    })
+                                  : zoomLabel
                         }
-                        className="group flex h-auto w-full cursor-zoom-in flex-col gap-3 rounded-2xl bg-card p-4 whitespace-normal hover:border-primary/60 hover:bg-card sm:p-5"
+                        className="group flex h-auto w-full cursor-zoom-in flex-col gap-3 rounded-2xl bg-card p-4 whitespace-normal hover:border-primary/60 hover:bg-card disabled:opacity-100 sm:p-5"
                     >
-                        <img
-                            src={image.url}
-                            alt={image.alt}
-                            className="max-h-[28rem] w-full object-contain"
+                        <CardImage
+                            image={image}
+                            className="aspect-3/4 w-full max-w-[21rem]"
+                            onError={() => setFailedSource(image.url)}
                         />
-                        <span className="flex items-center gap-2 text-xs text-brand-highlight underline-offset-4 group-hover:underline group-focus-visible:underline">
+                        <span
+                            aria-hidden={failed || undefined}
+                            className={`flex items-center gap-2 text-xs text-brand-highlight underline-offset-4 group-hover:underline group-focus-visible:underline ${failed ? 'invisible' : ''}`}
+                        >
                             <ZoomIn className="size-4" aria-hidden="true" />
                             {zoomLabel}
                         </span>
@@ -70,10 +79,10 @@ export function CardImages({ images }: { images: PublicCardImage[] }) {
                     <DialogTitle className="normal-case">
                         {image.alt || zoomLabel}
                     </DialogTitle>
-                    <img
-                        src={image.url}
-                        alt={image.alt}
-                        className="max-h-[72dvh] w-full object-contain"
+                    <CardImage
+                        image={image}
+                        className="h-[72dvh] w-full"
+                        onError={() => setFailedSource(image.url)}
                     />
                 </DialogContent>
             </Dialog>
@@ -94,11 +103,11 @@ export function CardImages({ images }: { images: PublicCardImage[] }) {
                             className="size-12 p-1"
                             onClick={() => setImageIndex(index)}
                         >
-                            <img
-                                src={item.url}
-                                alt=""
+                            <CardImage
+                                image={{ ...item, alt: '' }}
                                 loading="lazy"
-                                className="size-full object-contain"
+                                compact
+                                className="size-full"
                             />
                         </Button>
                     ))}

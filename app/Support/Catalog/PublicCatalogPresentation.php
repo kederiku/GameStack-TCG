@@ -31,7 +31,8 @@ class PublicCatalogPresentation
         if ($filters['cardSort'] === 'catalog') {
             unset($query['cardSort']);
         }
-        $requestedEdition = LocalizedRoutes::query($request)['edition'] ?? '';
+        $navigation = LocalizedRoutes::query($request);
+        $requestedEdition = $navigation['edition'] ?? '';
         if ($edition !== null && CatalogRules::validLanguageCode($requestedEdition)) {
             $query = ['edition' => CatalogRules::languageCode($edition->language->code), ...$query];
         }
@@ -43,7 +44,7 @@ class PublicCatalogPresentation
             'total' => $pagination?->total() ?? 0,
             'currentPage' => $page,
             'lastPage' => $pagination?->lastPage() ?? 1,
-            'links' => $pagination?->appends($query)->linkCollection()->map(static fn (array $link): array => [
+            'links' => $pagination?->appends([...$query, ...(isset($navigation['returnTo']) ? ['returnTo' => $navigation['returnTo']] : [])])->linkCollection()->map(static fn (array $link): array => [
                 'url' => $link['url'], 'label' => html_entity_decode($link['label']), 'active' => $link['active'],
             ])->all() ?? [],
             'filters' => $filters,

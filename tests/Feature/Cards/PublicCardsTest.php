@@ -64,6 +64,12 @@ class PublicCardsTest extends TestCase
             ->where('localizedUrls.fr', '/fr/pokemon/international/base-set?q=007%2F100&cardLanguage=ja&rarity=rare&finish=foil&cardPage=2')
             ->where('expansion.cards.data.0.key', 'printing-37')->where('expansion.cards.currentPage', 2));
         $this->assertSame(count($secondQueries), count($firstQueries));
+
+        $return = '/en/pokemon?catalog=international&sort=name&page=2';
+        $this->get($url.'?edition=en&returnTo='.rawurlencode($return))
+            ->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('expansion.cards.links.2.url', url($url.'?edition=en&returnTo='.rawurlencode($return).'&cardPage=2'))
+            ->where('localizedUrls.fr', '/fr/pokemon/international/base-set?edition=en&returnTo='.rawurlencode(str_replace('/en/', '/fr/', $return))));
     }
 
     public function test_search_treats_wildcards_as_literals_and_uses_localized_name_order(): void

@@ -1,3 +1,4 @@
+import { withReturnTo } from '@/lib/catalog-return';
 import { Link } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -6,14 +7,20 @@ import type { PublicExpansion } from '@/types/catalog';
 import { EditionImage } from './edition-image';
 import { useCatalogLabels } from './use-catalog-labels';
 
-export function ExpansionCard({ expansion }: { expansion: PublicExpansion }) {
+export function ExpansionCard({
+    expansion,
+    returnTo,
+}: {
+    expansion: PublicExpansion;
+    returnTo?: string;
+}) {
     const { t, date, languageName } = useLocale();
     const { types, statuses } = useCatalogLabels();
     const edition = expansion.edition;
     const url = `${expansion.url}${edition ? `?edition=${encodeURIComponent(edition.language.code)}` : ''}`;
     return (
         <Link
-            href={url}
+            href={withReturnTo(url, returnTo)}
             className="group flex h-full min-w-0 overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-brand-highlight/70 hover:bg-accent/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
             <EditionImage
