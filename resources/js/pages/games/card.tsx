@@ -56,6 +56,12 @@ export default function CardShow({
         url,
         card.catalogEntries.map((entry) => entry.url),
         card.catalogEntries[0]?.url ?? currentGame.url,
+        currentGame.url,
+    );
+    const catalogReturnTo = getReturnTo(
+        returnTo,
+        [currentGame.url],
+        currentGame.url,
     );
     const returnedEdition = new URL(
         returnTo,
@@ -109,7 +115,14 @@ export default function CardShow({
                                       lang:
                                           edition.expansionTitle.language ??
                                           edition.language.code,
-                                      href: returnTo,
+                                      href:
+                                          edition.url.split('?')[0] ===
+                                          returnTo.split('?')[0]
+                                              ? returnTo
+                                              : withReturnTo(
+                                                    edition.url,
+                                                    catalogReturnTo,
+                                                ),
                                   },
                               ]
                             : []),
@@ -307,11 +320,7 @@ export default function CardShow({
                     )}
                     <CardEditions
                         returnTo={returnTo}
-                        catalogReturnTo={getReturnTo(
-                            returnTo,
-                            [currentGame.url],
-                            currentGame.url,
-                        )}
+                        catalogReturnTo={catalogReturnTo}
                         catalogEntries={card.catalogEntries}
                         printingRelations={card.printingRelations}
                     />

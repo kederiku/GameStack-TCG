@@ -28,10 +28,22 @@ export function getReturnTo(
     currentUrl: string,
     parents: string[],
     fallback: string,
+    expansionGameUrl?: string,
 ): string {
     const value = internalUrl(currentUrl)?.searchParams.get('returnTo');
     const url = value ? internalUrl(value) : null;
-    return url &&
+    if (!url) return fallback;
+    const gamePath = expansionGameUrl
+        ? internalUrl(expansionGameUrl)?.pathname
+        : null;
+    // Related printings can belong to another expansion of the same game.
+    const expansionSegments =
+        gamePath && url.pathname.startsWith(gamePath + '/')
+            ? url.pathname.slice(gamePath.length + 1).split('/')
+            : [];
+    const sameGameExpansion =
+        expansionSegments.length === 2 && expansionSegments.every(Boolean);
+    return sameGameExpansion ||
         parents.some((parent) => internalUrl(parent)?.pathname === url.pathname)
         ? value!
         : fallback;

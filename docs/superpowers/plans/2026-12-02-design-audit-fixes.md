@@ -32,8 +32,8 @@
 - [x] 3. P2 catalogue : en-tête mobile compact, sélecteur mobile ; recherche de cartes différée comme les extensions, remise à zéro accessible ; retours contextualisés. Tests de navigation avant implémentation et essais de parcours.
 - [x] 4. P2 activation : accueil et dashboard centrés sur le catalogue ; collections annoncées clairement comme à venir, sans grand panneau bloquant l’accès aux jeux.
 - [x] 5. P2 médias : repli commun sur erreur, espace réservé, intégration grille/galerie/zoom. Tests de rendu puis contrôle visuel.
-- [ ] 6. Vérification : `make check`, `make assets`, `make up`, `make test-storage`, FR/EN, mobile/desktop, état vide, erreur et clavier. Revue indépendante du diff complet ; corrections éventuelles revues et revalidées.
-- [ ] 7. Commit, publication de la branche et PR avec preuves, SHA revu et limites. Attendre la CI `tests / ci`, laisser la PR ouverte pour accord de fusion.
+- [x] 6. Vérification technique : `make check`, `make assets`, `make up`, `make test-storage`, FR/EN, mobile/desktop, état vide, erreur et clavier. Revue indépendante et état de publication suivis dans la PR.
+- 7. Publication : la PR consigne le dernier SHA revu, les conclusions, les preuves et la CI `tests / ci`. Elle reste ouverte pour accord explicite de fusion.
 
 ## Suivi
 
@@ -49,3 +49,11 @@
 - Connexion invalide : `aria-invalid=true`, `aria-describedby=email-error`, message `role=alert`. Inscription : aide de 8 caractères issue de la règle locale ; règles de production à 12 caractères avec catégories vérifiées dans les tests et sur fixture de sécurité.
 - Dashboard et sécurité contrôlés visuellement sur données fictives, sans créer/modifier un compte. Parcours authentifiés et admin couverts par les tests serveur/rendu ; pas de session administrateur réelle utilisée.
 - La compilation de production a réussi. Le premier `make check` a validé PHPStan et 705 tests PHP, puis révélé trois attentes de rendu à mettre à jour pour les URL contextualisées ; assertions renforcées et fixture complétée, sans neutraliser les contrôles.
+
+
+## Résultat des contrôles finaux
+
+- `make check` : réussi — Pint, PHPStan, **706 tests PHP** (682 + 24 de chargement du catalogue), **36 tests frontend**, lint et TypeScript.
+- `make assets` : compilation de production réussie ; `make up` puis `make test-storage` : **3 tests / 51 assertions** réussis.
+- `git diff --check` : réussi ; page de vérification temporaire supprimée ; aucun changement de dépendance, de données, de compte ou de stockage.
+- La revue indépendante a détecté un retour perdu après traversée vers une impression d’une autre extension. Le correctif conserve l’origine dans le même jeu, garde le fil d’Ariane sur l’extension courante et ajoute un test de rendu ainsi qu’un test des destinations rejetées. Le SHA final et la conclusion de relecture sont consignés dans la PR.

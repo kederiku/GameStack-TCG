@@ -306,6 +306,7 @@ async function renderCard(
     context: TestContext,
     locale: 'fr' | 'en',
     side: 'front' | 'back' = 'front',
+    returnTo?: string,
 ) {
     const server = await createSsrTestServer(context);
     try {
@@ -333,7 +334,14 @@ async function renderCard(
                     card,
                     errors: {},
                 },
-                url: card.url + '?side=' + side + '&assembly=panorama',
+                url:
+                    card.url +
+                    '?side=' +
+                    side +
+                    '&assembly=panorama' +
+                    (returnTo
+                        ? '&returnTo=' + encodeURIComponent(returnTo)
+                        : ''),
                 version: null,
                 clearHistory: false,
                 encryptHistory: false,
@@ -346,7 +354,7 @@ async function renderCard(
         assert.ok(response && typeof response === 'object');
         const articleStart = response.body.indexOf('<article');
         assert.ok(articleStart >= 0);
-        return response.body.slice(articleStart);
+        return returnTo ? response.body : response.body.slice(articleStart);
     } finally {
         await server.close();
     }
@@ -459,4 +467,33 @@ void test('the assembly links to the member placement and depicts its exact view
     );
     assert.match(panel, /src="\/exact-member.avif"/);
     assert.doesNotMatch(panel, /default-member.avif/);
+});
+
+void test('a related printing in another expansion keeps the original filtered list as its return', async (context) => {
+    const origin =
+        '/en/tcg/intl/other-expansion?edition=ja&q=origin&cardPage=2';
+    const html = await renderCard(context, 'en', 'front', origin);
+    const links = Array.from(
+        html.matchAll(/href="([^"]*)"/g),
+        (match) =>
+            new URL(match[1].replaceAll('&amp;', '&'), 'https://example.test'),
+    );
+    assert.ok(
+        links.some(
+            (link) =>
+                link.pathname === '/en/tcg/intl/other-expansion' &&
+                link.searchParams.get('q') === 'origin' &&
+                link.searchParams.get('cardPage') === '2',
+        ),
+    );
+    const breadcrumb = html.slice(0, html.indexOf('</nav>'));
+    assert.match(
+        breadcrumb,
+        /href="\/en\/tcg\/intl\/base\?edition=ja&amp;returnTo=%2Fen%2Ftcg"/,
+    );
+    assert.doesNotMatch(breadcrumb, /href="[^"]*other-expansion/);
+    const nextVariant = links.find(
+        (link) => link.pathname === '/en/tcg/cards/printings/foil',
+    );
+    assert.equal(nextVariant?.searchParams.get('returnTo'), origin);
 });

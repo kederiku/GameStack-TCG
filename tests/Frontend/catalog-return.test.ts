@@ -42,3 +42,27 @@ await test('direct links and invalid or unrelated returns fall back to their cat
         '/fallback',
     );
 });
+
+await test('related-card returns accept another expansion of the same game only', () => {
+    const origin = '/en/tcg/intl/other?edition=ja&q=card&cardPage=2';
+    const card = withReturnTo('/en/tcg/cards/printings/sample', origin);
+    assert.equal(
+        getReturnTo(card, ['/en/tcg/intl/current'], '/fallback', '/en/tcg'),
+        origin,
+    );
+    for (const invalid of [
+        '/en/other/intl/expansion',
+        '/en/tcg/cards/printings/sample',
+        '//example.com/en/tcg/intl/other',
+    ]) {
+        assert.equal(
+            getReturnTo(
+                '/en/tcg/card?returnTo=' + encodeURIComponent(invalid),
+                [],
+                '/fallback',
+                '/en/tcg',
+            ),
+            '/fallback',
+        );
+    }
+});
