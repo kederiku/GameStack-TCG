@@ -126,7 +126,6 @@ final class PublicCards
                 ->whereDoesntHave('traits', fn (Builder $traits) => $this->effectiveTraits($traits, $dimension))->exists());
         }
 
-
         return [
             'filterable' => $filterable,
             'languages' => array_values($languages->map(PublicCatalogPresentation::language(...))->all()),
