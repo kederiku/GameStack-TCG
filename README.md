@@ -575,6 +575,23 @@ contre Garage réel. Les anciens runs d’une même PR sont annulés et chaque j
 est limité à 30 minutes.
 `composer.lock` et `package-lock.json` fixent les versions installées.
 
+Le runner utilise Ubuntu 24.04. BuildKit conserve les couches de l’image Docker ;
+Compose et `make init` utilisent le même builder. Les téléchargements Composer
+et npm sont également mis en cache, avec une clé dérivée des deux lockfiles.
+L’installation complète reste exécutée à chaque run, y compris si un cache
+est trouvé. Les dépendances installées, données, fichiers `.env` et accès Garage
+ne font pas partie des caches.
+Les opérations de cache sont facultatives et limitées dans le temps : une panne
+du cache laisse `make init` reconstruire et installer normalement.
+
+La surcharge `.github/compose.ci.yaml` monte ces téléchargements depuis un
+répertoire temporaire du runner ; elle est inactive en développement local.
+`make check` vérifie le frontend et TypeScript avant les suites PHP longues.
+Le résumé du run indique le résultat de chaque étape. En cas d’échec, les logs
+des contrôles, les états et les dernières lignes des conteneurs sont dans l’artefact
+`ci-diagnostics-*`, conservé sept jours. L’arrêt des services est tenté même
+après un échec et conserve les volumes.
+
 Le parcours des agents est décrit dans [AGENTS.md](AGENTS.md) : branche dédiée,
 revue indépendante tracée, PR, CI verte sur le commit revu, puis fusion squash.
 Le propriétaire autorise cette fusion sans nouvelle confirmation une fois ces
