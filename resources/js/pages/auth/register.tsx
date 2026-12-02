@@ -1,7 +1,8 @@
+import { PasswordRequirements } from '@/components/password-requirements';
 import { useLocale } from '@/hooks/use-locale';
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
 import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
+import { FormField } from '@/components/form-field';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
@@ -31,13 +32,12 @@ export default function Register({ passwordRules }: Props) {
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-6">
-                            <div className="grid gap-2">
+                            <FormField id="name" error={errors.name}>
                                 <Label htmlFor="name">
                                     {t('auth.register.name')}
                                 </Label>
                                 <Input
                                     id="name"
-                                    aria-invalid={Boolean(errors.name)}
                                     type="text"
                                     required
                                     autoFocus
@@ -45,20 +45,14 @@ export default function Register({ passwordRules }: Props) {
                                     name="name"
                                     placeholder={t('auth.register.your-name')}
                                 />
-                                <InputError
-                                    role="alert"
-                                    message={errors.name}
-                                    className="mt-2"
-                                />
-                            </div>
+                            </FormField>
 
-                            <div className="grid gap-2">
+                            <FormField id="email" error={errors.email}>
                                 <Label htmlFor="email">
                                     {t('auth.register.email-address')}
                                 </Label>
                                 <Input
                                     id="email"
-                                    aria-invalid={Boolean(errors.email)}
                                     type="email"
                                     required
                                     autoComplete="email"
@@ -67,13 +61,17 @@ export default function Register({ passwordRules }: Props) {
                                         'auth.register.youexamplecom',
                                     )}
                                 />
-                                <InputError
-                                    role="alert"
-                                    message={errors.email}
-                                />
-                            </div>
+                            </FormField>
 
-                            <div className="grid gap-2">
+                            <FormField
+                                id="password"
+                                error={errors.password}
+                                hint={
+                                    <PasswordRequirements
+                                        rules={passwordRules}
+                                    />
+                                }
+                            >
                                 <Label htmlFor="password">
                                     {t('auth.register.password')}
                                 </Label>
@@ -81,7 +79,6 @@ export default function Register({ passwordRules }: Props) {
                                     showLabel={t('auth.register.show-password')}
                                     hideLabel={t('auth.register.hide-password')}
                                     id="password"
-                                    aria-invalid={Boolean(errors.password)}
                                     required
                                     autoComplete="new-password"
                                     name="password"
@@ -90,13 +87,12 @@ export default function Register({ passwordRules }: Props) {
                                     )}
                                     passwordrules={passwordRules}
                                 />
-                                <InputError
-                                    role="alert"
-                                    message={errors.password}
-                                />
-                            </div>
+                            </FormField>
 
-                            <div className="grid gap-2">
+                            <FormField
+                                id="password_confirmation"
+                                error={errors.password_confirmation}
+                            >
                                 <Label htmlFor="password_confirmation">
                                     {t('auth.register.confirm-password')}
                                 </Label>
@@ -104,9 +100,6 @@ export default function Register({ passwordRules }: Props) {
                                     showLabel={t('auth.register.show-password')}
                                     hideLabel={t('auth.register.hide-password')}
                                     id="password_confirmation"
-                                    aria-invalid={Boolean(
-                                        errors.password_confirmation,
-                                    )}
                                     required
                                     autoComplete="new-password"
                                     name="password_confirmation"
@@ -115,11 +108,7 @@ export default function Register({ passwordRules }: Props) {
                                     )}
                                     passwordrules={passwordRules}
                                 />
-                                <InputError
-                                    role="alert"
-                                    message={errors.password_confirmation}
-                                />
-                            </div>
+                            </FormField>
 
                             <Button
                                 type="submit"

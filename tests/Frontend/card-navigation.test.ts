@@ -4,7 +4,6 @@ import type { CardDetail } from '../../resources/js/types/cards.ts';
 import { switchLocale } from '../../resources/js/lib/localized-navigation.ts';
 import {
     cardFilterQuery,
-    cardFiltersAfterResponse,
     cardViewQuery,
     cardViewUrl,
     selectCardView,
@@ -112,33 +111,6 @@ void test('changing a filter returns to card page 1 with the selected edition an
     );
 });
 
-void test('a filter response applies the server facets and keeps search text edited after submission', () => {
-    const filters = {
-        q: 'Nami',
-        cardLanguage: 'en',
-        rarity: null,
-        finish: null,
-        cardSort: 'catalog' as const,
-    };
-
-    assert.deepEqual(cardFiltersAfterResponse(filters, ' Nami ', ''), {
-        ...filters,
-        q: '',
-    });
-    assert.deepEqual(
-        cardFiltersAfterResponse(filters, ' Nami ', 'Nami parallel'),
-        { ...filters, q: 'Nami parallel' },
-    );
-    assert.deepEqual(
-        cardFiltersAfterResponse(filters, ' Nami ', ' Nami '),
-        filters,
-    );
-    assert.deepEqual(
-        cardFiltersAfterResponse(filters, null, 'Unsaved search'),
-        filters,
-    );
-});
-
 void test('an assembly link matches the server query order so Inertia keeps its fragment', () => {
     const url = cardViewUrl('/fr/tcg/cartes/versions/sample', {
         sideKey: 'back',
@@ -180,4 +152,20 @@ void test('the locale POST follows only the selected assembly anchor', () => {
             ],
         ]);
     }
+});
+
+void test('changing a view keeps a valid section anchor and drops unavailable sections', () => {
+    const selected = selectCardView(card, { side: 'back' });
+    assert.ok(
+        cardViewUrl(card.url, selected, '#card-art').endsWith('#card-art'),
+    );
+    assert.ok(
+        cardViewUrl(
+            card.url,
+            { ...selected, placementKey: 'main' },
+            '#card-rules',
+        ).endsWith('#card-rules'),
+    );
+    assert.ok(!cardViewUrl(card.url, selected, '#card-rules').includes('#'));
+    assert.ok(!cardViewUrl(card.url, selected, '#unknown').includes('#'));
 });

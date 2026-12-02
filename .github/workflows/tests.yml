@@ -18,8 +18,15 @@ permissions:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      COMPOSE_FILE: compose.yaml:.github/compose.ci.yaml
+      BUILDX_BUILDER: ci
+      DOCKER_BUILD_RECORD_UPLOAD: false
 
     steps:
       - name: Checkout code
@@ -27,19 +34,126 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Prepare runner
+        run: |
+          export DOCKER_UID="$(id -u)"
+          export DOCKER_GID="$(id -g)"
+          export CI_CACHE_DIR="$RUNNER_TEMP/gamestackr-downloads"
+          echo "DOCKER_UID=$DOCKER_UID" >> "$GITHUB_ENV"
+          echo "DOCKER_GID=$DOCKER_GID" >> "$GITHUB_ENV"
+          echo "CI_CACHE_DIR=$CI_CACHE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CI_CACHE_DIR/composer" "$CI_CACHE_DIR/npm" "$RUNNER_TEMP/ci-diagnostics"
+          docker compose -f compose.yaml build --print app > "$RUNNER_TEMP/ci-bake.json"
+
+      - name: Restore dependency downloads
+        id: downloads
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: 1
+        with:
+          path: |
+            ${{ runner.temp }}/gamestackr-downloads/composer/files
+            ${{ runner.temp }}/gamestackr-downloads/npm/_cacache
+          key: downloads-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('composer.lock', 'package-lock.json') }}
+          restore-keys: downloads-v1-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Set up Docker builder
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          name: ci
+
+      - name: Build application image with cache
+        id: image
+        # make init still rebuilds: cache failures cannot skip build validation.
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
+        with:
+          source: .
+          files: ${{ runner.temp }}/ci-bake.json
+          targets: app
+          load: true
+          pull: true
+          set: |
+            app.cache-from=type=gha,scope=gamestackr-app,timeout=1m
+            app.cache-to=type=gha,scope=gamestackr-app,mode=max,ignore-error=true,timeout=1m
+
       - name: Setup Application
-        run: make init
+        id: setup
+        run: make init 2>&1 | tee "$RUNNER_TEMP/ci-diagnostics/setup.log"
+
+      - name: Save dependency downloads
+        if: steps.downloads.outputs.cache-hit != 'true'
+        continue-on-error: true
+        timeout-minutes: 1
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/gamestackr-downloads/composer/files
+            ${{ runner.temp }}/gamestackr-downloads/npm/_cacache
+          key: ${{ steps.downloads.outputs.cache-primary-key }}
 
       - name: Run CI Checks
-        run: make check
+        id: checks
+        run: make check 2>&1 | tee "$RUNNER_TEMP/ci-diagnostics/checks.log"
 
       - name: Test real Garage storage
-        run: make test-storage
+        id: storage
+        run: make test-storage 2>&1 | tee "$RUNNER_TEMP/ci-diagnostics/storage.log"
 
-      - name: Container logs
+      - name: Collect failure diagnostics
         if: failure()
-        run: docker compose logs --no-color
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-diagnostics"
+          docker compose --profile local ps --all > "$RUNNER_TEMP/ci-diagnostics/services.txt" 2>&1 || true
+          docker compose --profile local logs --no-color --tail=300 > "$RUNNER_TEMP/ci-diagnostics/containers.log" 2>&1 || true
+          docker version > "$RUNNER_TEMP/ci-diagnostics/docker.txt" 2>&1 || true
+          cat "$RUNNER_TEMP/ci-diagnostics/services.txt"
 
       - name: Stop services
         if: always()
-        run: make down
+        id: cleanup
+        timeout-minutes: 2
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-diagnostics"
+          make down 2>&1 | tee "$RUNNER_TEMP/ci-diagnostics/cleanup.log"
+
+      - name: Upload failure diagnostics
+        if: failure()
+        id: diagnostics
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-diagnostics/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Summarize checks
+        if: always()
+        env:
+          IMAGE_RESULT: ${{ steps.image.outcome }}
+          SETUP_RESULT: ${{ steps.setup.outcome }}
+          CHECKS_RESULT: ${{ steps.checks.outcome }}
+          STORAGE_RESULT: ${{ steps.storage.outcome }}
+          CLEANUP_RESULT: ${{ steps.cleanup.outcome }}
+          DIAGNOSTICS_RESULT: ${{ steps.diagnostics.outcome }}
+          DOWNLOAD_CACHE_HIT: ${{ steps.downloads.outputs.cache-hit }}
+        run: |
+          {
+            echo '## CI results'
+            echo '| Step | Result |'
+            echo '| --- | --- |'
+            printf '| Optional cached image build | %s |\n' "$IMAGE_RESULT"
+            printf '| Install and production build | %s |\n' "$SETUP_RESULT"
+            printf '| PHP, frontend and types | %s |\n' "$CHECKS_RESULT"
+            printf '| Real Garage storage | %s |\n' "$STORAGE_RESULT"
+            printf '| Stop services | %s |\n' "$CLEANUP_RESULT"
+            printf '| Failure diagnostics upload | %s |\n' "$DIAGNOSTICS_RESULT"
+            echo
+            printf 'Exact dependency-download cache hit: **%s**.\n' "${DOWNLOAD_CACHE_HIT:-false}"
+            echo 'Dependencies are always installed from the lockfiles. Tests use gamestackr_testing.'
+            echo 'Cache errors fall back to the full build and installation in make init.'
+            echo 'Uploaded failure diagnostics are retained for seven days.'
+          } >> "$GITHUB_STEP_SUMMARY"

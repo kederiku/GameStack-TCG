@@ -1,7 +1,7 @@
 import { useLocale } from '@/hooks/use-locale';
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
 import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
+import { FormField } from '@/components/form-field';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
@@ -60,13 +60,12 @@ export default function Login({
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-6">
-                            <div className="grid gap-2">
+                            <FormField id="email" error={errors.email}>
                                 <Label htmlFor="email">
                                     {t('auth.login.email-address')}
                                 </Label>
                                 <Input
                                     id="email"
-                                    aria-invalid={Boolean(errors.email)}
                                     type="email"
                                     name="email"
                                     required
@@ -74,13 +73,9 @@ export default function Login({
                                     autoComplete="email"
                                     placeholder={t('auth.login.youexamplecom')}
                                 />
-                                <InputError
-                                    role="alert"
-                                    message={errors.email}
-                                />
-                            </div>
+                            </FormField>
 
-                            <div className="grid gap-2">
+                            <FormField id="password" error={errors.password}>
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                     <Label htmlFor="password">
                                         {t('auth.login.password')}
@@ -100,17 +95,12 @@ export default function Login({
                                     showLabel={t('auth.login.show-password')}
                                     hideLabel={t('auth.login.hide-password')}
                                     id="password"
-                                    aria-invalid={Boolean(errors.password)}
                                     name="password"
                                     required
                                     autoComplete="current-password"
                                     placeholder={t('auth.login.your-password')}
                                 />
-                                <InputError
-                                    role="alert"
-                                    message={errors.password}
-                                />
-                            </div>
+                            </FormField>
 
                             <div className="flex items-center space-x-3">
                                 <Checkbox id="remember" name="remember" />

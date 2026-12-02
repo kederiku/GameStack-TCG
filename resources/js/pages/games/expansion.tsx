@@ -1,6 +1,8 @@
+import { getReturnTo, withReturnTo } from '@/lib/catalog-return';
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
-import { Head, Link, router } from '@inertiajs/react';
-import { ArrowLeft } from 'lucide-react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
+import { ArrowLeft, ChevronDown } from 'lucide-react';
+import { FilterSelect } from '@/components/filter-select';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { CardFilters } from '@/components/cards/card-filters';
 import { CardGrid } from '@/components/cards/card-grid';
@@ -9,7 +11,6 @@ import { EditionReleases } from '@/components/catalog/edition-releases';
 import { ExpansionCard } from '@/components/catalog/expansion-card';
 import { useCatalogLabels } from '@/components/catalog/use-catalog-labels';
 import { SegmentedPicker } from '@/components/segmented-picker';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useLocale } from '@/hooks/use-locale';
 import type { ExpansionDetail } from '@/types/catalog';
@@ -27,7 +28,14 @@ export default function ExpansionShow({
     const { types, statuses } = useCatalogLabels();
     const edition = expansion.selectedEdition;
     const { cards } = expansion;
-    const catalogUrl = `${currentGame.url}?catalog=${encodeURIComponent(expansion.catalog.key)}`;
+    const { url } = usePage();
+    const fallbackUrl = `${currentGame.url}?catalog=${encodeURIComponent(expansion.catalog.key)}`;
+    const catalogUrl = getReturnTo(url, [currentGame.url], fallbackUrl);
+    const contextualUrl = withReturnTo(expansion.url, catalogUrl);
+    const resetUrl = withReturnTo(
+        `${expansion.url}?edition=${encodeURIComponent(edition?.language.code ?? '')}`,
+        catalogUrl,
+    );
     return (
         <>
             <Head title={`${expansion.name} — ${currentGame.name}`}>
@@ -79,25 +87,15 @@ export default function ExpansionShow({
                         {t('catalog.expansion.no-edition')}
                     </p>
                 )}
-                <div className="grid items-start gap-7 md:grid-cols-[260px_minmax(0,1fr)] lg:grid-cols-[300px_minmax(0,1fr)]">
-                    <div className="relative mx-auto w-full max-w-xs overflow-hidden rounded-2xl border border-border bg-card md:max-w-none">
-                        {edition && (
-                            <Badge
-                                variant="secondary"
-                                className="absolute top-4 left-4 font-normal"
-                            >
-                                {languageName(
-                                    edition.language.code,
-                                    edition.language.name,
-                                )}
-                            </Badge>
-                        )}
+                <div className="flex items-start gap-4 lg:gap-6">
+                    <div className="hidden shrink-0 overflow-hidden rounded-xl border border-border bg-card has-[.edition-image-fallback]:hidden sm:block">
                         <EditionImage
                             imageUrl={edition?.imageUrl ?? null}
-                            className="h-56 bg-transparent p-10 md:h-64 lg:h-72"
+                            className="h-24 w-24 bg-transparent p-4 lg:h-32 lg:w-32"
+                            fallbackClassName="edition-image-fallback"
                         />
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                         <p className="text-xs text-muted-foreground">
                             {types[expansion.type]} ·{' '}
                             <span lang={expansion.catalog.nameLanguage ?? ''}>
@@ -126,10 +124,37 @@ export default function ExpansionShow({
                         )}
                         {edition && (
                             <div className="mt-6">
-                                <p className="mb-3 text-xs text-muted-foreground">
+                                <p className="mb-3 hidden text-xs text-muted-foreground lg:block">
                                     {t('catalog.expansion.edition-language')}
                                 </p>
-                                <div className="[&>[data-slot=toggle-group]]:mx-0 [&>[data-slot=toggle-group]]:justify-start">
+                                <div className="max-w-sm lg:hidden">
+                                    <FilterSelect
+                                        label={t(
+                                            'catalog.expansion.edition-language',
+                                        )}
+                                        value={edition.language.code}
+                                        onValueChange={(language) =>
+                                            router.get(
+                                                contextualUrl,
+                                                { edition: language },
+                                                {
+                                                    preserveScroll: true,
+                                                    preserveState: true,
+                                                },
+                                            )
+                                        }
+                                        options={expansion.editions.map(
+                                            (item) => ({
+                                                value: item.language.code,
+                                                label: languageName(
+                                                    item.language.code,
+                                                    item.language.name,
+                                                ),
+                                            }),
+                                        )}
+                                    />
+                                </div>
+                                <div className="hidden lg:block [&>[data-slot=toggle-group]]:mx-0 [&>[data-slot=toggle-group]]:justify-start">
                                     <SegmentedPicker
                                         label={t(
                                             'catalog.expansion.edition-language',
@@ -137,7 +162,7 @@ export default function ExpansionShow({
                                         value={edition.language.code}
                                         onValueChange={(language) =>
                                             router.get(
-                                                expansion.url,
+                                                contextualUrl,
                                                 {
                                                     edition: language,
                                                 },
@@ -168,72 +193,94 @@ export default function ExpansionShow({
                                         )}
                                     </p>
                                 )}
-                                <dl className="mt-5">
-                                    <dt className="text-xs text-muted-foreground">
-                                        {t('catalog.expansion.official-name')}
-                                    </dt>
-                                    <dd
-                                        lang={edition.language.code}
-                                        className="mt-1 font-medium [overflow-wrap:anywhere]"
-                                    >
-                                        {edition.name}
-                                    </dd>
-                                </dl>
+                                {edition.name !== expansion.name && (
+                                    <dl className="mt-3">
+                                        <dt className="text-xs text-muted-foreground">
+                                            {t(
+                                                'catalog.expansion.official-name',
+                                            )}
+                                        </dt>
+                                        <dd
+                                            lang={edition.language.code}
+                                            className="mt-1 font-medium [overflow-wrap:anywhere]"
+                                        >
+                                            {edition.name}
+                                        </dd>
+                                    </dl>
+                                )}
                             </div>
                         )}
                     </div>
                 </div>
-                <dl className="mt-7 grid gap-5 rounded-xl border border-border bg-card p-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border sm:py-6">
-                    <div className="min-w-0 sm:px-5">
-                        <dt className="text-xs text-muted-foreground">
-                            {t('catalog.expansion.series')}
-                        </dt>
-                        <dd className="mt-2 text-sm font-medium [overflow-wrap:anywhere]">
-                            {expansion.series ? (
-                                <Link
-                                    href={expansion.series.url}
-                                    lang={expansion.series.nameLanguage ?? ''}
-                                    className="text-brand-highlight hover:underline"
-                                >
-                                    {expansion.series.name}
-                                </Link>
-                            ) : (
-                                t('catalog.expansion.standalone-expansion')
-                            )}
-                        </dd>
+                <details className="group mt-5 rounded-xl border border-border">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                        {t('catalog.expansion.details-and-releases')}
+                        <ChevronDown
+                            className="ml-auto size-4 shrink-0 group-open:rotate-180"
+                            aria-hidden="true"
+                        />
+                    </summary>
+                    <div className="border-t border-border p-4">
+                        <dl className="grid gap-5 sm:grid-cols-3">
+                            <div className="min-w-0 sm:px-5">
+                                <dt className="text-xs text-muted-foreground">
+                                    {t('catalog.expansion.series')}
+                                </dt>
+                                <dd className="mt-2 text-sm font-medium [overflow-wrap:anywhere]">
+                                    {expansion.series ? (
+                                        <Link
+                                            href={expansion.series.url}
+                                            lang={
+                                                expansion.series.nameLanguage ??
+                                                ''
+                                            }
+                                            className="text-brand-highlight hover:underline"
+                                        >
+                                            {expansion.series.name}
+                                        </Link>
+                                    ) : (
+                                        t(
+                                            'catalog.expansion.standalone-expansion',
+                                        )
+                                    )}
+                                </dd>
+                            </div>
+                            <div className="min-w-0 sm:px-5">
+                                <dt className="text-xs text-muted-foreground">
+                                    {t('catalog.expansion.edition')}
+                                </dt>
+                                <dd className="mt-2 text-sm font-medium">
+                                    {edition
+                                        ? languageName(
+                                              edition.language.code,
+                                              edition.language.name,
+                                          )
+                                        : t('catalog.expansion.coming-soon')}
+                                    {edition && (
+                                        <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                                            {statuses[edition.status]}
+                                        </span>
+                                    )}
+                                </dd>
+                            </div>
+                            <div className="min-w-0 sm:px-5">
+                                <dt className="text-xs text-muted-foreground">
+                                    {t('catalog.expansion.official-code')}
+                                </dt>
+                                <dd className="mt-2 text-sm font-medium [overflow-wrap:anywhere]">
+                                    {edition?.officialCode ??
+                                        t('catalog.expansion.not-listed')}
+                                </dd>
+                            </div>
+                        </dl>
+                        {edition && (
+                            <EditionReleases releases={edition.releases} />
+                        )}
                     </div>
-                    <div className="min-w-0 sm:px-5">
-                        <dt className="text-xs text-muted-foreground">
-                            {t('catalog.expansion.edition')}
-                        </dt>
-                        <dd className="mt-2 text-sm font-medium">
-                            {edition
-                                ? languageName(
-                                      edition.language.code,
-                                      edition.language.name,
-                                  )
-                                : t('catalog.expansion.coming-soon')}
-                            {edition && (
-                                <span className="mt-1 block text-xs font-normal text-muted-foreground">
-                                    {statuses[edition.status]}
-                                </span>
-                            )}
-                        </dd>
-                    </div>
-                    <div className="min-w-0 sm:px-5">
-                        <dt className="text-xs text-muted-foreground">
-                            {t('catalog.expansion.official-code')}
-                        </dt>
-                        <dd className="mt-2 text-sm font-medium [overflow-wrap:anywhere]">
-                            {edition?.officialCode ??
-                                t('catalog.expansion.not-listed')}
-                        </dd>
-                    </div>
-                </dl>
-                {edition && <EditionReleases releases={edition.releases} />}
+                </details>
                 <section
                     aria-labelledby="edition-cards"
-                    className="mt-9 space-y-5"
+                    className="mt-6 space-y-5"
                 >
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <h2
@@ -254,10 +301,15 @@ export default function ExpansionShow({
                             key={expansion.url + ':' + edition.language.code}
                             cards={cards}
                             edition={edition.language.code}
-                            url={expansion.url}
+                            url={contextualUrl}
                         />
                     )}
-                    <CardGrid cards={cards} />
+                    <CardGrid
+                        cards={cards}
+                        returnTo={url}
+                        resetUrl={resetUrl}
+                        catalogUrl={catalogUrl}
+                    />
                 </section>
                 {expansion.related.length > 0 && (
                     <section className="mt-10">
@@ -269,7 +321,11 @@ export default function ExpansionShow({
                         </p>
                         <div className="grid gap-4 md:grid-cols-2">
                             {expansion.related.map((item) => (
-                                <ExpansionCard key={item.id} expansion={item} />
+                                <ExpansionCard
+                                    key={item.id}
+                                    expansion={item}
+                                    returnTo={catalogUrl}
+                                />
                             ))}
                         </div>
                     </section>

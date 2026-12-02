@@ -1,21 +1,8 @@
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
 import { useLocale } from '@/hooks/use-locale';
 import { Head, Link, usePage } from '@inertiajs/react';
-import {
-    ArrowRight,
-    ArrowUpRight,
-    BookOpen,
-    Compass,
-    Heart,
-    Layers2,
-    ShieldCheck,
-    Sparkles,
-    UserRound,
-} from 'lucide-react';
-import { CardFan } from '@/components/card-fan';
-import { EmptyState } from '@/components/empty-state';
+import { ArrowUpRight, Compass, ShieldCheck, UserRound } from 'lucide-react';
 import { GameGrid } from '@/components/games/game-grid';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import type { PublicGame } from '@/types/game';
@@ -23,23 +10,6 @@ import type { PublicGame } from '@/types/game';
 export default function Dashboard({ games }: { games: PublicGame[] }) {
     const { t } = useLocale();
     const routes = useLocalizedRoutes();
-    const collectionFeatures = [
-        {
-            icon: Layers2,
-            title: t('account.dashboard.your-cards'),
-            description: t('account.dashboard.cards-description'),
-        },
-        {
-            icon: BookOpen,
-            title: t('account.dashboard.your-series'),
-            description: t('account.dashboard.your-next-missing-card'),
-        },
-        {
-            icon: Heart,
-            title: t('account.dashboard.your-wishlist'),
-            description: t('account.dashboard.discoveries-to-come'),
-        },
-    ];
     const accountLinks = [
         {
             icon: UserRound,
@@ -85,94 +55,36 @@ export default function Dashboard({ games }: { games: PublicGame[] }) {
                     </Button>
                 </div>
 
-                <section
-                    aria-labelledby="welcome-title"
-                    className="brand-surface relative isolate overflow-hidden rounded-2xl border border-border px-6 py-8 sm:px-8 lg:py-10"
-                >
-                    <div className="relative z-10 max-w-md xl:max-w-[60%]">
-                        <p className="mb-4 flex items-center gap-2 text-[0.65rem] font-semibold tracking-[0.18em] text-brand-highlight uppercase">
-                            <Sparkles className="size-3.5" aria-hidden="true" />
-                            {t('account.dashboard.welcome-eyebrow')}
-                        </p>
-                        <h2
-                            id="welcome-title"
-                            className="font-display text-3xl leading-tight font-extrabold uppercase sm:text-4xl"
-                        >
-                            {t('account.dashboard.yours-starts-here')}
-                        </h2>
-                        <p className="mt-3 max-w-md text-sm leading-7 text-muted-foreground">
-                            {t('account.dashboard.welcome-description')}
-                        </p>
-                        <Button asChild className="mt-6 h-11 rounded-xl px-5">
-                            <a href="#jeux">
-                                {t('account.dashboard.find-my-world')}
-                                <ArrowRight
-                                    className="size-4"
-                                    aria-hidden="true"
-                                />
-                            </a>
-                        </Button>
-                    </div>
-                    <CardFan className="dashboard-card-fan" />
-                </section>
-
+                <p className="max-w-2xl text-sm leading-7 text-muted-foreground">
+                    {t('account.dashboard.welcome-description')}
+                </p>
                 <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_19rem]">
                     <section
-                        aria-labelledby="collection-title"
-                        className="min-w-0"
+                        id="jeux"
+                        aria-labelledby="games-title"
+                        className="scroll-mt-6 pb-3"
                     >
-                        <Card className="gap-0 rounded-2xl py-0 shadow-none">
-                            <CardHeader className="flex-row flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-5">
+                        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+                            <div>
+                                <p className="mb-2 text-[0.65rem] font-semibold tracking-[0.18em] text-brand-highlight uppercase">
+                                    {t('account.dashboard.games-eyebrow')}
+                                </p>
                                 <h2
-                                    id="collection-title"
-                                    className="flex items-center gap-3 font-display text-2xl font-extrabold uppercase"
+                                    id="games-title"
+                                    className="font-display text-3xl font-extrabold uppercase"
                                 >
-                                    <Layers2
-                                        className="size-5 text-brand-highlight"
-                                        aria-hidden="true"
-                                    />
-                                    {t('account.dashboard.my-collection')}
+                                    {t('account.dashboard.games-to-explore')}
                                 </h2>
-                                <Badge
-                                    variant="secondary"
-                                    className="rounded-full px-3 py-1 text-[0.65rem] font-medium"
-                                >
-                                    {t('account.dashboard.coming-soon')}
-                                </Badge>
-                            </CardHeader>
-                            <CardContent className="px-5 py-5 sm:px-6">
-                                <EmptyState
-                                    icon={BookOpen}
-                                    title={t(
-                                        'account.dashboard.collection-title',
-                                    )}
-                                    description={t(
-                                        'account.dashboard.collection-description',
-                                    )}
-                                    className="border-0 bg-background/60 py-9"
-                                />
-                            </CardContent>
-                            <div className="grid divide-y divide-border border-t border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                                {collectionFeatures.map(
-                                    ({ icon: Icon, title, description }) => (
-                                        <div key={title} className="p-5">
-                                            <Icon
-                                                className="mb-3 size-4 text-muted-foreground"
-                                                aria-hidden="true"
-                                            />
-                                            <p className="text-sm font-medium">
-                                                {title}
-                                            </p>
-                                            <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
-                                                {description}
-                                            </p>
-                                        </div>
-                                    ),
-                                )}
                             </div>
-                        </Card>
+                            <p className="text-sm text-muted-foreground">
+                                {t('account.dashboard.games-description')}
+                            </p>
+                        </div>
+                        <GameGrid
+                            games={games}
+                            className="lg:grid-cols-2 2xl:grid-cols-3"
+                        />
                     </section>
-
                     <aside aria-labelledby="account-title" className="min-w-0">
                         <Card className="gap-3 rounded-2xl shadow-none">
                             <CardHeader>
@@ -227,6 +139,21 @@ export default function Dashboard({ games }: { games: PublicGame[] }) {
                                 </ul>
                             </CardContent>
                         </Card>
+                        <section
+                            aria-labelledby="collection-title"
+                            className="mt-5 border-t border-border px-5 pt-5"
+                        >
+                            <h2
+                                id="collection-title"
+                                className="text-sm font-semibold"
+                            >
+                                {t('account.dashboard.my-collection')} ·{' '}
+                                {t('account.dashboard.coming-soon')}
+                            </h2>
+                            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                                {t('account.dashboard.collection-description')}
+                            </p>
+                        </section>
                         <p className="px-5 pt-5 text-xs leading-6 text-muted-foreground">
                             {t('account.dashboard.games-tagline')}
                             <br />
@@ -237,32 +164,6 @@ export default function Dashboard({ games }: { games: PublicGame[] }) {
                     </aside>
                 </div>
 
-                <section
-                    id="jeux"
-                    aria-labelledby="games-title"
-                    className="scroll-mt-6 pb-3"
-                >
-                    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-                        <div>
-                            <p className="mb-2 text-[0.65rem] font-semibold tracking-[0.18em] text-brand-highlight uppercase">
-                                {t('account.dashboard.games-eyebrow')}
-                            </p>
-                            <h2
-                                id="games-title"
-                                className="font-display text-3xl font-extrabold uppercase"
-                            >
-                                {t('account.dashboard.games-to-explore')}
-                            </h2>
-                        </div>
-                        <p className="text-sm text-muted-foreground">
-                            {t('account.dashboard.games-description')}
-                        </p>
-                    </div>
-                    <GameGrid
-                        games={games}
-                        className="lg:grid-cols-2 2xl:grid-cols-3"
-                    />
-                </section>
                 <footer className="border-t border-border pt-5 text-xs text-muted-foreground">
                     GameStackr TCG <span aria-hidden="true">/</span>
                     {t('account.dashboard.footer-tagline')}

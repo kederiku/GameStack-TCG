@@ -1,5 +1,5 @@
 // Preserve the latest filter intent while debouncing search and cancel obsolete requests.
-export function createFilterNavigation<T extends Record<string, string>>(
+export function createFilterNavigation<T extends object>(
     initial: T,
     visit: (filters: T, replace: boolean) => () => void,
     delay = 350,

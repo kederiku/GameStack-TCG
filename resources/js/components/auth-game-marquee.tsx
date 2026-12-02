@@ -7,14 +7,15 @@ import type { PublicGame } from '@/types/game';
 
 function GameTile({ game }: { game: PublicGame }) {
     return (
-        <div className="auth-game-tile">
+        <div className="auth-game-tile group">
             <GameImage
                 game={game}
                 className="h-16 w-full rounded-none border-0 bg-transparent p-0 text-3xl text-slate-100"
+                fallbackClassName="hidden"
             />
             <span
                 lang={game.nameLanguage ?? ''}
-                className="line-clamp-2 text-center text-xs leading-snug [overflow-wrap:anywhere] text-slate-300"
+                className="line-clamp-2 text-center text-xs leading-snug [overflow-wrap:anywhere] text-slate-300 group-has-[[data-image=fallback]]:line-clamp-none group-has-[[data-image=fallback]]:font-display group-has-[[data-image=fallback]]:text-2xl group-has-[[data-image=fallback]]:leading-tight group-has-[[data-image=fallback]]:font-bold"
             >
                 {game.name}
             </span>

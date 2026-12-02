@@ -46,6 +46,9 @@ export default function Welcome({ games }: PublicGamePageProps) {
                         <a href="#a-propos">{t('common.welcome.discover')}</a>
                     </Button>
                 </div>
+                <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted-foreground">
+                    {t('common.welcome.collection-status')}
+                </p>
                 <CardFan />
             </section>
 

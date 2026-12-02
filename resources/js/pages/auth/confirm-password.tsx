@@ -1,7 +1,7 @@
 import { useLocale } from '@/hooks/use-locale';
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
 import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
+import { FormField } from '@/components/form-field';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -34,7 +34,7 @@ export default function ConfirmPassword() {
             <Form {...store.form()} resetOnSuccess={['password']}>
                 {({ processing, errors }) => (
                     <div className="space-y-6">
-                        <div className="grid gap-2">
+                        <FormField id="password" error={errors.password}>
                             <Label htmlFor="password">
                                 {t('auth.confirm-password.password')}
                             </Label>
@@ -46,7 +46,6 @@ export default function ConfirmPassword() {
                                     'auth.confirm-password.hide-password',
                                 )}
                                 id="password"
-                                aria-invalid={Boolean(errors.password)}
                                 name="password"
                                 placeholder={t(
                                     'auth.confirm-password.your-password',
@@ -54,12 +53,7 @@ export default function ConfirmPassword() {
                                 autoComplete="current-password"
                                 autoFocus
                             />
-
-                            <InputError
-                                role="alert"
-                                message={errors.password}
-                            />
-                        </div>
+                        </FormField>
 
                         <div className="flex items-center">
                             <Button

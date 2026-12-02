@@ -66,39 +66,64 @@ export function CatalogFilters({
             label: languageName(data.filters.language),
         });
     }
+    const catalogOptions = [
+        {
+            value: '*',
+            label: t('catalog.catalog-filters.all'),
+            count: data.total,
+        },
+        ...data.catalogs.map((catalog) => ({
+            value: catalog.key,
+            label: catalog.name,
+            lang: catalog.nameLanguage ?? '',
+            count: catalog.count,
+        })),
+    ];
     return (
-        <div className="space-y-6">
-            {data.catalogs.length > 0 && (
-                <SegmentedPicker
-                    label={t('catalog.catalog-filters.catalogs')}
-                    value={data.filters.catalog}
-                    onValueChange={(catalog) =>
-                        update({ catalog, language: '*', series: '' })
-                    }
-                    options={[
-                        {
-                            value: '*',
-                            label: t('catalog.catalog-filters.all'),
-                            count: data.total,
-                        },
-                        ...data.catalogs.map((catalog) => ({
-                            value: catalog.key,
-                            label: catalog.name,
-                            lang: catalog.nameLanguage ?? '',
-                            count: catalog.count,
-                        })),
-                    ]}
-                />
+        <div className="space-y-4 sm:space-y-6">
+            {(data.catalogs.length > 1 ||
+                Boolean(
+                    data.filters.catalog &&
+                    data.filters.catalog !== '*' &&
+                    !data.catalogs.some(
+                        (catalog) => catalog.key === data.filters.catalog,
+                    ),
+                )) && (
+                <>
+                    <div className="lg:hidden">
+                        <FilterSelect
+                            label={t('catalog.catalog-filters.catalogs')}
+                            value={data.filters.catalog}
+                            onValueChange={(catalog) =>
+                                update({ catalog, language: '*', series: '' })
+                            }
+                            options={catalogOptions.map((option) => ({
+                                ...option,
+                                label: `${option.label} (${option.count})`,
+                            }))}
+                        />
+                    </div>
+                    <div className="hidden lg:block">
+                        <SegmentedPicker
+                            label={t('catalog.catalog-filters.catalogs')}
+                            value={data.filters.catalog}
+                            onValueChange={(catalog) =>
+                                update({ catalog, language: '*', series: '' })
+                            }
+                            options={catalogOptions}
+                        />
+                    </div>
+                </>
             )}
             <form
-                className="grid grid-cols-2 items-end gap-3 md:grid-cols-[minmax(0,1fr)_10rem_9rem_9rem]"
+                className="grid grid-cols-2 items-end gap-3 lg:grid-cols-[minmax(0,1fr)_10rem_9rem_9rem]"
                 role="search"
                 onSubmit={(event) => {
                     event.preventDefault();
                     update({ q: query });
                 }}
             >
-                <div className="relative col-span-2 md:col-span-1">
+                <div className="relative col-span-2 lg:col-span-1">
                     <Label htmlFor="catalog-search" className="sr-only">
                         {t('catalog.catalog-filters.search-expansions')}
                     </Label>
@@ -111,7 +136,7 @@ export function CatalogFilters({
                         type="search"
                         maxLength={150}
                         value={query}
-                        className="h-11 bg-card pr-10 pl-10 text-sm"
+                        className="h-11 bg-card pr-10 pl-10 text-base md:text-sm"
                         placeholder={t(
                             'catalog.catalog-filters.search-placeholder',
                         )}

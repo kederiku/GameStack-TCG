@@ -2,7 +2,7 @@ import { useLocale } from '@/hooks/use-locale';
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
 import { Form, Head } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
-import InputError from '@/components/input-error';
+import { FormField } from '@/components/form-field';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -28,13 +28,12 @@ export default function ForgotPassword({ status }: { status?: string }) {
                 <Form {...email.form()}>
                     {({ processing, errors }) => (
                         <>
-                            <div className="grid gap-2">
+                            <FormField id="email" error={errors.email}>
                                 <Label htmlFor="email">
                                     {t('auth.forgot-password.email-address')}
                                 </Label>
                                 <Input
                                     id="email"
-                                    aria-invalid={Boolean(errors.email)}
                                     type="email"
                                     name="email"
                                     autoComplete="email"
@@ -44,12 +43,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
                                         'auth.forgot-password.youexamplecom',
                                     )}
                                 />
-
-                                <InputError
-                                    role="alert"
-                                    message={errors.email}
-                                />
-                            </div>
+                            </FormField>
 
                             <div className="my-6 flex items-center justify-start">
                                 <Button

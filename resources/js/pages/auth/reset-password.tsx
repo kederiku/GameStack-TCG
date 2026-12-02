@@ -1,7 +1,8 @@
+import { PasswordRequirements } from '@/components/password-requirements';
 import { useLocale } from '@/hooks/use-locale';
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
 import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
+import { FormField } from '@/components/form-field';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -30,13 +31,12 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
             >
                 {({ processing, errors }) => (
                     <div className="grid gap-6">
-                        <div className="grid gap-2">
+                        <FormField id="email" error={errors.email}>
                             <Label htmlFor="email">
                                 {t('auth.reset-password.email-address')}
                             </Label>
                             <Input
                                 id="email"
-                                aria-invalid={Boolean(errors.email)}
                                 type="email"
                                 name="email"
                                 autoComplete="email"
@@ -44,14 +44,15 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                 className="mt-1 block w-full"
                                 readOnly
                             />
-                            <InputError
-                                role="alert"
-                                message={errors.email}
-                                className="mt-2"
-                            />
-                        </div>
+                        </FormField>
 
-                        <div className="grid gap-2">
+                        <FormField
+                            id="password"
+                            error={errors.password}
+                            hint={
+                                <PasswordRequirements rules={passwordRules} />
+                            }
+                        >
                             <Label htmlFor="password">
                                 {t('auth.reset-password.new-password')}
                             </Label>
@@ -63,7 +64,6 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                     'auth.reset-password.hide-password',
                                 )}
                                 id="password"
-                                aria-invalid={Boolean(errors.password)}
                                 name="password"
                                 autoComplete="new-password"
                                 className="mt-1 block w-full"
@@ -73,13 +73,12 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                 )}
                                 passwordrules={passwordRules}
                             />
-                            <InputError
-                                role="alert"
-                                message={errors.password}
-                            />
-                        </div>
+                        </FormField>
 
-                        <div className="grid gap-2">
+                        <FormField
+                            id="password_confirmation"
+                            error={errors.password_confirmation}
+                        >
                             <Label htmlFor="password_confirmation">
                                 {t('auth.reset-password.confirm-password')}
                             </Label>
@@ -91,9 +90,6 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                     'auth.reset-password.hide-password',
                                 )}
                                 id="password_confirmation"
-                                aria-invalid={Boolean(
-                                    errors.password_confirmation,
-                                )}
                                 name="password_confirmation"
                                 autoComplete="new-password"
                                 className="mt-1 block w-full"
@@ -102,12 +98,7 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                 )}
                                 passwordrules={passwordRules}
                             />
-                            <InputError
-                                role="alert"
-                                message={errors.password_confirmation}
-                                className="mt-2"
-                            />
-                        </div>
+                        </FormField>
 
                         <Button
                             type="submit"

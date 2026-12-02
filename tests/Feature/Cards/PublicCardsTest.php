@@ -15,6 +15,54 @@ class PublicCardsTest extends TestCase
 {
     use BuildsCards, RefreshesPublicCatalogDatabase;
 
+    public function test_catalog_order_sorts_references_naturally_after_editorial_order(): void
+    {
+        $card = $this->cardDefinition(game: Game::factory()->create(['slug' => 'lorcana']));
+        $card->update(['is_visible' => true]);
+        $edition = $this->edition($this->expansion($this->catalog($card->game)));
+        foreach (['208', '51', '10', '2', '02', 'A10', 'A2', 'OP10-2', 'OP2-10', 'OP2-2', null, '999'] as $index => $number) {
+            $printing = $this->printing($card, $edition, 'printing-'.$index);
+            $printing->update(['is_visible' => true]);
+            $printing->catalogEntries()->sole()->update(['is_visible' => true, 'sort_order' => $number === '999' ? 0 : 1]);
+            if ($number !== null) {
+                $printing->references()->create(['type' => 'collector-number', 'value' => $number, 'is_primary' => true]);
+            }
+        }
+
+        $this->get('/fr/lorcana/international/base-set')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('expansion.cards.data', fn ($cards) => $cards->pluck('key')->all() === [
+                'printing-11', 'printing-3', 'printing-4', 'printing-2', 'printing-1', 'printing-0',
+                'printing-6', 'printing-5', 'printing-9', 'printing-8', 'printing-7', 'printing-10',
+            ]));
+    }
+
+    public function test_single_value_facets_remain_useful_when_other_printings_are_unspecified(): void
+    {
+        $card = $this->cardDefinition(game: Game::factory()->create(['slug' => 'lorcana']));
+        $card->update(['is_visible' => true]);
+        $edition = $this->edition($this->expansion($this->catalog($card->game)));
+        $finish = $card->game->cardTraitTerms()->create(['dimension' => 'finish', 'key' => 'foil', 'name' => 'Foil']);
+        $printings = collect(['known', 'unspecified'])->map(function ($key) use ($card, $edition) {
+            $printing = $this->printing($card, $edition, $key);
+            $printing->update(['is_visible' => true]);
+            $printing->catalogEntries()->sole()->update(['is_visible' => true]);
+
+            return $printing;
+        });
+        $printings[0]->traits()->create(['term_id' => $finish->id]);
+        $url = '/fr/lorcana/international/base-set';
+        $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('expansion.cards.total', 2)
+            ->where('expansion.cards.facets.filterable.finish', true)
+            ->where('expansion.cards.facets.filterable.rarity', false)
+            ->where('expansion.cards.facets.filterable.language', false));
+        $this->get($url.'?finish=foil')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('expansion.cards.total', 1)->where('expansion.cards.facets.filterable.finish', true));
+        $printings[1]->traits()->create(['term_id' => $finish->id]);
+        $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('expansion.cards.facets.filterable.finish', false));
+    }
+
     public function test_edition_paginates_physical_printings_and_batches_tile_queries(): void
     {
         $card = $this->cardDefinition(game: Game::factory()->create(['slug' => 'pokemon']));
@@ -64,6 +112,12 @@ class PublicCardsTest extends TestCase
             ->where('localizedUrls.fr', '/fr/pokemon/international/base-set?q=007%2F100&cardLanguage=ja&rarity=rare&finish=foil&cardPage=2')
             ->where('expansion.cards.data.0.key', 'printing-37')->where('expansion.cards.currentPage', 2));
         $this->assertSame(count($secondQueries), count($firstQueries));
+
+        $return = '/en/pokemon?catalog=international&sort=name&page=2';
+        $this->get($url.'?edition=en&returnTo='.rawurlencode($return))
+            ->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('expansion.cards.links.2.url', url($url.'?edition=en&returnTo='.rawurlencode($return).'&cardPage=2'))
+            ->where('localizedUrls.fr', '/fr/pokemon/international/base-set?edition=en&returnTo='.rawurlencode(str_replace('/en/', '/fr/', $return))));
     }
 
     public function test_search_treats_wildcards_as_literals_and_uses_localized_name_order(): void

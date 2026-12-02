@@ -312,7 +312,7 @@ return [
         'catalog_help' => 'Version of the game, e.g. Pokémon — International. Parent cannot be changed after creation.',
         'series_help' => 'Optional. A series or block from the same catalog.',
         'advanced_help' => 'Identifier and sorting: the suggested values are suitable in most cases.',
-        'publication_help' => 'Public display is in preparation. Settings are preserved.',
+        'publication_help' => 'Visible records are published on the site when their parents are also visible.',
     ],
     'localizations' => [
         'language_help' => 'Language in which to present the record. One translation per language; fixed after creation.',
@@ -354,7 +354,7 @@ return [
         'series_suffix' => 'if the game uses them.',
         'releases_title' => 'Specify editions and releases',
         'releases_help' => 'From the expansion, add printed languages, then markets and release dates.',
-        'footnote' => 'Counts include hidden records. Public expansion display is still in preparation.',
+        'footnote' => 'Counts include hidden records. Visible expansions and their editions can be browsed on the site.',
     ],
     'image-help' => 'JPEG, PNG, WebP, AVIF or SVG. Maximum 5 MiB and 4096 × 4096 px except SVG.',
     'initializing' => ' · Initializing',

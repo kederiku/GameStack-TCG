@@ -104,9 +104,9 @@ test-storage: ## Vérifier le cycle des images sur Garage réel (après make up)
 
 check: ## Vérifier PHP, frontend, types et tests
 	$(RUN) php artisan localization:check
-	$(RUN) composer run-script --timeout=600 test
 	$(RUN) npm run check
 	$(RUN) npm run types:check
+	$(RUN) composer run-script --timeout=600 test
 
 build: ## Construire l’image Docker
 	$(DC) build app

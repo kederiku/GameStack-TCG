@@ -15,19 +15,16 @@ export function GameCatalogHeading({
 }) {
     const { t, tChoice } = useLocale();
     return (
-        <section className="flex flex-col justify-between gap-8 py-10 sm:py-12 lg:flex-row lg:items-center">
+        <section className="flex flex-col justify-between gap-4 py-5 lg:flex-row lg:items-center lg:gap-8 lg:py-8">
             <div className="min-w-0 lg:max-w-[60%]">
-                <p className="mb-3 text-[11px] font-semibold tracking-[0.16em] text-brand-highlight uppercase">
-                    {t('catalog.game-catalog-heading.the-catalog')}
-                </p>
                 <h1
                     lang={game.nameLanguage ?? ''}
-                    className="font-display text-6xl leading-none font-black tracking-tight [overflow-wrap:anywhere] uppercase sm:text-7xl lg:text-8xl"
+                    className="font-display text-4xl leading-none font-black tracking-tight [overflow-wrap:anywhere] uppercase lg:text-6xl"
                 >
                     {game.name}
                     <span className="text-primary">.</span>
                 </h1>
-                <p className="mt-5 text-sm leading-6 text-muted-foreground">
+                <p className="mt-3 text-sm leading-6 text-muted-foreground sm:mt-5">
                     {t('catalog.game-catalog-heading.tagline')}
                 </p>
                 {details.description && (
@@ -39,22 +36,23 @@ export function GameCatalogHeading({
                     </p>
                 )}
             </div>
-            <div className="ml-auto max-w-full shrink-0">
-                <div className="flex items-center justify-end gap-5 sm:gap-7">
+            <div className="flex max-w-full shrink-0 items-center justify-between gap-4 lg:ml-auto lg:block">
+                <div className="flex items-center justify-end gap-3 sm:gap-7">
                     <GameImage
                         game={game}
-                        className="h-24 w-36 bg-transparent p-2 sm:h-25 sm:w-40"
+                        className="h-12 w-16 bg-transparent p-1 lg:h-16 lg:w-24"
+                        fallbackClassName="hidden"
                     />
-                    <div className="border-l border-border pl-5 sm:pl-7">
-                        <strong className="font-display text-[42px] leading-none font-bold">
+                    <div className="border-l border-border pl-3 sm:pl-7">
+                        <strong className="font-display text-2xl leading-none font-bold lg:text-4xl">
                             {total}
                         </strong>
-                        <span className="mt-2 block text-[11px] text-muted-foreground">
+                        <span className="mt-1 block text-[11px] text-muted-foreground sm:mt-2">
                             {tChoice('catalog.explore-label', total)}
                         </span>
                     </div>
                 </div>
-                <dl className="mt-5 flex flex-wrap justify-end gap-x-7 gap-y-4 text-right">
+                <dl className="flex flex-wrap justify-end gap-x-4 gap-y-2 text-right sm:mt-5 sm:gap-x-7 sm:gap-y-4">
                     {details.publisher && (
                         <div className="max-w-72">
                             <dt className="mb-1 text-[10px] text-muted-foreground">

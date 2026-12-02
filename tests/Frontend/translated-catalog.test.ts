@@ -26,6 +26,7 @@ void test('expansion renders text with independent language provenance and omits
                             url: '/fr/tcg',
                         },
                         expansion: {
+                            url: '/fr/tcg/intl/base',
                             name: 'Historical title',
                             nameLanguage: null,
                             nameFallback: true,

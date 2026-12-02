@@ -3,7 +3,7 @@ import { Form, Head, Link, usePage } from '@inertiajs/react';
 import { BadgeCheck, Mail, Save, UserRound } from 'lucide-react';
 import { useLocalizedRoutes } from '@/hooks/use-localized-routes';
 import DeleteUser from '@/components/delete-user';
-import InputError from '@/components/input-error';
+import { FormField } from '@/components/form-field';
 import SettingsSection from '@/components/settings-section';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -66,7 +66,7 @@ export default function Profile({
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-5 sm:grid-cols-2">
-                                <div className="grid content-start gap-2">
+                                <FormField id="name" error={errors.name}>
                                     <Label htmlFor="name">
                                         {t('account.profile.full-name')}
                                     </Label>
@@ -79,19 +79,9 @@ export default function Profile({
                                         placeholder={t(
                                             'account.profile.your-name',
                                         )}
-                                        aria-invalid={!!errors.name}
-                                        aria-describedby={
-                                            errors.name
-                                                ? 'name-error'
-                                                : undefined
-                                        }
                                     />
-                                    <InputError
-                                        id="name-error"
-                                        message={errors.name}
-                                    />
-                                </div>
-                                <div className="grid content-start gap-2">
+                                </FormField>
+                                <FormField id="email" error={errors.email}>
                                     <Label htmlFor="email">
                                         {t('account.profile.email-address')}
                                     </Label>
@@ -105,18 +95,8 @@ export default function Profile({
                                         placeholder={t(
                                             'account.profile.youexamplecom',
                                         )}
-                                        aria-invalid={!!errors.email}
-                                        aria-describedby={
-                                            errors.email
-                                                ? 'email-error'
-                                                : undefined
-                                        }
                                     />
-                                    <InputError
-                                        id="email-error"
-                                        message={errors.email}
-                                    />
-                                </div>
+                                </FormField>
                             </div>
                             {mustVerifyEmail &&
                                 auth.user.email_verified_at === null && (

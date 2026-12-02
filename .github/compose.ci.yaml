@@ -1,0 +1,8 @@
+# Activated only by GitHub Actions; paths are relative to compose.yaml.
+services:
+    app:
+        environment:
+            COMPOSER_CACHE_DIR: /tmp/dependency-downloads/composer
+            npm_config_cache: /tmp/dependency-downloads/npm
+        volumes:
+            - ${CI_CACHE_DIR:?CI_CACHE_DIR must point to a temporary runner directory}:/tmp/dependency-downloads

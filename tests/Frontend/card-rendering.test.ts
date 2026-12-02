@@ -306,6 +306,8 @@ async function renderCard(
     context: TestContext,
     locale: 'fr' | 'en',
     side: 'front' | 'back' = 'front',
+    returnTo?: string,
+    transform?: (card: CardDetail) => void,
 ) {
     const server = await createSsrTestServer(context);
     try {
@@ -317,6 +319,7 @@ async function renderCard(
         );
         const card = fixture(locale);
         card.selected.sideKey = side;
+        transform?.(card);
         const response = await createInertiaApp({
             page: {
                 component: 'games/card',
@@ -333,7 +336,14 @@ async function renderCard(
                     card,
                     errors: {},
                 },
-                url: card.url + '?side=' + side + '&assembly=panorama',
+                url:
+                    card.url +
+                    '?side=' +
+                    side +
+                    '&assembly=panorama' +
+                    (returnTo
+                        ? '&returnTo=' + encodeURIComponent(returnTo)
+                        : ''),
                 version: null,
                 clearHistory: false,
                 encryptHistory: false,
@@ -346,7 +356,7 @@ async function renderCard(
         assert.ok(response && typeof response === 'object');
         const articleStart = response.body.indexOf('<article');
         assert.ok(articleStart >= 0);
-        return response.body.slice(articleStart);
+        return returnTo ? response.body : response.body.slice(articleStart);
     } finally {
         await server.close();
     }
@@ -366,6 +376,57 @@ void test('French reference rules preserve provenance, zero lore, unknowns, and 
     assert.match(htmlWithZeroLore, />X</);
     assert.match(htmlWithZeroLore, /Effet Pendule/);
     assert.match(htmlWithZeroLore, /Déclenchement/);
+});
+
+void test('the selected printed name and subtitle lead while reference provenance remains available', async (context) => {
+    const html = await renderCard(context, 'fr', 'front', undefined, (card) => {
+        const snapshot =
+            card.surfaces[0].states[0].placements[0].printedSnapshot!;
+        snapshot.fields.name = {
+            status: 'known',
+            value: [{ language: 'fr', text: 'Mickey Mouse' }],
+        };
+        snapshot.fields.subtitle = {
+            status: 'known',
+            value: [{ language: 'fr', text: 'Sorcier renégat' }],
+        };
+    });
+    assert.match(html, /<h1[^>]*lang="fr"[^>]*>Mickey Mouse<\/h1>/);
+    assert.match(html, /lang="fr"[^>]*>Sorcier renégat/);
+    assert.match(html, /lang="ja"[^>]*>表側の名前/);
+    assert.ok(
+        html.indexOf('Transcription imprimée') <
+            html.indexOf('Reference pendulum rules'),
+    );
+    for (const id of [
+        'card-art',
+        'card-rules',
+        'card-variants',
+        'card-printing-details',
+    ]) {
+        assert.ok(html.includes('href="#' + id + '"'));
+        assert.ok(html.includes('id="' + id + '"'));
+    }
+});
+
+void test('an explicitly absent printed subtitle is not promoted from reference data', async (context) => {
+    for (const status of ['absent', 'unknown'] as const) {
+        const html = await renderCard(
+            context,
+            'fr',
+            'front',
+            undefined,
+            (card) => {
+                card.surfaces[0].states[0].placements[0].printedSnapshot!.fields.subtitle =
+                    { status };
+            },
+        );
+        const header = html.match(/<header[\s\S]*?<\/header>/)?.[0];
+        assert.ok(header);
+        if (status === 'absent') assert.doesNotMatch(header, /副題/);
+        else assert.match(header, /副題/);
+        assert.match(html, /副題/);
+    }
 });
 
 void test('the original transcription is escaped and unknown printed rules stay unknown', async (context) => {
@@ -399,7 +460,17 @@ void test('the selected back supplies its own image, name, traits, stats and cre
 
 void test('variants link to their own printing and identify edition, language and finish', async (context) => {
     const html = await renderCard(context, 'en');
-    assert.match(html, /href="\/en\/tcg\/cards\/printings\/foil"/);
+    const variantHref = html.match(/href="([^" ]*\/foil[^" ]*)"/)?.[1];
+    assert.ok(variantHref);
+    const variantUrl = new URL(
+        variantHref.replaceAll('&amp;', '&'),
+        'https://example.test',
+    );
+    assert.equal(variantUrl.pathname, '/en/tcg/cards/printings/foil');
+    assert.equal(
+        variantUrl.searchParams.get('returnTo'),
+        '/en/tcg/intl/base?edition=ja',
+    );
     assert.match(html, /Official Edition/);
     assert.match(html, /Japanese/);
     assert.match(html, /Holographic/);
@@ -430,13 +501,61 @@ void test('variant extension, state, and part captions visibly identify their fa
     }
 });
 
+void test('assembled rules do not duplicate the main card section anchor', async (context) => {
+    const html = await renderCard(context, 'en', 'front', undefined, (card) => {
+        card.assemblies[0].result = [
+            card.surfaces[0].states[0].placements[0].reference,
+        ];
+    });
+    assert.equal((html.match(/id="card-rules"/g) ?? []).length, 1);
+});
+
 void test('the assembly links to the member placement and depicts its exact view', async (context) => {
     const html = await renderCard(context, 'en');
     const panel = html.slice(html.indexOf('id="assembly-panorama"'));
-    assert.match(
-        panel,
-        /href="\/en\/tcg\/cards\/printings\/sample\?part=01&amp;side=back&amp;state=01"/,
+    const memberHref = panel.match(/href="([^" ]*\/sample\?[^" ]*)"/)?.[1];
+    assert.ok(memberHref);
+    const memberUrl = new URL(
+        memberHref.replaceAll('&amp;', '&'),
+        'https://example.test',
+    );
+    assert.equal(memberUrl.pathname, '/en/tcg/cards/printings/sample');
+    assert.equal(memberUrl.searchParams.get('part'), '01');
+    assert.equal(memberUrl.searchParams.get('side'), 'back');
+    assert.equal(memberUrl.searchParams.get('state'), '01');
+    assert.equal(
+        memberUrl.searchParams.get('returnTo'),
+        '/en/tcg/intl/base?edition=ja',
     );
     assert.match(panel, /src="\/exact-member.avif"/);
     assert.doesNotMatch(panel, /default-member.avif/);
+});
+
+void test('a related printing in another expansion keeps the original filtered list as its return', async (context) => {
+    const origin =
+        '/en/tcg/intl/other-expansion?edition=ja&q=origin&cardPage=2';
+    const html = await renderCard(context, 'en', 'front', origin);
+    const links = Array.from(
+        html.matchAll(/href="([^"]*)"/g),
+        (match) =>
+            new URL(match[1].replaceAll('&amp;', '&'), 'https://example.test'),
+    );
+    assert.ok(
+        links.some(
+            (link) =>
+                link.pathname === '/en/tcg/intl/other-expansion' &&
+                link.searchParams.get('q') === 'origin' &&
+                link.searchParams.get('cardPage') === '2',
+        ),
+    );
+    const breadcrumb = html.slice(0, html.indexOf('</nav>'));
+    assert.match(
+        breadcrumb,
+        /href="\/en\/tcg\/intl\/base\?edition=ja&amp;returnTo=%2Fen%2Ftcg"/,
+    );
+    assert.doesNotMatch(breadcrumb, /href="[^"]*other-expansion/);
+    const nextVariant = links.find(
+        (link) => link.pathname === '/en/tcg/cards/printings/foil',
+    );
+    assert.equal(nextVariant?.searchParams.get('returnTo'), origin);
 });

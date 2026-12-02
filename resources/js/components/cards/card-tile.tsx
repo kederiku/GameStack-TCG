@@ -1,5 +1,6 @@
+import { withReturnTo } from '@/lib/catalog-return';
 import { Link } from '@inertiajs/react';
-import { ImageOff } from 'lucide-react';
+import { CardImage } from '@/components/cards/card-image';
 import { Badge } from '@/components/ui/badge';
 import { useLocale } from '@/hooks/use-locale';
 import { cn } from '@/lib/utils';
@@ -44,28 +45,25 @@ export function CardTraitBadges({ traits }: { traits: PublicCardTrait[] }) {
     ));
 }
 
-export function CardTile({ printing }: { printing: CardSummary }) {
-    const { t, languageName } = useLocale();
+export function CardTile({
+    printing,
+    returnTo,
+}: {
+    printing: CardSummary;
+    returnTo?: string;
+}) {
+    const { languageName } = useLocale();
     return (
         <Link
-            href={printing.url}
+            href={withReturnTo(printing.url, returnTo)}
             className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
         >
             <div className="flex aspect-3/4 items-center justify-center bg-muted/40 p-3 sm:p-4">
-                {printing.image ? (
-                    <img
-                        src={printing.image.url}
-                        alt={printing.image.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className="size-full object-contain"
-                    />
-                ) : (
-                    <div className="grid justify-items-center gap-2 text-center text-xs text-muted-foreground">
-                        <ImageOff className="size-5" aria-hidden="true" />
-                        {t('catalog.public-cards.no-image')}
-                    </div>
-                )}
+                <CardImage
+                    image={printing.image}
+                    loading="lazy"
+                    className="size-full"
+                />
             </div>
             <div className="space-y-2 p-3 sm:p-4">
                 <h3
